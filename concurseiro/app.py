@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "conteudo.json"
 MATERIALS = ROOT / "materiais.json"
 MOCK = ROOT / "simulado.json"
+CERTIFICATIONS = ROOT / "certificacoes.json"
 DEFAULT_INPUT = Path(r"C:\Concursos - Editais")
 VOXPDF = Path(os.getenv("VOXPDF_HOME", r"C:\Programas\VoxPDF"))
 if str(VOXPDF) not in sys.path:
@@ -516,6 +517,10 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
             raise HTTPException(409, "O áudio ainda está em geração.")
         return FileResponse(app.state.audio.path(key), media_type="audio/wav",
                             filename=f"Concurseiro-{key[:8]}.wav" if download else None)
+
+    @app.get("/api/certificacoes")
+    def certifications():
+        return FileResponse(CERTIFICATIONS, media_type="application/json")
 
     app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
     return app

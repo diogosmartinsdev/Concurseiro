@@ -11,6 +11,7 @@
   <header class="top"><div class="shell topline"><a class="brand" href="/">Concurseiro<span></span></a><div class="top-links">
       <a id="profile-link" href="#perfil" hidden>Meu perfil</a>
       <a id="notices-link" href="#editais" hidden>Concursos</a>
+      <a id="certifications-link" href="#certificacoes" hidden>Certificações</a>
       <a id="admin-link" href="#administracao" hidden>Administração</a>
       <button type="button" id="logout" class="top-button" hidden>Sair</button>
       <a id="suggestion-link" href="#sugestao" hidden>Enviar sugestão</a>
@@ -192,6 +193,47 @@
             </details>
           </div>
         </section>
+      </section>
+      <section id="certificacoes" class="notices-page" aria-labelledby="certifications-heading" hidden>
+        <header class="notices-header">
+          <div>
+            <a class="notices-back" href="#estudo">← Voltar aos estudos</a>
+            <h1 id="certifications-heading" tabindex="-1">Certificações</h1>
+          </div>
+        </header>
+        <p id="certification-status" role="status" hidden></p>
+        <div id="certification-list">
+          <div id="certification-active" class="certification-grid"></div>
+          <details class="certification-legacy source">
+            <summary>CPA-10, CPA-20 e CEA · modelo anterior</summary>
+            <div id="certification-legacy" class="certification-grid"></div>
+          </details>
+        </div>
+        <article id="certification-detail" class="notices-panel imported-study" hidden>
+          <a href="#certificacoes">← Voltar às certificações</a>
+          <h2 id="certification-title" tabindex="-1"></h2>
+          <p id="certification-notice" class="meta" hidden></p>
+          <div class="certification-content">
+            <section aria-labelledby="certification-material-title">
+              <h3 id="certification-material-title">Material de estudo</h3>
+              <div id="certification-material"></div>
+            </section>
+            <section aria-labelledby="certification-sources-title">
+              <h3 id="certification-sources-title">Fontes oficiais</h3>
+              <ul id="certification-sources"></ul>
+            </section>
+          </div>
+          <details class="source" id="certification-quiz">
+            <summary>Simulado inicial · 10 questões comentadas</summary>
+            <p id="certification-score" role="status"></p>
+            <div id="certification-question"></div>
+            <div class="controls certification-controls">
+              <button id="certification-prev" type="button">Questão anterior</button>
+              <button id="certification-next" type="button">Próxima questão</button>
+              <button id="certification-reset" type="button" hidden>Recomeçar simulado</button>
+            </div>
+          </details>
+        </article>
       </section>
     </div>
   </main>

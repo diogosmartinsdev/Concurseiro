@@ -1,0 +1,1611 @@
+[
+  {
+    "id": "oab",
+    "title": "OAB · Exame de Ordem",
+    "issuer": "OAB / FGV",
+    "notice": "",
+    "chapters": [
+      {
+        "title": "Ética e prerrogativas da advocacia",
+        "paragraphs": [
+          "Estude o Estatuto da Advocacia junto do Código de Ética. Separe o dever de sigilo, os conflitos de interesse, a renúncia ao mandato e as regras que tratam de prerrogativas.",
+          "Ao resolver um caso, identifique se a conduta envolve cliente atual, ex-cliente, juízo ou terceiros. Uma situação pessoalmente conveniente ao profissional pode continuar sujeita aos deveres éticos."
+        ]
+      },
+      {
+        "title": "Direitos fundamentais",
+        "paragraphs": [
+          "No art. 5º da Constituição, o direito de petição e o acesso ao Judiciário protegem situações distintas. Peticionar a uma autoridade pode servir para defender direitos ou questionar ilegalidade e abuso de poder.",
+          "Compare a finalidade e o destinatário de cada medida. A ação judicial exige análise do instrumento processual adequado ao caso."
+        ]
+      },
+      {
+        "title": "Processo civil e leitura da questão",
+        "paragraphs": [
+          "Diferencie petição inicial, resposta, decisão e recurso. Antes de escolher uma medida, identifique a fase processual, quem está atuando e o efeito pedido.",
+          "Em uma questão de competência, destaque os elementos do enunciado que alteram a regra geral. Depois compare as exceções previstas na norma."
+        ]
+      },
+      {
+        "title": "Prática da segunda fase",
+        "paragraphs": [
+          "Organize o rascunho com fatos relevantes, peça ou resposta, fundamentos, pedidos e fechamento. Os fatos do enunciado devem sustentar a tese escolhida.",
+          "Após resolver um caderno oficial, compare sua resposta com o padrão definitivo. Verifique quais pontos dependiam de fundamento específico e quais dependiam de pedido ou conclusão."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "oa1",
+        "topic": "Ética e prerrogativas da advocacia",
+        "prompt": "Qual lei institui o Estatuto da Advocacia e da OAB?",
+        "options": [
+          "Lei nº 8.906/1994",
+          "Lei nº 13.105/2015",
+          "Lei nº 8.078/1990",
+          "Lei nº 13.709/2018"
+        ],
+        "answer": 0,
+        "explanation": "A Lei nº 8.906/1994 é o Estatuto da Advocacia e da OAB. O CPC, o CDC e a LGPD são diplomas distintos."
+      },
+      {
+        "id": "oa2",
+        "topic": "Ética e prerrogativas da advocacia",
+        "prompt": "Um advogado termina o mandato. Qual postura corresponde ao dever de resguardar informações recebidas na atuação profissional?",
+        "options": [
+          "Divulgar os fatos sempre que o mandato acabar",
+          "Usar as informações em propaganda sem qualquer avaliação",
+          "Compartilhar todos os fatos do caso por regra geral",
+          "Preservar o sigilo e verificar as hipóteses excepcionais previstas nas normas aplicáveis"
+        ],
+        "answer": 3,
+        "explanation": "O sigilo profissional não termina automaticamente com o mandato. As exceções dependem do enquadramento nas normas."
+      },
+      {
+        "id": "oa3",
+        "topic": "Direitos fundamentais",
+        "prompt": "Qual direito permite dirigir a um Poder Público uma petição em defesa de direito ou contra ilegalidade, com base no art. 5º, XXXIV, da Constituição?",
+        "options": [
+          "Direito de propriedade",
+          "Direito de reunião",
+          "Direito de petição",
+          "Direito de associação"
+        ],
+        "answer": 2,
+        "explanation": "O inciso XXXIV, alínea a, assegura o direito de petição aos Poderes Públicos nas hipóteses indicadas."
+      },
+      {
+        "id": "oa4",
+        "topic": "Direitos fundamentais",
+        "prompt": "Nos termos do art. 5º, XXXV, da Constituição, o acesso ao Judiciário abrange quais situações?",
+        "options": [
+          "Apenas lesão irreversível já consumada",
+          "Lesão ou ameaça a direito",
+          "Apenas matéria penal",
+          "Somente casos com autorização administrativa prévia"
+        ],
+        "answer": 1,
+        "explanation": "O inciso XXXV inclui lesões consumadas e ameaças a direito."
+      },
+      {
+        "id": "oa5",
+        "topic": "Direitos fundamentais",
+        "prompt": "O direito de obter certidões em repartições públicas, para defesa de direitos ou esclarecer situação pessoal, depende do pagamento de taxa segundo o art. 5º, XXXIV?",
+        "options": [
+          "O dispositivo assegura o direito independentemente do pagamento de taxas",
+          "A Constituição exige taxa em todos os casos",
+          "Somente o servidor público está dispensado",
+          "A dispensa vale apenas em ações penais"
+        ],
+        "answer": 0,
+        "explanation": "A previsão constitucional contempla a obtenção de certidões para essas finalidades sem pagamento de taxa."
+      },
+      {
+        "id": "oa6",
+        "topic": "Processo civil e leitura da questão",
+        "prompt": "Em regra, qual peça apresenta os fatos, fundamentos e pedidos da parte autora ao iniciar uma ação civil?",
+        "options": [
+          "Contestação",
+          "Apelação",
+          "Embargos de declaração",
+          "Petição inicial"
+        ],
+        "answer": 3,
+        "explanation": "A petição inicial formula a demanda. Contestação corresponde à defesa e os recursos pressupõem decisão recorrível."
+      },
+      {
+        "id": "oa7",
+        "topic": "Processo civil e leitura da questão",
+        "prompt": "Qual peça é usada, em regra, pelo réu para concentrar sua defesa em resposta à petição inicial no procedimento comum?",
+        "options": [
+          "Petição inicial",
+          "Sentença",
+          "Contestação",
+          "Carta precatória"
+        ],
+        "answer": 2,
+        "explanation": "A contestação é a resposta do réu no procedimento comum, nos termos do CPC."
+      },
+      {
+        "id": "oa8",
+        "topic": "Processo civil e leitura da questão",
+        "prompt": "O juiz omitiu ponto sobre o qual deveria se pronunciar. Qual recurso tem como finalidade típica suprir essa omissão?",
+        "options": [
+          "Recurso especial para reapreciar provas",
+          "Embargos de declaração",
+          "Mandado de segurança automaticamente",
+          "Agravo interno em qualquer instância"
+        ],
+        "answer": 1,
+        "explanation": "O art. 1.022 do CPC prevê embargos de declaração para suprir omissão, entre outras hipóteses."
+      },
+      {
+        "id": "oa9",
+        "topic": "Prática da segunda fase",
+        "prompt": "Na prova prático-profissional, o caso pede uma medida específica. O que se deve identificar primeiro?",
+        "options": [
+          "A situação processual e a providência pretendida",
+          "A extensão máxima de um texto decorado",
+          "Uma lista genérica de leis para citar",
+          "A quantidade de páginas do caderno apenas"
+        ],
+        "answer": 0,
+        "explanation": "A peça precisa produzir o efeito pedido e se adequar aos fatos e à etapa processual."
+      },
+      {
+        "id": "oa10",
+        "topic": "Prática da segunda fase",
+        "prompt": "Qual prática ajuda a entender a pontuação perdida após resolver uma segunda fase anterior?",
+        "options": [
+          "Comparar apenas a quantidade de páginas escritas",
+          "Conferir somente o título da peça",
+          "Trocar o caso por outro sem revisar",
+          "Comparar fundamentos e pedidos com o padrão definitivo da banca"
+        ],
+        "answer": 3,
+        "explanation": "O padrão de resposta indica os itens avaliados. A revisão permite identificar fundamentos ou pedidos ausentes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Edições, editais, provas e gabaritos da FGV",
+        "url": "https://oab.fgv.br/"
+      },
+      {
+        "title": "46º Exame · cadernos oficiais da 1ª fase",
+        "url": "https://www.oab.org.br/noticia/64139/divulgado-o-gabarito-preliminar-da-1-fase-46-exame-de-ordem-unificado"
+      },
+      {
+        "title": "46º Exame · gabarito definitivo da 1ª fase",
+        "url": "https://oab.fgv.br/arq/649/103500_oab261_gabarito_definitivo.pdf"
+      },
+      {
+        "title": "46º Exame · prova prático-profissional de Direito Penal",
+        "url": "https://oab.fgv.br/arq/649/516143_OAB46%20-%20B005%20%28DIREITO%20PENAL%29.pdf"
+      },
+      {
+        "title": "Estatuto da Advocacia e da OAB",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm"
+      },
+      {
+        "title": "Constituição Federal",
+        "url": "https://planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm"
+      },
+      {
+        "title": "Código de Processo Civil",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm"
+      }
+    ]
+  },
+  {
+    "id": "cfp",
+    "title": "CFP®",
+    "issuer": "Planejar",
+    "notice": "",
+    "chapters": [
+      {
+        "title": "I. Planejamento financeiro",
+        "paragraphs": [
+          "O trabalho começa pela definição do escopo, dos objetivos e das informações necessárias. Depois vêm análise, recomendações, implementação e acompanhamento.",
+          "Uma mudança importante na vida do cliente pode alterar condições do plano. Registre as premissas e as datas de revisão."
+        ]
+      },
+      {
+        "title": "II. Gestão financeira",
+        "paragraphs": [
+          "O fluxo de caixa mede entradas e saídas em um período. O balanço patrimonial mostra ativos e passivos em uma data. O patrimônio líquido corresponde à diferença entre ambos.",
+          "Ao comparar dívidas, observe custos, prazos, multas e liquidez. Uma parcela menor pode resultar de um prazo maior e aumentar o custo total."
+        ]
+      },
+      {
+        "title": "III. Investimentos e gestão de ativos",
+        "paragraphs": [
+          "Defina objetivos, horizonte, restrições e riscos antes da alocação. Separe o dinheiro destinado a compromissos imediatos dos recursos de longo prazo ao analisar um caso.",
+          "Em um cenário de estresse, avalie como fatores comuns podem afetar ativos que pareciam independentes. A diversificação não garante ausência de perdas."
+        ]
+      },
+      {
+        "title": "IV. Planejamento de aposentadoria",
+        "paragraphs": [
+          "Estime a despesa desejada e a renda esperada na aposentadoria, usando valores reais e premissas coerentes. A diferença entre renda e despesa orienta o cálculo de acumulação.",
+          "Longevidade, inflação e sequência de retornos podem mudar o resultado. Compare cenários para que uma única premissa não domine a decisão."
+        ]
+      },
+      {
+        "title": "V. Seguros e gestão de riscos",
+        "paragraphs": [
+          "Riscos podem ser evitados, reduzidos, retidos ou transferidos. Contratar cobertura transfere ao segurador a parcela de risco prevista na apólice.",
+          "Leia limites, franquias, exclusões e condições de acionamento. O evento pode estar fora da cobertura mesmo quando o nome comercial do produto sugere proteção ampla."
+        ]
+      },
+      {
+        "title": "VI. Planejamento tributário",
+        "paragraphs": [
+          "Compare resultados líquidos usando o mesmo horizonte e as regras aplicáveis ao caso. Distinga fato gerador, base de cálculo, alíquota e momento do recolhimento.",
+          "Dois investimentos com retorno bruto igual podem produzir resultados líquidos diferentes. Use as hipóteses do enunciado e a legislação vigente indicada no programa."
+        ]
+      },
+      {
+        "title": "VII. Planejamento patrimonial e sucessório",
+        "paragraphs": [
+          "Mapeie os bens, a titularidade, as obrigações, o regime familiar e os beneficiários. Separe os objetivos de proteção, organização da sucessão e liquidez.",
+          "Verifique a liquidez para despesas da sucessão antes de assumir que os bens poderão ser vendidos imediatamente. Os efeitos jurídicos precisam ser analisados conforme cada situação."
+        ]
+      },
+      {
+        "title": "VIII. Psicologia no planejamento financeiro",
+        "paragraphs": [
+          "Ancoragem é a tendência de dar peso excessivo a uma referência inicial. Aversão à perda pode tornar perdas percebidas mais relevantes que ganhos equivalentes.",
+          "Peça que o cliente compare cenários com dados atuais e revise critérios por escrito. Isso reduz a dependência de uma impressão inicial ou de eventos recentes."
+        ]
+      },
+      {
+        "title": "Carteiras, indicadores e risco",
+        "paragraphs": [
+          "Covariância e correlação ajudam a analisar como os retornos variam em conjunto. Duration mede a sensibilidade do preço da renda fixa a taxas. O índice de Sharpe compara retorno excedente com a volatilidade total, em bases compatíveis.",
+          "Em uma carteira com pesos-alvo, rebalancear significa aproximar os pesos atuais dos pesos desejados. Considere custos, impostos e restrições antes de mudar as posições."
+        ]
+      },
+      {
+        "title": "Juros compostos e inflação",
+        "paragraphs": [
+          "Na capitalização composta, os juros de um período são incorporados à base do próximo. Para achar o ganho real, divida o fator nominal pelo fator de inflação e subtraia 1.",
+          "Com ganho nominal de 10% e inflação de 5%, a taxa real é aproximadamente 4,76%, calculada como 1,10 ÷ 1,05 − 1."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "plano1",
+        "topic": "I. Planejamento financeiro",
+        "prompt": "Qual etapa deve vir antes de formular recomendações detalhadas em um planejamento financeiro?",
+        "options": [
+          "Implementar os produtos antes do diagnóstico",
+          "Definir escopo e coletar informações sobre objetivos e situação financeira",
+          "Monitorar um plano que ainda não foi elaborado",
+          "Estimar desempenho sem conhecer o horizonte"
+        ],
+        "answer": 1,
+        "explanation": "Escopo e dados do cliente fundamentam a análise e as recomendações."
+      },
+      {
+        "id": "caixa1",
+        "topic": "II. Gestão financeira",
+        "prompt": "Uma pessoa tem R$ 120 mil em ativos e R$ 35 mil em passivos. Qual é seu patrimônio líquido?",
+        "options": [
+          "R$ 85 mil",
+          "R$ 155 mil",
+          "R$ 35 mil",
+          "R$ 120 mil"
+        ],
+        "answer": 0,
+        "explanation": "Patrimônio líquido é ativos menos passivos, logo R$ 120 mil − R$ 35 mil = R$ 85 mil."
+      },
+      {
+        "id": "car3",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "O peso de renda variável ficou acima do alvo após alta de preços. Qual é o objetivo de rebalancear?",
+        "options": [
+          "Maximizar a posição que mais subiu",
+          "Eliminar custos das futuras operações",
+          "Aumentar o retorno garantido da carteira",
+          "Aproximar a carteira dos pesos-alvo"
+        ],
+        "answer": 3,
+        "explanation": "Rebalancear restabelece a alocação escolhida e requer avaliar custos, impostos e restrições."
+      },
+      {
+        "id": "apos1",
+        "topic": "IV. Planejamento de aposentadoria",
+        "prompt": "Se a longevidade estimada aumenta e as demais premissas ficam iguais, qual efeito tende a aparecer no plano de aposentadoria?",
+        "options": [
+          "O horizonte de pagamento necessariamente diminui",
+          "O risco de inflação desaparece",
+          "Os recursos precisam sustentar mais períodos",
+          "A renda previdenciária dobra por definição"
+        ],
+        "answer": 2,
+        "explanation": "Um período maior de despesas exige reavaliar o montante necessário e os cenários."
+      },
+      {
+        "id": "seg1",
+        "topic": "V. Seguros e gestão de riscos",
+        "prompt": "Em uma apólice, o que representa a franquia em um sinistro coberto, quando aplicável?",
+        "options": [
+          "O valor máximo pago por toda e qualquer apólice",
+          "A parte do prejuízo que fica a cargo do segurado, segundo o contrato",
+          "A comissão da corretora",
+          "A rentabilidade prometida ao segurado"
+        ],
+        "answer": 1,
+        "explanation": "A franquia é a participação do segurado conforme as condições contratuais."
+      },
+      {
+        "id": "trib1",
+        "topic": "VI. Planejamento tributário",
+        "prompt": "Ao comparar aplicações com rendimentos brutos iguais e tributação diferente, qual medida é mais informativa?",
+        "options": [
+          "Rendimento líquido para o mesmo horizonte",
+          "Rendimento bruto sem ajustes",
+          "Somente a alíquota nominal do maior prazo",
+          "Somente o valor aplicado"
+        ],
+        "answer": 0,
+        "explanation": "Tributos e custos influenciam o valor líquido. A comparação exige hipóteses e horizontes compatíveis."
+      },
+      {
+        "id": "suc1",
+        "topic": "VII. Planejamento patrimonial e sucessório",
+        "prompt": "Por que avaliar liquidez em um plano sucessório com patrimônio concentrado em imóveis?",
+        "options": [
+          "Porque todos os imóveis são resgatados automaticamente",
+          "Porque o valor dos imóveis elimina obrigações",
+          "Porque o prazo de venda tem efeito apenas contábil",
+          "Porque despesas podem ocorrer antes que os imóveis sejam vendidos"
+        ],
+        "answer": 3,
+        "explanation": "Os pagamentos podem vencer antes de os bens serem convertidos em caixa."
+      },
+      {
+        "id": "psic1",
+        "topic": "VIII. Psicologia no planejamento financeiro",
+        "prompt": "Uma pessoa continua se guiando pelo preço antigo de um ativo mesmo após fatos novos relevantes. Qual viés é mais compatível?",
+        "options": [
+          "Diversificação",
+          "Rebalanceamento",
+          "Ancoragem",
+          "Transferência de risco"
+        ],
+        "answer": 2,
+        "explanation": "Ancoragem ocorre quando uma referência inicial conserva peso excessivo na decisão."
+      },
+      {
+        "id": "caixa2",
+        "topic": "II. Gestão financeira",
+        "prompt": "Qual demonstrativo responde se houve sobra ou falta de dinheiro ao longo do mês?",
+        "options": [
+          "Balanço patrimonial em uma data isolada",
+          "Fluxo de caixa",
+          "Lista de beneficiários",
+          "Inventário de apólices"
+        ],
+        "answer": 1,
+        "explanation": "O fluxo de caixa compara entradas e saídas ao longo do período."
+      },
+      {
+        "id": "psic2",
+        "topic": "VIII. Psicologia no planejamento financeiro",
+        "prompt": "Em um exercício, a pessoa reage com desconforto muito maior a perder R$ 500 do que com satisfação a ganhar R$ 500. Qual conceito ilustra o caso?",
+        "options": [
+          "Aversão à perda",
+          "Correlação perfeita",
+          "Capitalização composta",
+          "Marcação a mercado"
+        ],
+        "answer": 0,
+        "explanation": "O exemplo apresenta assimetria na percepção de uma perda e de um ganho equivalentes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Exame CFP® · oito módulos e programa detalhado",
+        "url": "https://www.planejar.org.br/conheca-o-exame"
+      },
+      {
+        "title": "Planejar · estrutura e duração da prova completa",
+        "url": "https://www.planejar.org.br/prova-completa"
+      },
+      {
+        "title": "Planejar · prova modular",
+        "url": "https://www.planejar.org.br/prova-modular"
+      }
+    ]
+  },
+  {
+    "id": "cpa",
+    "title": "CPA",
+    "issuer": "ANBIMA",
+    "notice": "",
+    "chapters": [
+      {
+        "title": "Sistema Financeiro Nacional",
+        "paragraphs": [
+          "Separe a norma da execução. O Conselho Monetário Nacional estabelece diretrizes no âmbito de suas competências. Banco Central e CVM exercem atribuições executivas e de supervisão em seus respectivos âmbitos.",
+          "Em uma questão sobre ofertas públicas de valores mobiliários, identifique primeiro o mercado envolvido. Uma corretora ser uma instituição financeira não torna toda questão sobre ela uma matéria exclusiva do Banco Central."
+        ]
+      },
+      {
+        "title": "Risco, retorno e liquidez",
+        "paragraphs": [
+          "Risco de crédito é a possibilidade de descumprimento. Risco de mercado decorre de variações de preços e taxas. Risco de liquidez envolve dificuldade para negociar ou resgatar em prazo e condições adequados.",
+          "Compare o prazo em que o dinheiro será necessário com o prazo de resgate do investimento. A rentabilidade esperada não resolve a falta de disponibilidade na data da obrigação."
+        ]
+      },
+      {
+        "title": "Renda fixa e marcação a mercado",
+        "paragraphs": [
+          "Em um título prefixado, a taxa contratada é conhecida na aplicação. A venda antes do vencimento ocorre ao preço disponível no mercado. Quando as taxas exigidas sobem, o preço de um título prefixado existente tende a cair, mantidas as demais condições.",
+          "Para separar os efeitos, compare dois títulos com fluxos idênticos e taxas de desconto diferentes. A taxa maior reduz o valor presente dos fluxos."
+        ]
+      },
+      {
+        "title": "Fundos e diversificação",
+        "paragraphs": [
+          "Uma cota representa uma fração do patrimônio do fundo. Leia a política de investimento, os custos e os prazos de cotização e pagamento. Fundos com nomes parecidos podem assumir riscos diferentes.",
+          "Uma carteira com muitos ativos altamente correlacionados pode continuar concentrada em um mesmo fator de risco. Compare as exposições dos ativos e fundos, além do número de posições."
+        ]
+      },
+      {
+        "title": "Adequação e relacionamento",
+        "paragraphs": [
+          "A adequação considera objetivo, horizonte, situação financeira, conhecimento e tolerância a risco. A capacidade de suportar perdas pode divergir da disposição declarada para correr risco.",
+          "Se o cliente informa uma nova obrigação de curto prazo, atualize o diagnóstico antes de reaproveitar uma recomendação feita para um objetivo distante. Explique os riscos e registre a justificativa."
+        ]
+      },
+      {
+        "title": "Ética e conflitos de interesse",
+        "paragraphs": [
+          "Identifique quando incentivos, remuneração ou interesses pessoais podem afetar a análise. Informe os conflitos conforme a regra aplicável e registre o motivo da recomendação.",
+          "Compare alternativas a partir do objetivo do cliente, do risco, da liquidez e dos custos. Remuneração comercial da instituição não substitui a análise de adequação."
+        ]
+      },
+      {
+        "title": "Juros compostos e inflação",
+        "paragraphs": [
+          "Na capitalização composta, os juros de um período são incorporados à base do próximo. Para achar o ganho real, divida o fator nominal pelo fator de inflação e subtraia 1.",
+          "Com ganho nominal de 10% e inflação de 5%, a taxa real é aproximadamente 4,76%, calculada como 1,10 ÷ 1,05 − 1."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "sf1",
+        "topic": "Sistema Financeiro Nacional",
+        "prompt": "Qual órgão exerce atribuições de supervisão no mercado de valores mobiliários?",
+        "options": [
+          "Conselho Nacional de Seguros Privados",
+          "Tesouro Nacional",
+          "CVM",
+          "Receita Federal"
+        ],
+        "answer": 2,
+        "explanation": "A CVM atua no mercado de valores mobiliários. Para resolver a questão, identifique o segmento antes de escolher o órgão."
+      },
+      {
+        "id": "sf2",
+        "topic": "Sistema Financeiro Nacional",
+        "prompt": "Uma questão pede a entidade que emite as diretrizes gerais de política monetária no SFN. Qual é a resposta?",
+        "options": [
+          "Comissão de Valores Mobiliários",
+          "Conselho Monetário Nacional",
+          "Tesouro Nacional",
+          "B3"
+        ],
+        "answer": 1,
+        "explanation": "O CMN é órgão normativo. A execução de medidas de política monetária cabe ao Banco Central em seu âmbito."
+      },
+      {
+        "id": "risco1",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "Um emissor deixa de pagar os juros prometidos no prazo. Qual risco se materializou?",
+        "options": [
+          "Risco de crédito",
+          "Risco de inflação",
+          "Risco cambial",
+          "Risco de reinvestimento"
+        ],
+        "answer": 0,
+        "explanation": "O evento central é o descumprimento de uma obrigação do emissor, que caracteriza risco de crédito."
+      },
+      {
+        "id": "risco2",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "Um título aparece na carteira, mas o investidor só consegue vendê-lo rapidamente com grande desconto. Qual risco está em destaque?",
+        "options": [
+          "Risco de longevidade",
+          "Risco sucessório",
+          "Risco operacional de cadastro",
+          "Risco de liquidez"
+        ],
+        "answer": 3,
+        "explanation": "A dificuldade de converter o ativo em dinheiro a preço razoável é um problema de liquidez."
+      },
+      {
+        "id": "rf1",
+        "topic": "Renda fixa e marcação a mercado",
+        "prompt": "Mantidas as demais condições, o que tende a acontecer com o preço de um título prefixado quando a taxa de mercado sobe?",
+        "options": [
+          "Subir na mesma proporção",
+          "Continuar igual até o vencimento",
+          "Cair",
+          "Tornar-se igual ao cupom"
+        ],
+        "answer": 2,
+        "explanation": "O aumento da taxa de desconto reduz o valor presente dos fluxos futuros."
+      },
+      {
+        "id": "fundos1",
+        "topic": "Fundos e diversificação",
+        "prompt": "O que uma cota de fundo representa?",
+        "options": [
+          "Uma garantia de retorno do gestor",
+          "Uma fração do patrimônio do fundo",
+          "Um empréstimo direto obrigatório ao administrador",
+          "Um seguro contra qualquer perda"
+        ],
+        "answer": 1,
+        "explanation": "A cota é uma fração do patrimônio. Seu valor pode variar com a carteira e os custos."
+      },
+      {
+        "id": "ad1",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Uma pessoa precisa do recurso dentro de dois meses. Qual característica do produto deve receber atenção imediata?",
+        "options": [
+          "Prazo e condições de resgate",
+          "Identidade visual do emissor",
+          "Retorno histórico de uma década apenas",
+          "Comissão do distribuidor apenas"
+        ],
+        "answer": 0,
+        "explanation": "O resgate deve ser compatível com o horizonte do objetivo. Retornos históricos não resolvem um problema de prazo."
+      },
+      {
+        "id": "et1",
+        "topic": "Ética e conflitos de interesse",
+        "prompt": "Um produto paga comissão maior ao distribuidor. Que cuidado é necessário ao compará-lo com alternativas?",
+        "options": [
+          "Recomendar o produto por padrão",
+          "Omitir custos para simplificar a explicação",
+          "Descartar a necessidade de justificar a decisão",
+          "Identificar o conflito e analisar a adequação ao cliente"
+        ],
+        "answer": 3,
+        "explanation": "A remuneração pode criar conflito. A análise deve permanecer vinculada ao interesse e às necessidades do cliente."
+      },
+      {
+        "id": "et2",
+        "topic": "Ética e conflitos de interesse",
+        "prompt": "Ao explicar um produto com risco de perda, qual abordagem é adequada?",
+        "options": [
+          "Prometer rentabilidade para facilitar a decisão",
+          "Apresentar somente o cenário favorável",
+          "Apresentar as condições e os riscos em linguagem compreensível",
+          "Usar o desempenho passado como garantia"
+        ],
+        "answer": 2,
+        "explanation": "Uma decisão informada depende de conhecer o funcionamento do produto, inclusive situações adversas."
+      },
+      {
+        "id": "ju2",
+        "topic": "Juros compostos e inflação",
+        "prompt": "R$ 1.000 rendem 10% por período, com capitalização composta e sem custos. Qual o saldo ao final de dois períodos?",
+        "options": [
+          "R$ 1.200",
+          "R$ 1.210",
+          "R$ 1.110",
+          "R$ 1.020"
+        ],
+        "answer": 1,
+        "explanation": "Multiplique 1.000 por 1,10 duas vezes. No segundo período incidem juros sobre o saldo de R$ 1.100."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Programa oficial das certificações de distribuição",
+        "url": "https://www.anbima.com.br/pt_br/especial/pds-certificacoes-distribuicao.htm"
+      },
+      {
+        "title": "Caderno oficial de questões da CPA",
+        "url": "https://www.anbima.com.br/data/files/DF/86/EE/B6/EB6F8910C03A3F89B82BA2A8/Caderno-de-questoes-CPA.pdf"
+      }
+    ]
+  },
+  {
+    "id": "c-pro-r",
+    "title": "C-Pro R",
+    "issuer": "ANBIMA",
+    "notice": "",
+    "chapters": [
+      {
+        "title": "Adequação e relacionamento",
+        "paragraphs": [
+          "A adequação considera objetivo, horizonte, situação financeira, conhecimento e tolerância a risco. A capacidade de suportar perdas pode divergir da disposição declarada para correr risco.",
+          "Se o cliente informa uma nova obrigação de curto prazo, atualize o diagnóstico antes de reaproveitar uma recomendação feita para um objetivo distante. Explique os riscos e registre a justificativa."
+        ]
+      },
+      {
+        "title": "Ética e conflitos de interesse",
+        "paragraphs": [
+          "Identifique quando incentivos, remuneração ou interesses pessoais podem afetar a análise. Informe os conflitos conforme a regra aplicável e registre o motivo da recomendação.",
+          "Compare alternativas a partir do objetivo do cliente, do risco, da liquidez e dos custos. Remuneração comercial da instituição não substitui a análise de adequação."
+        ]
+      },
+      {
+        "title": "Risco, retorno e liquidez",
+        "paragraphs": [
+          "Risco de crédito é a possibilidade de descumprimento. Risco de mercado decorre de variações de preços e taxas. Risco de liquidez envolve dificuldade para negociar ou resgatar em prazo e condições adequados.",
+          "Compare o prazo em que o dinheiro será necessário com o prazo de resgate do investimento. A rentabilidade esperada não resolve a falta de disponibilidade na data da obrigação."
+        ]
+      },
+      {
+        "title": "Fundos e diversificação",
+        "paragraphs": [
+          "Uma cota representa uma fração do patrimônio do fundo. Leia a política de investimento, os custos e os prazos de cotização e pagamento. Fundos com nomes parecidos podem assumir riscos diferentes.",
+          "Uma carteira com muitos ativos altamente correlacionados pode continuar concentrada em um mesmo fator de risco. Compare as exposições dos ativos e fundos, além do número de posições."
+        ]
+      },
+      {
+        "title": "Carteiras, indicadores e risco",
+        "paragraphs": [
+          "Covariância e correlação ajudam a analisar como os retornos variam em conjunto. Duration mede a sensibilidade do preço da renda fixa a taxas. O índice de Sharpe compara retorno excedente com a volatilidade total, em bases compatíveis.",
+          "Em uma carteira com pesos-alvo, rebalancear significa aproximar os pesos atuais dos pesos desejados. Considere custos, impostos e restrições antes de mudar as posições."
+        ]
+      },
+      {
+        "title": "VIII. Psicologia no planejamento financeiro",
+        "paragraphs": [
+          "Ancoragem é a tendência de dar peso excessivo a uma referência inicial. Aversão à perda pode tornar perdas percebidas mais relevantes que ganhos equivalentes.",
+          "Peça que o cliente compare cenários com dados atuais e revise critérios por escrito. Isso reduz a dependência de uma impressão inicial ou de eventos recentes."
+        ]
+      },
+      {
+        "title": "II. Gestão financeira",
+        "paragraphs": [
+          "O fluxo de caixa mede entradas e saídas em um período. O balanço patrimonial mostra ativos e passivos em uma data. O patrimônio líquido corresponde à diferença entre ambos.",
+          "Ao comparar dívidas, observe custos, prazos, multas e liquidez. Uma parcela menor pode resultar de um prazo maior e aumentar o custo total."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "ad1",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Uma pessoa precisa do recurso dentro de dois meses. Qual característica do produto deve receber atenção imediata?",
+        "options": [
+          "Identidade visual do emissor",
+          "Retorno histórico de uma década apenas",
+          "Comissão do distribuidor apenas",
+          "Prazo e condições de resgate"
+        ],
+        "answer": 3,
+        "explanation": "O resgate deve ser compatível com o horizonte do objetivo. Retornos históricos não resolvem um problema de prazo."
+      },
+      {
+        "id": "ad2",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Um cliente declara tolerância alta a perdas, mas precisa do capital para despesas essenciais no mês seguinte. Qual análise é necessária?",
+        "options": [
+          "Considerar somente a tolerância declarada",
+          "Usar unicamente a idade como medida de risco",
+          "Distinguir disposição para correr risco de capacidade financeira de absorver perdas",
+          "Manter o perfil antigo sem conferir o objetivo"
+        ],
+        "answer": 2,
+        "explanation": "Tolerância é subjetiva. Uma obrigação próxima reduz a margem financeira para perda ou demora no resgate."
+      },
+      {
+        "id": "ad3",
+        "topic": "Adequação e relacionamento",
+        "prompt": "O cliente informa que perdeu sua principal fonte de renda. Qual é o próximo passo antes de revisar suas aplicações?",
+        "options": [
+          "Aumentar automaticamente a exposição a risco",
+          "Atualizar os dados e reavaliar objetivos, liquidez e restrições",
+          "Assumir que a reserva de emergência continua suficiente",
+          "Ignorar a mudança até o fim do ano"
+        ],
+        "answer": 1,
+        "explanation": "Uma alteração de renda pode mudar a capacidade de poupança e de suportar riscos. O diagnóstico deve ser atualizado."
+      },
+      {
+        "id": "ad4",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Ao propor um produto após coletar o perfil, qual registro ajuda a demonstrar a adequação?",
+        "options": [
+          "A relação entre características do produto e objetivos, restrições e riscos do cliente",
+          "Somente a meta de vendas",
+          "A taxa histórica mais alta",
+          "A lista de produtos mais vendidos"
+        ],
+        "answer": 0,
+        "explanation": "O registro explica por que a recomendação faz sentido para aquele caso e permite revisar as premissas depois."
+      },
+      {
+        "id": "et1",
+        "topic": "Ética e conflitos de interesse",
+        "prompt": "Um produto paga comissão maior ao distribuidor. Que cuidado é necessário ao compará-lo com alternativas?",
+        "options": [
+          "Recomendar o produto por padrão",
+          "Omitir custos para simplificar a explicação",
+          "Descartar a necessidade de justificar a decisão",
+          "Identificar o conflito e analisar a adequação ao cliente"
+        ],
+        "answer": 3,
+        "explanation": "A remuneração pode criar conflito. A análise deve permanecer vinculada ao interesse e às necessidades do cliente."
+      },
+      {
+        "id": "et2",
+        "topic": "Ética e conflitos de interesse",
+        "prompt": "Ao explicar um produto com risco de perda, qual abordagem é adequada?",
+        "options": [
+          "Prometer rentabilidade para facilitar a decisão",
+          "Apresentar somente o cenário favorável",
+          "Apresentar as condições e os riscos em linguagem compreensível",
+          "Usar o desempenho passado como garantia"
+        ],
+        "answer": 2,
+        "explanation": "Uma decisão informada depende de conhecer o funcionamento do produto, inclusive situações adversas."
+      },
+      {
+        "id": "fundos3",
+        "topic": "Fundos e diversificação",
+        "prompt": "Três fundos diferentes investem quase tudo no mesmo setor. Qual conclusão é mais adequada?",
+        "options": [
+          "A existência de três fundos elimina a concentração",
+          "A carteira pode permanecer concentrada nesse setor",
+          "O risco de crédito deixa de existir",
+          "Os retornos passarão a ser independentes"
+        ],
+        "answer": 1,
+        "explanation": "Diversificação depende das exposições subjacentes. Vários veículos podem carregar o mesmo risco."
+      },
+      {
+        "id": "car3",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "O peso de renda variável ficou acima do alvo após alta de preços. Qual é o objetivo de rebalancear?",
+        "options": [
+          "Aproximar a carteira dos pesos-alvo",
+          "Maximizar a posição que mais subiu",
+          "Eliminar custos das futuras operações",
+          "Aumentar o retorno garantido da carteira"
+        ],
+        "answer": 0,
+        "explanation": "Rebalancear restabelece a alocação escolhida e requer avaliar custos, impostos e restrições."
+      },
+      {
+        "id": "psic1",
+        "topic": "VIII. Psicologia no planejamento financeiro",
+        "prompt": "Uma pessoa continua se guiando pelo preço antigo de um ativo mesmo após fatos novos relevantes. Qual viés é mais compatível?",
+        "options": [
+          "Diversificação",
+          "Rebalanceamento",
+          "Transferência de risco",
+          "Ancoragem"
+        ],
+        "answer": 3,
+        "explanation": "Ancoragem ocorre quando uma referência inicial conserva peso excessivo na decisão."
+      },
+      {
+        "id": "caixa2",
+        "topic": "II. Gestão financeira",
+        "prompt": "Qual demonstrativo responde se houve sobra ou falta de dinheiro ao longo do mês?",
+        "options": [
+          "Balanço patrimonial em uma data isolada",
+          "Lista de beneficiários",
+          "Fluxo de caixa",
+          "Inventário de apólices"
+        ],
+        "answer": 2,
+        "explanation": "O fluxo de caixa compara entradas e saídas ao longo do período."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Programa oficial das certificações de distribuição",
+        "url": "https://www.anbima.com.br/pt_br/especial/pds-certificacoes-distribuicao.htm"
+      },
+      {
+        "title": "Caderno oficial de questões da C-Pro R",
+        "url": "https://www.anbima.com.br/data/files/07/E7/B8/A3/0C6F8910C03A3F89B82BA2A8/Caderno-de-questoes-C-Pro-R.pdf"
+      }
+    ]
+  },
+  {
+    "id": "c-pro-i",
+    "title": "C-Pro I",
+    "issuer": "ANBIMA",
+    "notice": "",
+    "chapters": [
+      {
+        "title": "Carteiras, indicadores e risco",
+        "paragraphs": [
+          "Covariância e correlação ajudam a analisar como os retornos variam em conjunto. Duration mede a sensibilidade do preço da renda fixa a taxas. O índice de Sharpe compara retorno excedente com a volatilidade total, em bases compatíveis.",
+          "Em uma carteira com pesos-alvo, rebalancear significa aproximar os pesos atuais dos pesos desejados. Considere custos, impostos e restrições antes de mudar as posições."
+        ]
+      },
+      {
+        "title": "Renda fixa e marcação a mercado",
+        "paragraphs": [
+          "Em um título prefixado, a taxa contratada é conhecida na aplicação. A venda antes do vencimento ocorre ao preço disponível no mercado. Quando as taxas exigidas sobem, o preço de um título prefixado existente tende a cair, mantidas as demais condições.",
+          "Para separar os efeitos, compare dois títulos com fluxos idênticos e taxas de desconto diferentes. A taxa maior reduz o valor presente dos fluxos."
+        ]
+      },
+      {
+        "title": "Risco, retorno e liquidez",
+        "paragraphs": [
+          "Risco de crédito é a possibilidade de descumprimento. Risco de mercado decorre de variações de preços e taxas. Risco de liquidez envolve dificuldade para negociar ou resgatar em prazo e condições adequados.",
+          "Compare o prazo em que o dinheiro será necessário com o prazo de resgate do investimento. A rentabilidade esperada não resolve a falta de disponibilidade na data da obrigação."
+        ]
+      },
+      {
+        "title": "Fundos e diversificação",
+        "paragraphs": [
+          "Uma cota representa uma fração do patrimônio do fundo. Leia a política de investimento, os custos e os prazos de cotização e pagamento. Fundos com nomes parecidos podem assumir riscos diferentes.",
+          "Uma carteira com muitos ativos altamente correlacionados pode continuar concentrada em um mesmo fator de risco. Compare as exposições dos ativos e fundos, além do número de posições."
+        ]
+      },
+      {
+        "title": "Juros compostos e inflação",
+        "paragraphs": [
+          "Na capitalização composta, os juros de um período são incorporados à base do próximo. Para achar o ganho real, divida o fator nominal pelo fator de inflação e subtraia 1.",
+          "Com ganho nominal de 10% e inflação de 5%, a taxa real é aproximadamente 4,76%, calculada como 1,10 ÷ 1,05 − 1."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "car1",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Qual medida é mais apropriada para comparar a sensibilidade de dois títulos de renda fixa a pequenas variações de taxas?",
+        "options": [
+          "Duration modificada",
+          "Valor nominal isolado",
+          "Número de cotistas",
+          "Taxa de inflação histórica isolada"
+        ],
+        "answer": 0,
+        "explanation": "Duration modificada aproxima a variação percentual do preço para uma pequena mudança de taxa."
+      },
+      {
+        "id": "car2",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Dois ativos têm correlação menos positiva que outra combinação de ativos semelhantes. Que efeito isso pode favorecer?",
+        "options": [
+          "Eliminação de todo risco de crédito",
+          "Garantia de ganho no curto prazo",
+          "Aumento obrigatório do retorno esperado",
+          "Menor volatilidade da carteira, mantido o restante constante"
+        ],
+        "answer": 3,
+        "explanation": "A correlação menor reduz a contribuição conjunta para a volatilidade, se pesos e volatilidades individuais forem iguais."
+      },
+      {
+        "id": "car3",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "O peso de renda variável ficou acima do alvo após alta de preços. Qual é o objetivo de rebalancear?",
+        "options": [
+          "Maximizar a posição que mais subiu",
+          "Eliminar custos das futuras operações",
+          "Aproximar a carteira dos pesos-alvo",
+          "Aumentar o retorno garantido da carteira"
+        ],
+        "answer": 2,
+        "explanation": "Rebalancear restabelece a alocação escolhida e requer avaliar custos, impostos e restrições."
+      },
+      {
+        "id": "car4",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "O índice de Sharpe relaciona o retorno excedente a qual medida no denominador?",
+        "options": [
+          "Vencimento médio",
+          "Volatilidade total do retorno",
+          "Número de ativos",
+          "Inflação acumulada apenas"
+        ],
+        "answer": 1,
+        "explanation": "Sharpe mede retorno excedente por unidade de volatilidade total, com taxas e retornos comparáveis."
+      },
+      {
+        "id": "car5",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Em um teste de estresse de carteira, qual é o objetivo principal?",
+        "options": [
+          "Avaliar perdas e exposições sob cenários adversos hipotéticos",
+          "Prever com exatidão a cotação de amanhã",
+          "Garantir que a carteira ficará sempre positiva",
+          "Substituir o acompanhamento de liquidez"
+        ],
+        "answer": 0,
+        "explanation": "O teste de estresse examina a sensibilidade a choques e pode revelar concentrações que a rotina não destaca."
+      },
+      {
+        "id": "rf1",
+        "topic": "Renda fixa e marcação a mercado",
+        "prompt": "Mantidas as demais condições, o que tende a acontecer com o preço de um título prefixado quando a taxa de mercado sobe?",
+        "options": [
+          "Subir na mesma proporção",
+          "Continuar igual até o vencimento",
+          "Tornar-se igual ao cupom",
+          "Cair"
+        ],
+        "answer": 3,
+        "explanation": "O aumento da taxa de desconto reduz o valor presente dos fluxos futuros."
+      },
+      {
+        "id": "rf2",
+        "topic": "Renda fixa e marcação a mercado",
+        "prompt": "Um título prefixado é vendido antes do vencimento. Qual informação determina o valor obtido na venda?",
+        "options": [
+          "A taxa contratada multiplicada pelo tempo",
+          "O valor de vencimento em qualquer cenário",
+          "O preço negociado naquele momento",
+          "O percentual de inflação do contrato"
+        ],
+        "answer": 2,
+        "explanation": "A saída antecipada ocorre a preço de mercado. A taxa pactuada não fixa o preço de negociação antecipada."
+      },
+      {
+        "id": "fundos3",
+        "topic": "Fundos e diversificação",
+        "prompt": "Três fundos diferentes investem quase tudo no mesmo setor. Qual conclusão é mais adequada?",
+        "options": [
+          "A existência de três fundos elimina a concentração",
+          "A carteira pode permanecer concentrada nesse setor",
+          "O risco de crédito deixa de existir",
+          "Os retornos passarão a ser independentes"
+        ],
+        "answer": 1,
+        "explanation": "Diversificação depende das exposições subjacentes. Vários veículos podem carregar o mesmo risco."
+      },
+      {
+        "id": "risco3",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "O preço de um ativo cai após uma mudança nas taxas negociadas. Qual risco descreve diretamente essa oscilação?",
+        "options": [
+          "Risco de mercado",
+          "Risco de crédito do emissor",
+          "Risco jurídico da sucessão",
+          "Risco de identificação do cliente"
+        ],
+        "answer": 0,
+        "explanation": "A variação de preços ou taxas é manifestação de risco de mercado. Não foi mencionado inadimplemento."
+      },
+      {
+        "id": "ju1",
+        "topic": "Juros compostos e inflação",
+        "prompt": "Qual é a taxa real aproximada para um ganho nominal de 10% e inflação de 5% no mesmo período?",
+        "options": [
+          "5,00% exatos",
+          "15,00%",
+          "0,50%",
+          "4,76%"
+        ],
+        "answer": 3,
+        "explanation": "A taxa real é 1,10 ÷ 1,05 − 1, aproximadamente 4,76%."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Programa oficial das certificações de distribuição",
+        "url": "https://www.anbima.com.br/pt_br/especial/pds-certificacoes-distribuicao.htm"
+      },
+      {
+        "title": "Caderno oficial de questões da C-Pro I",
+        "url": "https://www.anbima.com.br/data/files/28/67/1B/28/FB6F8910C03A3F89B82BA2A8/Caderno-de-questoes-C-Pro-I.pdf"
+      }
+    ]
+  },
+  {
+    "id": "cpa-10",
+    "title": "CPA-10",
+    "issuer": "ANBIMA",
+    "notice": "Material de revisão do modelo anterior. Para uma nova certificação, consulte as trilhas CPA, C-Pro R e C-Pro I e as regras oficiais de transição.",
+    "chapters": [
+      {
+        "title": "Sistema Financeiro Nacional",
+        "paragraphs": [
+          "Separe a norma da execução. O Conselho Monetário Nacional estabelece diretrizes no âmbito de suas competências. Banco Central e CVM exercem atribuições executivas e de supervisão em seus respectivos âmbitos.",
+          "Em uma questão sobre ofertas públicas de valores mobiliários, identifique primeiro o mercado envolvido. Uma corretora ser uma instituição financeira não torna toda questão sobre ela uma matéria exclusiva do Banco Central."
+        ]
+      },
+      {
+        "title": "Risco, retorno e liquidez",
+        "paragraphs": [
+          "Risco de crédito é a possibilidade de descumprimento. Risco de mercado decorre de variações de preços e taxas. Risco de liquidez envolve dificuldade para negociar ou resgatar em prazo e condições adequados.",
+          "Compare o prazo em que o dinheiro será necessário com o prazo de resgate do investimento. A rentabilidade esperada não resolve a falta de disponibilidade na data da obrigação."
+        ]
+      },
+      {
+        "title": "Renda fixa e marcação a mercado",
+        "paragraphs": [
+          "Em um título prefixado, a taxa contratada é conhecida na aplicação. A venda antes do vencimento ocorre ao preço disponível no mercado. Quando as taxas exigidas sobem, o preço de um título prefixado existente tende a cair, mantidas as demais condições.",
+          "Para separar os efeitos, compare dois títulos com fluxos idênticos e taxas de desconto diferentes. A taxa maior reduz o valor presente dos fluxos."
+        ]
+      },
+      {
+        "title": "Fundos e diversificação",
+        "paragraphs": [
+          "Uma cota representa uma fração do patrimônio do fundo. Leia a política de investimento, os custos e os prazos de cotização e pagamento. Fundos com nomes parecidos podem assumir riscos diferentes.",
+          "Uma carteira com muitos ativos altamente correlacionados pode continuar concentrada em um mesmo fator de risco. Compare as exposições dos ativos e fundos, além do número de posições."
+        ]
+      },
+      {
+        "title": "Juros compostos e inflação",
+        "paragraphs": [
+          "Na capitalização composta, os juros de um período são incorporados à base do próximo. Para achar o ganho real, divida o fator nominal pelo fator de inflação e subtraia 1.",
+          "Com ganho nominal de 10% e inflação de 5%, a taxa real é aproximadamente 4,76%, calculada como 1,10 ÷ 1,05 − 1."
+        ]
+      },
+      {
+        "title": "Ética e conflitos de interesse",
+        "paragraphs": [
+          "Identifique quando incentivos, remuneração ou interesses pessoais podem afetar a análise. Informe os conflitos conforme a regra aplicável e registre o motivo da recomendação.",
+          "Compare alternativas a partir do objetivo do cliente, do risco, da liquidez e dos custos. Remuneração comercial da instituição não substitui a análise de adequação."
+        ]
+      },
+      {
+        "title": "Adequação e relacionamento",
+        "paragraphs": [
+          "A adequação considera objetivo, horizonte, situação financeira, conhecimento e tolerância a risco. A capacidade de suportar perdas pode divergir da disposição declarada para correr risco.",
+          "Se o cliente informa uma nova obrigação de curto prazo, atualize o diagnóstico antes de reaproveitar uma recomendação feita para um objetivo distante. Explique os riscos e registre a justificativa."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "sf1",
+        "topic": "Sistema Financeiro Nacional",
+        "prompt": "Qual órgão exerce atribuições de supervisão no mercado de valores mobiliários?",
+        "options": [
+          "Conselho Nacional de Seguros Privados",
+          "CVM",
+          "Tesouro Nacional",
+          "Receita Federal"
+        ],
+        "answer": 1,
+        "explanation": "A CVM atua no mercado de valores mobiliários. Para resolver a questão, identifique o segmento antes de escolher o órgão."
+      },
+      {
+        "id": "sf2",
+        "topic": "Sistema Financeiro Nacional",
+        "prompt": "Uma questão pede a entidade que emite as diretrizes gerais de política monetária no SFN. Qual é a resposta?",
+        "options": [
+          "Conselho Monetário Nacional",
+          "Comissão de Valores Mobiliários",
+          "Tesouro Nacional",
+          "B3"
+        ],
+        "answer": 0,
+        "explanation": "O CMN é órgão normativo. A execução de medidas de política monetária cabe ao Banco Central em seu âmbito."
+      },
+      {
+        "id": "risco1",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "Um emissor deixa de pagar os juros prometidos no prazo. Qual risco se materializou?",
+        "options": [
+          "Risco de inflação",
+          "Risco cambial",
+          "Risco de reinvestimento",
+          "Risco de crédito"
+        ],
+        "answer": 3,
+        "explanation": "O evento central é o descumprimento de uma obrigação do emissor, que caracteriza risco de crédito."
+      },
+      {
+        "id": "risco2",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "Um título aparece na carteira, mas o investidor só consegue vendê-lo rapidamente com grande desconto. Qual risco está em destaque?",
+        "options": [
+          "Risco de longevidade",
+          "Risco sucessório",
+          "Risco de liquidez",
+          "Risco operacional de cadastro"
+        ],
+        "answer": 2,
+        "explanation": "A dificuldade de converter o ativo em dinheiro a preço razoável é um problema de liquidez."
+      },
+      {
+        "id": "risco3",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "O preço de um ativo cai após uma mudança nas taxas negociadas. Qual risco descreve diretamente essa oscilação?",
+        "options": [
+          "Risco de crédito do emissor",
+          "Risco de mercado",
+          "Risco jurídico da sucessão",
+          "Risco de identificação do cliente"
+        ],
+        "answer": 1,
+        "explanation": "A variação de preços ou taxas é manifestação de risco de mercado. Não foi mencionado inadimplemento."
+      },
+      {
+        "id": "fundos1",
+        "topic": "Fundos e diversificação",
+        "prompt": "O que uma cota de fundo representa?",
+        "options": [
+          "Uma fração do patrimônio do fundo",
+          "Uma garantia de retorno do gestor",
+          "Um empréstimo direto obrigatório ao administrador",
+          "Um seguro contra qualquer perda"
+        ],
+        "answer": 0,
+        "explanation": "A cota é uma fração do patrimônio. Seu valor pode variar com a carteira e os custos."
+      },
+      {
+        "id": "rf1",
+        "topic": "Renda fixa e marcação a mercado",
+        "prompt": "Mantidas as demais condições, o que tende a acontecer com o preço de um título prefixado quando a taxa de mercado sobe?",
+        "options": [
+          "Subir na mesma proporção",
+          "Continuar igual até o vencimento",
+          "Tornar-se igual ao cupom",
+          "Cair"
+        ],
+        "answer": 3,
+        "explanation": "O aumento da taxa de desconto reduz o valor presente dos fluxos futuros."
+      },
+      {
+        "id": "ju2",
+        "topic": "Juros compostos e inflação",
+        "prompt": "R$ 1.000 rendem 10% por período, com capitalização composta e sem custos. Qual o saldo ao final de dois períodos?",
+        "options": [
+          "R$ 1.200",
+          "R$ 1.110",
+          "R$ 1.210",
+          "R$ 1.020"
+        ],
+        "answer": 2,
+        "explanation": "Multiplique 1.000 por 1,10 duas vezes. No segundo período incidem juros sobre o saldo de R$ 1.100."
+      },
+      {
+        "id": "et2",
+        "topic": "Ética e conflitos de interesse",
+        "prompt": "Ao explicar um produto com risco de perda, qual abordagem é adequada?",
+        "options": [
+          "Prometer rentabilidade para facilitar a decisão",
+          "Apresentar as condições e os riscos em linguagem compreensível",
+          "Apresentar somente o cenário favorável",
+          "Usar o desempenho passado como garantia"
+        ],
+        "answer": 1,
+        "explanation": "Uma decisão informada depende de conhecer o funcionamento do produto, inclusive situações adversas."
+      },
+      {
+        "id": "ad1",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Uma pessoa precisa do recurso dentro de dois meses. Qual característica do produto deve receber atenção imediata?",
+        "options": [
+          "Prazo e condições de resgate",
+          "Identidade visual do emissor",
+          "Retorno histórico de uma década apenas",
+          "Comissão do distribuidor apenas"
+        ],
+        "answer": 0,
+        "explanation": "O resgate deve ser compatível com o horizonte do objetivo. Retornos históricos não resolvem um problema de prazo."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Referência histórica CPA-10",
+        "url": "https://www.anbima.com.br/pt_br/educar/certificacoes/cpa-10.htm"
+      },
+      {
+        "title": "Regras de transição da ANBIMA",
+        "url": "https://www.anbima.com.br/pt_br/institucional/comunicados-oficiais/circulares/integra/circular/regras-de-transicao-das-atuais-para-as-novas-certificacoes-de-distribuicao-de-investimento/numero/2024-000040.htm"
+      }
+    ]
+  },
+  {
+    "id": "cpa-20",
+    "title": "CPA-20",
+    "issuer": "ANBIMA",
+    "notice": "Material de revisão do modelo anterior. Para uma nova certificação, consulte as trilhas CPA, C-Pro R e C-Pro I e as regras oficiais de transição.",
+    "chapters": [
+      {
+        "title": "Adequação e relacionamento",
+        "paragraphs": [
+          "A adequação considera objetivo, horizonte, situação financeira, conhecimento e tolerância a risco. A capacidade de suportar perdas pode divergir da disposição declarada para correr risco.",
+          "Se o cliente informa uma nova obrigação de curto prazo, atualize o diagnóstico antes de reaproveitar uma recomendação feita para um objetivo distante. Explique os riscos e registre a justificativa."
+        ]
+      },
+      {
+        "title": "Ética e conflitos de interesse",
+        "paragraphs": [
+          "Identifique quando incentivos, remuneração ou interesses pessoais podem afetar a análise. Informe os conflitos conforme a regra aplicável e registre o motivo da recomendação.",
+          "Compare alternativas a partir do objetivo do cliente, do risco, da liquidez e dos custos. Remuneração comercial da instituição não substitui a análise de adequação."
+        ]
+      },
+      {
+        "title": "Fundos e diversificação",
+        "paragraphs": [
+          "Uma cota representa uma fração do patrimônio do fundo. Leia a política de investimento, os custos e os prazos de cotização e pagamento. Fundos com nomes parecidos podem assumir riscos diferentes.",
+          "Uma carteira com muitos ativos altamente correlacionados pode continuar concentrada em um mesmo fator de risco. Compare as exposições dos ativos e fundos, além do número de posições."
+        ]
+      },
+      {
+        "title": "Renda fixa e marcação a mercado",
+        "paragraphs": [
+          "Em um título prefixado, a taxa contratada é conhecida na aplicação. A venda antes do vencimento ocorre ao preço disponível no mercado. Quando as taxas exigidas sobem, o preço de um título prefixado existente tende a cair, mantidas as demais condições.",
+          "Para separar os efeitos, compare dois títulos com fluxos idênticos e taxas de desconto diferentes. A taxa maior reduz o valor presente dos fluxos."
+        ]
+      },
+      {
+        "title": "Risco, retorno e liquidez",
+        "paragraphs": [
+          "Risco de crédito é a possibilidade de descumprimento. Risco de mercado decorre de variações de preços e taxas. Risco de liquidez envolve dificuldade para negociar ou resgatar em prazo e condições adequados.",
+          "Compare o prazo em que o dinheiro será necessário com o prazo de resgate do investimento. A rentabilidade esperada não resolve a falta de disponibilidade na data da obrigação."
+        ]
+      },
+      {
+        "title": "Carteiras, indicadores e risco",
+        "paragraphs": [
+          "Covariância e correlação ajudam a analisar como os retornos variam em conjunto. Duration mede a sensibilidade do preço da renda fixa a taxas. O índice de Sharpe compara retorno excedente com a volatilidade total, em bases compatíveis.",
+          "Em uma carteira com pesos-alvo, rebalancear significa aproximar os pesos atuais dos pesos desejados. Considere custos, impostos e restrições antes de mudar as posições."
+        ]
+      },
+      {
+        "title": "Juros compostos e inflação",
+        "paragraphs": [
+          "Na capitalização composta, os juros de um período são incorporados à base do próximo. Para achar o ganho real, divida o fator nominal pelo fator de inflação e subtraia 1.",
+          "Com ganho nominal de 10% e inflação de 5%, a taxa real é aproximadamente 4,76%, calculada como 1,10 ÷ 1,05 − 1."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "ad1",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Uma pessoa precisa do recurso dentro de dois meses. Qual característica do produto deve receber atenção imediata?",
+        "options": [
+          "Identidade visual do emissor",
+          "Retorno histórico de uma década apenas",
+          "Prazo e condições de resgate",
+          "Comissão do distribuidor apenas"
+        ],
+        "answer": 2,
+        "explanation": "O resgate deve ser compatível com o horizonte do objetivo. Retornos históricos não resolvem um problema de prazo."
+      },
+      {
+        "id": "ad2",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Um cliente declara tolerância alta a perdas, mas precisa do capital para despesas essenciais no mês seguinte. Qual análise é necessária?",
+        "options": [
+          "Considerar somente a tolerância declarada",
+          "Distinguir disposição para correr risco de capacidade financeira de absorver perdas",
+          "Usar unicamente a idade como medida de risco",
+          "Manter o perfil antigo sem conferir o objetivo"
+        ],
+        "answer": 1,
+        "explanation": "Tolerância é subjetiva. Uma obrigação próxima reduz a margem financeira para perda ou demora no resgate."
+      },
+      {
+        "id": "et1",
+        "topic": "Ética e conflitos de interesse",
+        "prompt": "Um produto paga comissão maior ao distribuidor. Que cuidado é necessário ao compará-lo com alternativas?",
+        "options": [
+          "Identificar o conflito e analisar a adequação ao cliente",
+          "Recomendar o produto por padrão",
+          "Omitir custos para simplificar a explicação",
+          "Descartar a necessidade de justificar a decisão"
+        ],
+        "answer": 0,
+        "explanation": "A remuneração pode criar conflito. A análise deve permanecer vinculada ao interesse e às necessidades do cliente."
+      },
+      {
+        "id": "fundos1",
+        "topic": "Fundos e diversificação",
+        "prompt": "O que uma cota de fundo representa?",
+        "options": [
+          "Uma garantia de retorno do gestor",
+          "Um empréstimo direto obrigatório ao administrador",
+          "Um seguro contra qualquer perda",
+          "Uma fração do patrimônio do fundo"
+        ],
+        "answer": 3,
+        "explanation": "A cota é uma fração do patrimônio. Seu valor pode variar com a carteira e os custos."
+      },
+      {
+        "id": "fundos2",
+        "topic": "Fundos e diversificação",
+        "prompt": "Para avaliar quando o dinheiro de um resgate estará disponível, quais condições devem ser consultadas?",
+        "options": [
+          "Apenas a taxa de administração",
+          "Apenas a data de criação do fundo",
+          "Prazos de cotização e pagamento",
+          "O maior retorno mensal histórico"
+        ],
+        "answer": 2,
+        "explanation": "A cotização define quando a posição é convertida em valor e o pagamento informa quando o dinheiro será disponibilizado."
+      },
+      {
+        "id": "fundos3",
+        "topic": "Fundos e diversificação",
+        "prompt": "Três fundos diferentes investem quase tudo no mesmo setor. Qual conclusão é mais adequada?",
+        "options": [
+          "A existência de três fundos elimina a concentração",
+          "A carteira pode permanecer concentrada nesse setor",
+          "O risco de crédito deixa de existir",
+          "Os retornos passarão a ser independentes"
+        ],
+        "answer": 1,
+        "explanation": "Diversificação depende das exposições subjacentes. Vários veículos podem carregar o mesmo risco."
+      },
+      {
+        "id": "rf2",
+        "topic": "Renda fixa e marcação a mercado",
+        "prompt": "Um título prefixado é vendido antes do vencimento. Qual informação determina o valor obtido na venda?",
+        "options": [
+          "O preço negociado naquele momento",
+          "A taxa contratada multiplicada pelo tempo",
+          "O valor de vencimento em qualquer cenário",
+          "O percentual de inflação do contrato"
+        ],
+        "answer": 0,
+        "explanation": "A saída antecipada ocorre a preço de mercado. A taxa pactuada não fixa o preço de negociação antecipada."
+      },
+      {
+        "id": "car2",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Dois ativos têm correlação menos positiva que outra combinação de ativos semelhantes. Que efeito isso pode favorecer?",
+        "options": [
+          "Eliminação de todo risco de crédito",
+          "Garantia de ganho no curto prazo",
+          "Aumento obrigatório do retorno esperado",
+          "Menor volatilidade da carteira, mantido o restante constante"
+        ],
+        "answer": 3,
+        "explanation": "A correlação menor reduz a contribuição conjunta para a volatilidade, se pesos e volatilidades individuais forem iguais."
+      },
+      {
+        "id": "risco1",
+        "topic": "Risco, retorno e liquidez",
+        "prompt": "Um emissor deixa de pagar os juros prometidos no prazo. Qual risco se materializou?",
+        "options": [
+          "Risco de inflação",
+          "Risco cambial",
+          "Risco de crédito",
+          "Risco de reinvestimento"
+        ],
+        "answer": 2,
+        "explanation": "O evento central é o descumprimento de uma obrigação do emissor, que caracteriza risco de crédito."
+      },
+      {
+        "id": "ju1",
+        "topic": "Juros compostos e inflação",
+        "prompt": "Qual é a taxa real aproximada para um ganho nominal de 10% e inflação de 5% no mesmo período?",
+        "options": [
+          "5,00% exatos",
+          "4,76%",
+          "15,00%",
+          "0,50%"
+        ],
+        "answer": 1,
+        "explanation": "A taxa real é 1,10 ÷ 1,05 − 1, aproximadamente 4,76%."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Programa histórico CPA-20",
+        "url": "https://www.anbima.com.br/data/files/E1/E2/A5/17/8DCA49108056A849EA2BA2A8/PD%20CPA-20_versao%2010.9%20_vigencia%2003.03.2025_%20Marcacoes.pdf"
+      },
+      {
+        "title": "Regras de transição da ANBIMA",
+        "url": "https://www.anbima.com.br/pt_br/institucional/comunicados-oficiais/circulares/integra/circular/regras-de-transicao-das-atuais-para-as-novas-certificacoes-de-distribuicao-de-investimento/numero/2024-000040.htm"
+      }
+    ]
+  },
+  {
+    "id": "cea",
+    "title": "CEA",
+    "issuer": "ANBIMA",
+    "notice": "Material de revisão do modelo anterior. Para uma nova certificação, consulte as trilhas CPA, C-Pro R e C-Pro I e as regras oficiais de transição.",
+    "chapters": [
+      {
+        "title": "Carteiras, indicadores e risco",
+        "paragraphs": [
+          "Covariância e correlação ajudam a analisar como os retornos variam em conjunto. Duration mede a sensibilidade do preço da renda fixa a taxas. O índice de Sharpe compara retorno excedente com a volatilidade total, em bases compatíveis.",
+          "Em uma carteira com pesos-alvo, rebalancear significa aproximar os pesos atuais dos pesos desejados. Considere custos, impostos e restrições antes de mudar as posições."
+        ]
+      },
+      {
+        "title": "Risco, retorno e liquidez",
+        "paragraphs": [
+          "Risco de crédito é a possibilidade de descumprimento. Risco de mercado decorre de variações de preços e taxas. Risco de liquidez envolve dificuldade para negociar ou resgatar em prazo e condições adequados.",
+          "Compare o prazo em que o dinheiro será necessário com o prazo de resgate do investimento. A rentabilidade esperada não resolve a falta de disponibilidade na data da obrigação."
+        ]
+      },
+      {
+        "title": "Renda fixa e marcação a mercado",
+        "paragraphs": [
+          "Em um título prefixado, a taxa contratada é conhecida na aplicação. A venda antes do vencimento ocorre ao preço disponível no mercado. Quando as taxas exigidas sobem, o preço de um título prefixado existente tende a cair, mantidas as demais condições.",
+          "Para separar os efeitos, compare dois títulos com fluxos idênticos e taxas de desconto diferentes. A taxa maior reduz o valor presente dos fluxos."
+        ]
+      },
+      {
+        "title": "Fundos e diversificação",
+        "paragraphs": [
+          "Uma cota representa uma fração do patrimônio do fundo. Leia a política de investimento, os custos e os prazos de cotização e pagamento. Fundos com nomes parecidos podem assumir riscos diferentes.",
+          "Uma carteira com muitos ativos altamente correlacionados pode continuar concentrada em um mesmo fator de risco. Compare as exposições dos ativos e fundos, além do número de posições."
+        ]
+      },
+      {
+        "title": "Juros compostos e inflação",
+        "paragraphs": [
+          "Na capitalização composta, os juros de um período são incorporados à base do próximo. Para achar o ganho real, divida o fator nominal pelo fator de inflação e subtraia 1.",
+          "Com ganho nominal de 10% e inflação de 5%, a taxa real é aproximadamente 4,76%, calculada como 1,10 ÷ 1,05 − 1."
+        ]
+      },
+      {
+        "title": "Adequação e relacionamento",
+        "paragraphs": [
+          "A adequação considera objetivo, horizonte, situação financeira, conhecimento e tolerância a risco. A capacidade de suportar perdas pode divergir da disposição declarada para correr risco.",
+          "Se o cliente informa uma nova obrigação de curto prazo, atualize o diagnóstico antes de reaproveitar uma recomendação feita para um objetivo distante. Explique os riscos e registre a justificativa."
+        ]
+      },
+      {
+        "title": "I. Planejamento financeiro",
+        "paragraphs": [
+          "O trabalho começa pela definição do escopo, dos objetivos e das informações necessárias. Depois vêm análise, recomendações, implementação e acompanhamento.",
+          "Uma mudança importante na vida do cliente pode alterar condições do plano. Registre as premissas e as datas de revisão."
+        ]
+      },
+      {
+        "title": "IV. Planejamento de aposentadoria",
+        "paragraphs": [
+          "Estime a despesa desejada e a renda esperada na aposentadoria, usando valores reais e premissas coerentes. A diferença entre renda e despesa orienta o cálculo de acumulação.",
+          "Longevidade, inflação e sequência de retornos podem mudar o resultado. Compare cenários para que uma única premissa não domine a decisão."
+        ]
+      }
+    ],
+    "questions": [
+      {
+        "id": "ju1",
+        "topic": "Juros compostos e inflação",
+        "prompt": "Qual é a taxa real aproximada para um ganho nominal de 10% e inflação de 5% no mesmo período?",
+        "options": [
+          "5,00% exatos",
+          "15,00%",
+          "0,50%",
+          "4,76%"
+        ],
+        "answer": 3,
+        "explanation": "A taxa real é 1,10 ÷ 1,05 − 1, aproximadamente 4,76%."
+      },
+      {
+        "id": "rf1",
+        "topic": "Renda fixa e marcação a mercado",
+        "prompt": "Mantidas as demais condições, o que tende a acontecer com o preço de um título prefixado quando a taxa de mercado sobe?",
+        "options": [
+          "Subir na mesma proporção",
+          "Continuar igual até o vencimento",
+          "Cair",
+          "Tornar-se igual ao cupom"
+        ],
+        "answer": 2,
+        "explanation": "O aumento da taxa de desconto reduz o valor presente dos fluxos futuros."
+      },
+      {
+        "id": "car1",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Qual medida é mais apropriada para comparar a sensibilidade de dois títulos de renda fixa a pequenas variações de taxas?",
+        "options": [
+          "Valor nominal isolado",
+          "Duration modificada",
+          "Número de cotistas",
+          "Taxa de inflação histórica isolada"
+        ],
+        "answer": 1,
+        "explanation": "Duration modificada aproxima a variação percentual do preço para uma pequena mudança de taxa."
+      },
+      {
+        "id": "car2",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Dois ativos têm correlação menos positiva que outra combinação de ativos semelhantes. Que efeito isso pode favorecer?",
+        "options": [
+          "Menor volatilidade da carteira, mantido o restante constante",
+          "Eliminação de todo risco de crédito",
+          "Garantia de ganho no curto prazo",
+          "Aumento obrigatório do retorno esperado"
+        ],
+        "answer": 0,
+        "explanation": "A correlação menor reduz a contribuição conjunta para a volatilidade, se pesos e volatilidades individuais forem iguais."
+      },
+      {
+        "id": "car3",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "O peso de renda variável ficou acima do alvo após alta de preços. Qual é o objetivo de rebalancear?",
+        "options": [
+          "Maximizar a posição que mais subiu",
+          "Eliminar custos das futuras operações",
+          "Aumentar o retorno garantido da carteira",
+          "Aproximar a carteira dos pesos-alvo"
+        ],
+        "answer": 3,
+        "explanation": "Rebalancear restabelece a alocação escolhida e requer avaliar custos, impostos e restrições."
+      },
+      {
+        "id": "car4",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "O índice de Sharpe relaciona o retorno excedente a qual medida no denominador?",
+        "options": [
+          "Vencimento médio",
+          "Número de ativos",
+          "Volatilidade total do retorno",
+          "Inflação acumulada apenas"
+        ],
+        "answer": 2,
+        "explanation": "Sharpe mede retorno excedente por unidade de volatilidade total, com taxas e retornos comparáveis."
+      },
+      {
+        "id": "car5",
+        "topic": "Carteiras, indicadores e risco",
+        "prompt": "Em um teste de estresse de carteira, qual é o objetivo principal?",
+        "options": [
+          "Prever com exatidão a cotação de amanhã",
+          "Avaliar perdas e exposições sob cenários adversos hipotéticos",
+          "Garantir que a carteira ficará sempre positiva",
+          "Substituir o acompanhamento de liquidez"
+        ],
+        "answer": 1,
+        "explanation": "O teste de estresse examina a sensibilidade a choques e pode revelar concentrações que a rotina não destaca."
+      },
+      {
+        "id": "ad2",
+        "topic": "Adequação e relacionamento",
+        "prompt": "Um cliente declara tolerância alta a perdas, mas precisa do capital para despesas essenciais no mês seguinte. Qual análise é necessária?",
+        "options": [
+          "Distinguir disposição para correr risco de capacidade financeira de absorver perdas",
+          "Considerar somente a tolerância declarada",
+          "Usar unicamente a idade como medida de risco",
+          "Manter o perfil antigo sem conferir o objetivo"
+        ],
+        "answer": 0,
+        "explanation": "Tolerância é subjetiva. Uma obrigação próxima reduz a margem financeira para perda ou demora no resgate."
+      },
+      {
+        "id": "plano1",
+        "topic": "I. Planejamento financeiro",
+        "prompt": "Qual etapa deve vir antes de formular recomendações detalhadas em um planejamento financeiro?",
+        "options": [
+          "Implementar os produtos antes do diagnóstico",
+          "Monitorar um plano que ainda não foi elaborado",
+          "Estimar desempenho sem conhecer o horizonte",
+          "Definir escopo e coletar informações sobre objetivos e situação financeira"
+        ],
+        "answer": 3,
+        "explanation": "Escopo e dados do cliente fundamentam a análise e as recomendações."
+      },
+      {
+        "id": "apos1",
+        "topic": "IV. Planejamento de aposentadoria",
+        "prompt": "Se a longevidade estimada aumenta e as demais premissas ficam iguais, qual efeito tende a aparecer no plano de aposentadoria?",
+        "options": [
+          "O horizonte de pagamento necessariamente diminui",
+          "O risco de inflação desaparece",
+          "Os recursos precisam sustentar mais períodos",
+          "A renda previdenciária dobra por definição"
+        ],
+        "answer": 2,
+        "explanation": "Um período maior de despesas exige reavaliar o montante necessário e os cenários."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Programa histórico da CEA",
+        "url": "https://www.anbima.com.br/data/files/A4/26/DA/CA/DCE569104D404569B82BA2A8/PD%20CEA_versao%202.6%20%20_Vigencia%2003.03.2025_%20Marcacoes.pdf"
+      },
+      {
+        "title": "Regras de transição da ANBIMA",
+        "url": "https://www.anbima.com.br/pt_br/institucional/comunicados-oficiais/circulares/integra/circular/regras-de-transicao-das-atuais-para-as-novas-certificacoes-de-distribuicao-de-investimento/numero/2024-000040.htm"
+      }
+    ]
+  }
+]

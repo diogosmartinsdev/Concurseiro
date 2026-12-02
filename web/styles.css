@@ -208,3 +208,29 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
 .study-progress p { margin: 0; overflow-wrap: anywhere }
 #study-progress-bar { height: .65rem; margin-top: .55rem }
 .study-progress .study-activity { margin-top: .5rem; color: var(--muted); font-size: .9rem }
+
+#certifications-link[aria-current="page"] { color: var(--ink); font-weight: 750; text-decoration-thickness: 2px }
+.certification-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: stretch; gap: .85rem; margin: 1rem 0;
+}
+.certification-card {
+  display: flex; flex-direction: column; gap: .3rem; padding: 1.15rem;
+  background: var(--white); border: 1px solid var(--line); border-radius: .85rem;
+}
+.certification-card:hover { border-color: var(--accent) }
+.certification-card h2 { font-size: 1.18rem; margin: 0 }
+.certification-card p { color: var(--muted); margin: 0; font-size: .9rem }
+.certification-legacy { margin-top: 1.25rem }
+.certification-content {
+  display: grid; gap: 1.3rem; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+}
+.certification-content .source { margin-bottom: .45rem }
+#certification-sources { padding-inline-start: 1.2rem; overflow-wrap: anywhere }
+#certification-sources li + li { margin-top: .5rem }
+#certification-quiz { margin-top: 1rem }
+.certification-controls { margin: .75rem 0 .2rem }
+@media (max-width: 700px) {
+  .certification-content { grid-template-columns: 1fr; gap: .2rem }
+}

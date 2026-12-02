@@ -64,3 +64,7 @@ Ao importar um edital de abertura, o servidor enfileira a geração de aulas e q
 Os editais BANESTES nº 01/2027 e BANESCOR nº 02/2027 foram conferidos com oito e um cargos, respectivamente. Os simulados usam as quantidades e os pesos do quadro de provas. Para outros formatos, o sistema tenta extrair cargos e disciplinas com trechos verificáveis no PDF e gera treino por disciplina. PDFs digitalizados sem texto selecionável e anexos que o aplicativo não consegue interpretar aparecem para conferência. Retificações são arquivadas e precisam ser conferidas ao atualizar o conteúdo.
 
 O conteúdo gerado fica em `data/editais/estudos`. As questões são inéditas e o estudo gerado por IA deve ser conferido com o edital. Se o Ollama estiver desligado, a fila aguarda e tenta novamente.
+
+### Certificações
+
+Em **Certificações**, o aluno encontra material introdutório, fontes oficiais e simulados de 10 questões comentadas para OAB, CFP®, CPA, C-Pro R, C-Pro I, CPA-10, CPA-20 e CEA. O progresso é salvo por conta no navegador. As três trilhas do modelo anterior ficam em uma seção de revisão histórica. Os links oficiais incluem cadernos e gabaritos da OAB, cadernos de exemplos da ANBIMA e programa e formato do CFP®.

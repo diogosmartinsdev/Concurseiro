@@ -439,7 +439,7 @@ async function showAccount(person) {
   $('profile-link').hidden = $('logout').hidden = false
   $('admin-link').hidden = $('administracao').hidden = $('notices-discovery').hidden =
     $('notice-import-direct').hidden = !admin
-  $('notices-link').hidden = false
+  $('notices-link').hidden = $('certifications-link').hidden = false
   showWorkspace()
   $('delete-account-panel').hidden = admin
   $('import-progress').hidden = !legacyProgress().length
@@ -594,14 +594,25 @@ const availableNotices = new Map()
 function showWorkspace(focus = false) {
   if (!account) return
   const noticesPage = $('editais')
+  const certPage = $('certificacoes')
+  const certMatch = /^#certificacoes(?:\/([a-z0-9-]+))?$/.exec(window.location.hash)
+  const wasShowingCertificates = !certPage.hidden
+  certPage.hidden = !certMatch
+  if (certMatch) {
+    $('certifications-link').setAttribute('aria-current', 'page')
+    void showCertifications(certMatch[1], focus)
+  } else {
+    $('certifications-link').removeAttribute('aria-current')
+  }
   const studyMatch = /^#estudo-edital\/([a-z0-9-]+)$/.exec(window.location.hash)
   const showingNotices = Boolean(studyMatch) || ['#editais', '#notices-discovery'].includes(window.location.hash)
   const wasShowingNotices = !noticesPage.hidden
   const enteringNotices = showingNotices && !wasShowingNotices
   noticesPage.hidden = !showingNotices
-  $('estudo').hidden = showingNotices
-  $('suggestion-link').hidden = showingNotices || !contest
-  $('official').hidden = showingNotices || !contest
+  const leavingStudy = showingNotices || Boolean(certMatch)
+  $('estudo').hidden = leavingStudy
+  $('suggestion-link').hidden = leavingStudy || !contest
+  $('official').hidden = leavingStudy || !contest
   if (showingNotices) {
     $('notices-link').setAttribute('aria-current', 'page')
     const wasStudying = Boolean(currentStudy)
@@ -617,7 +628,7 @@ function showWorkspace(focus = false) {
     showImportedStudy()
     $('notices-link').removeAttribute('aria-current')
     clearTimeout(noticesTimer)
-    if (focus && wasShowingNotices) {
+    if (focus && !certMatch && (wasShowingNotices || wasShowingCertificates)) {
       const destination = ['#perfil', '#administracao', '#sugestao'].includes(window.location.hash) ?
         window.location.hash.slice(1) : 'estudo'
       $(destination).scrollIntoView()
@@ -1023,6 +1034,98 @@ $('study-lessons').addEventListener('click', async event => {
   } catch (error) {
     if (!controller.signal.aborted) setStatus('study-audio-status', error.message, true)
   }
+})
+
+let certificationCatalog, certificationRequest, certificationTrack
+let certificationIndex = 0, certificationAnswers = {}
+const certificationKey = () => 'certificacao:' + certificationTrack.id + ':respostas-v1'
+
+async function showCertifications(identifier, focus) {
+  const route = window.location.hash
+  try {
+    if (!certificationCatalog) {
+      setStatus('certification-status', 'Carregando certificações…')
+      certificationRequest ||= api('/certificacoes')
+      certificationCatalog = await certificationRequest
+    }
+    if (window.location.hash !== route) return
+    const list = $('certification-list')
+    const detail = $('certification-detail')
+    const track = certificationCatalog.find(item => item.id === identifier)
+    list.hidden = Boolean(track)
+    detail.hidden = !track
+    setStatus('certification-status', identifier && !track ? 'Trilha não encontrada.' : '')
+    if (!track) {
+      const cards = tracks => tracks.map(item => '<article class="certification-card"><h2><a href="#certificacoes/' +
+        esc(item.id) + '">' + esc(item.title) + '</a></h2><p>' + esc(item.issuer) + '</p></article>').join('')
+      $('certification-active').innerHTML = cards(certificationCatalog.filter(item => !item.notice))
+      $('certification-legacy').innerHTML = cards(certificationCatalog.filter(item => item.notice))
+      certificationTrack = undefined
+      if (focus) $('certifications-heading').focus()
+      return
+    }
+    if (certificationTrack?.id === track.id) return
+    certificationTrack = track
+    certificationIndex = 0
+    try { certificationAnswers = JSON.parse(storage.get(certificationKey()) || '{}') || {} }
+    catch { certificationAnswers = {} }
+    $('certification-title').textContent = track.title
+    $('certification-notice').textContent = track.notice
+    $('certification-notice').hidden = !track.notice
+    $('certification-quiz').open = false
+    $('certification-material').innerHTML = track.chapters.map(chapter =>
+      '<details class="source"><summary>' + esc(chapter.title) + '</summary>' +
+      chapter.paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('') + '</details>').join('')
+    $('certification-sources').innerHTML = track.sources.map(source =>
+      '<li>' + url(source.url, source.title) + '</li>').join('')
+    renderCertificationQuiz()
+    if (focus) $('certification-title').focus()
+  } catch (error) {
+    certificationRequest = undefined
+    if (window.location.hash === route) setStatus('certification-status', error.message, true)
+  }
+}
+
+function renderCertificationQuiz() {
+  const questions = certificationTrack.questions
+  const question = questions[certificationIndex]
+  const answerFor = item => certificationAnswers[item.id]
+  const answered = questions.filter(item => Number.isInteger(answerFor(item))).length
+  const correct = questions.filter(item => answerFor(item) === item.answer).length
+  const selected = answerFor(question)
+  const done = Number.isInteger(selected)
+  $('certification-score').textContent = answered + ' de ' + questions.length + ' respondidas · ' +
+    correct + ' acertos · ' + (answered === questions.length ? 'Nota final ' : 'Nota parcial ') +
+    scoreFormatter.format(correct * 10 / questions.length) + ' / 10'
+  $('certification-question').innerHTML = '<article class="question"><p class="meta">Questão ' +
+    (certificationIndex + 1) + ' de ' + questions.length + ' · ' + esc(question.topic) + '</p><p>' +
+    esc(question.prompt) + '</p><div class="options">' + question.options.map((option, index) => {
+      const style = !done ? '' : index === question.answer ? ' is-correct' : selected === index ? ' is-incorrect' : ''
+      return '<button type="button" class="option' + style + '" aria-pressed="' + (selected === index) +
+        '" data-certification-option="' + index + '"' + (done ? ' disabled' : '') + '>' +
+        'ABCD'[index] + '. ' + esc(option) + '</button>'
+    }).join('') + '</div>' + (done ? '<p class="feedback">' + esc(question.explanation) + '</p>' : '') + '</article>'
+  $('certification-prev').disabled = certificationIndex === 0
+  $('certification-next').disabled = certificationIndex === questions.length - 1
+  $('certification-reset').hidden = !answered
+}
+
+$('certification-question').addEventListener('click', event => {
+  const option = event.target.closest('[data-certification-option]')
+  const question = certificationTrack?.questions[certificationIndex]
+  if (!option || !question || Number.isInteger(certificationAnswers[question.id])) return
+  certificationAnswers[question.id] = Number(option.dataset.certificationOption)
+  storage.set(certificationKey(), JSON.stringify(certificationAnswers))
+  renderCertificationQuiz()
+})
+$('certification-prev').addEventListener('click', () => { certificationIndex--; renderCertificationQuiz() })
+$('certification-next').addEventListener('click', () => { certificationIndex++; renderCertificationQuiz() })
+$('certification-reset').addEventListener('click', () => {
+  if (!window.confirm('Recomeçar o simulado desta certificação?')) return
+  certificationAnswers = {}
+  certificationIndex = 0
+  storage.set(certificationKey(), '{}')
+  renderCertificationQuiz()
 })
 
 async function bootstrap() {
