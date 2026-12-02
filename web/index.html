@@ -129,6 +129,7 @@
         <div id="notices-discovery" hidden>
           <div class="controls"><h3>Buscar nas fontes</h3>
             <button type="button" id="notices-search">Buscar editais agora</button>
+            <button type="button" id="notice-import-direct">Importar PDF do computador</button>
           </div>
         <p id="notices-state" role="status">Carregando fontes…</p>
         <details>
@@ -141,19 +142,29 @@
       <section id="administracao" class="suggestion" aria-labelledby="admin-title" hidden>
         <h2 id="admin-title">Administração</h2>
         <p><a href="#notices-discovery">Procurar editais nas fontes</a></p>
-        <h3>Publicar edital para os alunos</h3>
-        <form id="notice-upload">
-          <label>Nome do concurso <input id="notice-title" maxlength="200" required></label>
-          <label>PDF do edital <input id="notice-file" type="file" accept=".pdf,application/pdf" required></label>
-          <button type="submit">Importar PDF</button>
-        </form>
-        <p id="notice-upload-status" role="status" hidden></p>
         <div class="controls"><h3>Sugestões dos alunos</h3><button type="button" id="admin-refresh">Atualizar lista</button></div>
         <p id="admin-status" role="status" hidden></p>
         <div id="admin-suggestions"></div>
       </section>
     </div>
   </main>
+  <dialog id="notice-dialog" aria-labelledby="notice-dialog-title">
+    <h2 id="notice-dialog-title">Importar edital</h2>
+    <p id="notice-source-row" hidden><a id="notice-official-source" target="_blank" rel="noopener">Abrir fonte para baixar o PDF</a></p>
+    <form id="notice-upload" class="account-form">
+      <label>Nome do concurso <input id="notice-title" minlength="2" maxlength="200" required></label>
+      <label>PDF do edital <input id="notice-file" type="file" accept=".pdf,application/pdf" required></label>
+      <p id="notice-upload-status" role="status" hidden></p>
+      <div class="controls">
+        <button class="primary" type="submit">Publicar para os alunos</button>
+        <button id="notice-cancel" type="button">Cancelar</button>
+      </div>
+    </form>
+    <div id="notice-publication" hidden>
+      <p id="notice-publication-status" role="status"></p>
+      <button id="notice-confirm" type="button">Fechar</button>
+    </div>
+  </dialog>
   <footer class="shell legal-footer">
     <a href="/termos.html">Termos de uso</a>
     <a href="/privacidade.html">Aviso de privacidade</a>

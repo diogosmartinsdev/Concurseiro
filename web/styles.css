@@ -112,3 +112,13 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
   nav { margin-bottom: .65rem }
   .source { padding: .56rem 0 }
 }
+
+#notice-dialog {
+  width: min(32rem, calc(100% - 2rem)); max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.7rem); border: 1px solid var(--line);
+  border-radius: 1rem; background: var(--white); color: var(--ink);
+}
+#notice-dialog::backdrop { background: rgb(16 33 26 / 55%) }
+#notice-dialog input { width: 100% }
+#notice-dialog p { margin: .5rem 0 }
+#notice-dialog .controls { margin-top: .25rem }

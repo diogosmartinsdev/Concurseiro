@@ -609,8 +609,7 @@ async function loadNotices() {
         availableNotices.set(item.code, item)
         return '<article class="question"><h3>' + url(item.url, item.title) + '</h3><p>' +
           esc(item.source + ' · ' + item.status + (source.error ? ' · resultado da última consulta bem-sucedida' : '')) +
-          '</p>' + (account.role === 'admin' ? '<button type="button" data-notice="' + esc(item.code) +
-          '">Vincular PDF a este concurso</button>' : '') + '</article>'
+          '</p><button type="button" data-notice="' + esc(item.code) + '">Importar PDF</button></article>'
       })
     ).join('')
     setStatus('notices-state', running ? 'Buscando publicações nas fontes…' : attempted_at ?
@@ -647,30 +646,46 @@ $('notices-search').addEventListener('click', async () => {
     setStatus('notices-state', error.message, true)
   }
 })
+const noticeDialog = $('notice-dialog')
+const noticeForm = $('notice-upload')
+const noticeSubmit = noticeForm.querySelector('button[type=submit]')
+const noticeCancel = $('notice-cancel')
+
+function openNoticeImport(item) {
+  if (account?.role !== 'admin' || noticeDialog.open) return
+  selectedNotice = item
+  noticeForm.reset()
+  noticeForm.hidden = false
+  $('notice-publication').hidden = true
+  $('notice-source-row').hidden = !item
+  if (item) $('notice-official-source').href = item.url
+  $('notice-title').value = item?.title || ''
+  setStatus('notice-upload-status', '')
+  noticeDialog.showModal()
+  $(item ? 'notice-file' : 'notice-title').focus()
+}
+
+$('notice-import-direct').addEventListener('click', () => openNoticeImport())
 $('notices-results').addEventListener('click', event => {
   const button = event.target.closest('[data-notice]')
-  if (!button || account?.role !== 'admin') return
-  const item = availableNotices.get(button.dataset.notice)
-  if (!item) return
-  selectedNotice = item
-  $('notice-title').value = item.title
-  window.location.hash = 'notice-upload'
-  $('notice-file').focus()
-  setStatus('notice-upload-status', 'Baixe o edital na fonte indicada e selecione o PDF.')
+  const item = button && availableNotices.get(button.dataset.notice)
+  if (item) openNoticeImport(item)
 })
-$('notice-title').addEventListener('input', () => { selectedNotice = undefined })
-$('notice-upload').addEventListener('submit', async event => {
+noticeCancel.addEventListener('click', () => noticeDialog.close())
+$('notice-confirm').addEventListener('click', () => noticeDialog.close())
+noticeDialog.addEventListener('cancel', event => {
+  if (noticeSubmit.disabled) event.preventDefault()
+})
+noticeForm.addEventListener('submit', async event => {
   event.preventDefault()
-  const form = event.currentTarget
-  const button = form.querySelector('button[type=submit]')
   const file = $('notice-file').files[0]
   if (!file) return
   if (file.size > 25 * 1024 * 1024) {
     setStatus('notice-upload-status', 'O PDF pode ter até 25 MB.', true)
     return
   }
-  button.disabled = true
-  setStatus('notice-upload-status', 'Importando PDF…')
+  noticeSubmit.disabled = noticeCancel.disabled = true
+  setStatus('notice-upload-status', 'Publicando edital…')
   try {
     const params = new URLSearchParams({ title: $('notice-title').value })
     if (selectedNotice) params.set('code', selectedNotice.code)
@@ -679,12 +694,15 @@ $('notice-upload').addEventListener('submit', async event => {
     })
     const data = await response.json()
     if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Não foi possível importar o PDF.')
-    form.reset()
-    selectedNotice = undefined
-    setStatus('notice-upload-status', data.already_imported ? 'Este PDF já está na biblioteca.' : 'Edital publicado para os alunos.')
-    await loadImportedNotices()
+    $('notice-source-row').hidden = true
+    noticeForm.hidden = true
+    $('notice-publication').hidden = false
+    setStatus('notice-publication-status', data.already_imported ?
+      'Este PDF já está disponível aos alunos.' : 'Edital publicado. Os alunos já podem baixar o PDF na aba Editais.')
+    $('notice-confirm').focus()
+    void loadImportedNotices()
   } catch (error) { setStatus('notice-upload-status', error.message, true) }
-  finally { button.disabled = false }
+  finally { noticeSubmit.disabled = noticeCancel.disabled = false }
 })
 
 async function bootstrap() {
