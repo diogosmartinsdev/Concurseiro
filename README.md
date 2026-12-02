@@ -67,4 +67,6 @@ O conteúdo gerado fica em `data/editais/estudos`. As questões são inéditas e
 
 ### Certificações
 
-Em **Certificações**, o aluno encontra material introdutório, fontes oficiais e simulados de 10 questões comentadas para OAB, CFP®, CPA, C-Pro R, C-Pro I, CPA-10, CPA-20 e CEA. O progresso é salvo por conta no navegador. As três trilhas do modelo anterior ficam em uma seção de revisão histórica. Os links oficiais incluem cadernos e gabaritos da OAB, cadernos de exemplos da ANBIMA e programa e formato do CFP®.
+Em **Certificações**, as trilhas financeiras têm capítulos com exemplos aplicados e 20 questões comentadas por trilha, com 21 no CFP®. CPA-10, CPA-20 e CEA ficam na seção de revisão histórica. O progresso dos simulados é salvo por conta no navegador. Os links oficiais incluem os programas e cadernos de exemplo da ANBIMA e o programa e formato do CFP®.
+
+A **OAB** tem duas trilhas. A 1ª fase reúne 11 capítulos, 24 questões objetivas inéditas e links para provas e gabaritos. Na 2ª fase, selecione uma das sete áreas para treinar uma peça e quatro discursivas. Cada exercício tem roteiro de autoconferência e base legal. As respostas comentadas ficam recolhidas até o aluno abrir. Os cadernos oficiais e padrões de resposta da OAB estão disponíveis em links.

@@ -223,8 +223,14 @@
               <ul id="certification-sources"></ul>
             </section>
           </div>
-          <details class="source" id="certification-quiz">
-            <summary>Simulado inicial · 10 questões comentadas</summary>
+          <section id="certification-practice" aria-labelledby="certification-practice-title" hidden>
+            <h3 id="certification-practice-title">Prática por área</h3>
+            <label for="certification-area">Área jurídica</label>
+            <select id="certification-area"></select>
+            <div id="certification-exercise"></div>
+          </section>
+          <details class="source" id="certification-quiz" hidden>
+            <summary id="certification-quiz-title">Simulado</summary>
             <p id="certification-score" role="status"></p>
             <div id="certification-question"></div>
             <div class="controls certification-controls">

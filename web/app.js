@@ -1072,19 +1072,43 @@ async function showCertifications(identifier, focus) {
     $('certification-title').textContent = track.title
     $('certification-notice').textContent = track.notice
     $('certification-notice').hidden = !track.notice
-    $('certification-quiz').open = false
+    const quiz = $('certification-quiz')
+    quiz.open = false
+    quiz.hidden = !track.questions.length
+    if (track.questions.length) {
+      $('certification-quiz-title').textContent = 'Simulado · ' + track.questions.length + ' questões comentadas'
+      renderCertificationQuiz()
+    }
+    const practices = track.practices ?? []
+    $('certification-practice').hidden = !practices.length
+    $('certification-area').innerHTML = practices.map((practice, index) =>
+      '<option value="' + index + '">' + esc(practice.title) + '</option>').join('')
+    renderCertificationPractice()
     $('certification-material').innerHTML = track.chapters.map(chapter =>
       '<details class="source"><summary>' + esc(chapter.title) + '</summary>' +
       chapter.paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('') + '</details>').join('')
     $('certification-sources').innerHTML = track.sources.map(source =>
       '<li>' + url(source.url, source.title) + '</li>').join('')
-    renderCertificationQuiz()
     if (focus) $('certification-title').focus()
   } catch (error) {
     certificationRequest = undefined
     if (window.location.hash === route) setStatus('certification-status', error.message, true)
   }
 }
+
+function renderCertificationPractice() {
+  const area = $('certification-area')
+  const exercise = certificationTrack?.practices?.[Number(area.value)]
+  $('certification-exercise').innerHTML = exercise ? '<article class="question"><h4>Peça profissional</h4><p>' +
+    esc(exercise.scenario) + '</p><details class="source"><summary>Ver roteiro de correção</summary><ol>' +
+    exercise.checklist.map(item => '<li>' + esc(item) + '</li>').join('') + '</ol></details>' +
+    '<h4>Questões discursivas</h4><ol>' + exercise.questions.map(question =>
+      '<li><p>' + esc(question.prompt) + '</p><details class="source"><summary>Ver resposta comentada</summary><p>' +
+      esc(question.answer) + '</p></details></li>').join('') + '</ol><p>' +
+    url(exercise.source.url, exercise.source.title) + '</p></article>' : ''
+}
+
+$('certification-area').addEventListener('change', renderCertificationPractice)
 
 function renderCertificationQuiz() {
   const questions = certificationTrack.questions

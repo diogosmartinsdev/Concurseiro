@@ -229,7 +229,10 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
 .certification-content .source { margin-bottom: .45rem }
 #certification-sources { padding-inline-start: 1.2rem; overflow-wrap: anywhere }
 #certification-sources li + li { margin-top: .5rem }
-#certification-quiz { margin-top: 1rem }
+#certification-quiz, #certification-practice { margin-top: 1rem }
+#certification-area { max-width: 100%; margin-inline-start: .35rem }
+#certification-exercise h4 { margin: .8rem 0 .45rem }
+#certification-exercise li + li { margin-top: .5rem }
 .certification-controls { margin: .75rem 0 .2rem }
 @media (max-width: 700px) {
   .certification-content { grid-template-columns: 1fr; gap: .2rem }
