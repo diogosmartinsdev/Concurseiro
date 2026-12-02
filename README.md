@@ -46,3 +46,11 @@ Abra **Conteúdo programático** e selecione um dos 23 itens. Cada item mostra e
 - A seleção dos três temas e os roteiros são editoriais. O Ollama é usado sob demanda para gerar um reforço adicional a partir da sessão.
 
 O plano para atender vários concursos e publicar na nuvem está em [ESCALA.md](ESCALA.md).
+
+## Busca de editais
+
+Administradores consultam publicações de qualquer área em **Editais → Buscar nas fontes**. O aluno vê apenas os PDFs publicados pela Administração. O servidor tenta atualizar a busca na inicialização e a cada 24 horas enquanto estiver rodando. Se uma fonte falhar, tenta novamente após uma hora e mostra a informação da última consulta disponível.
+
+A primeira cobertura inclui a Seção 3 do DOU, o Diário Oficial do Pará, os diários municipais indexados pelo Querido Diário, a Vunesp, o IBFC e as primeiras páginas de concursos da FGV. A lista de fontes mostra os retornos que a aplicação conseguiu ler. A Vunesp e o IBFC têm páginas dedicadas a inscrições abertas. Confirme os prazos e retificações na fonte antes de usar os demais achados.
+
+Administradores podem atualizar a pesquisa e importar PDFs de até 25 MB. Baixe o edital na fonte e use **Vincular PDF a este concurso** ou informe um nome em **Administração → Editais importados**. Os arquivos são guardados em `data/editais/importados` e são disponibilizados aos alunos autenticados. O material do piloto INB continua disponível para estudo.

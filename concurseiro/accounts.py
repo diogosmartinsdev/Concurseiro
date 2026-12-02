@@ -34,7 +34,7 @@ def email_address(value):
 
 class Login(BaseModel):
     email: str = Field(max_length=254)
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=1, max_length=128)
 
     @field_validator("email")
     @classmethod
@@ -56,7 +56,7 @@ class Registration(Login):
 
 
 class Confirmation(BaseModel):
-    password: str = Field(min_length=12, max_length=128)
+    password: str = Field(min_length=1, max_length=128)
 
 
 def connect(path):
@@ -248,6 +248,8 @@ def main():
     try:
         payload = Registration(name=args.name, email=args.email,
                                password=sys.stdin.read().rstrip("\r\n"), accepted_version=LEGAL_VERSION)
+        if len(payload.password) < 12:
+            raise ValueError("Senha administrativa muito curta.")
         initialize(DEFAULT_DB)
         create_account(DEFAULT_DB, payload, "admin")
     except ValueError:

@@ -10,6 +10,7 @@
 <body>
   <header class="top"><div class="shell topline"><a class="brand" href="/">Concurseiro<span></span></a><div class="top-links">
       <a id="profile-link" href="#perfil" hidden>Meu perfil</a>
+      <a id="notices-link" href="#editais" hidden>Editais</a>
       <a id="admin-link" href="#administracao" hidden>Administração</a>
       <button type="button" id="logout" class="top-button" hidden>Sair</button>
       <a id="suggestion-link" href="#sugestao" hidden>Enviar sugestão</a>
@@ -26,7 +27,7 @@
       <form id="auth-form" class="account-form">
         <label id="auth-name-field" hidden>Nome <input id="auth-name" autocomplete="name" maxlength="80"></label>
         <label>E-mail <input id="auth-email" type="email" autocomplete="email" maxlength="254" required></label>
-        <label>Senha <input id="auth-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+        <label>Senha <input id="auth-password" type="password" autocomplete="current-password" maxlength="128" required></label>
         <label id="auth-accepted-field" class="accept-field" hidden>
           <input type="checkbox" id="auth-accepted">
           <span>Aceito os <a href="/termos.html" target="_blank" rel="noopener">Termos de uso</a>
@@ -116,13 +117,37 @@
         <details id="delete-account-panel" class="lesson-detail" hidden>
           <summary>Excluir minha conta</summary>
           <form id="delete-account-form" class="account-form">
-            <label>Confirme sua senha <input id="delete-password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+            <label>Confirme sua senha <input id="delete-password" type="password" autocomplete="current-password" maxlength="128" required></label>
             <button type="submit" id="delete-account-button">Excluir conta</button>
           </form>
         </details>
       </section>
+      <section id="editais" class="suggestion" aria-labelledby="notices-heading">
+        <h2 id="notices-heading">Editais de concursos</h2>
+        <div id="notices-library-status" role="status" hidden></div>
+        <ul id="notices-imported"></ul>
+        <div id="notices-discovery" hidden>
+          <div class="controls"><h3>Buscar nas fontes</h3>
+            <button type="button" id="notices-search">Buscar editais agora</button>
+          </div>
+        <p id="notices-state" role="status">Carregando fontes…</p>
+        <details>
+          <summary>Fontes consultadas</summary>
+          <ul id="notices-sources"></ul>
+        </details>
+          <div id="notices-results"></div>
+        </div>
+      </section>
       <section id="administracao" class="suggestion" aria-labelledby="admin-title" hidden>
         <h2 id="admin-title">Administração</h2>
+        <p><a href="#notices-discovery">Procurar editais nas fontes</a></p>
+        <h3>Publicar edital para os alunos</h3>
+        <form id="notice-upload">
+          <label>Nome do concurso <input id="notice-title" maxlength="200" required></label>
+          <label>PDF do edital <input id="notice-file" type="file" accept=".pdf,application/pdf" required></label>
+          <button type="submit">Importar PDF</button>
+        </form>
+        <p id="notice-upload-status" role="status" hidden></p>
         <div class="controls"><h3>Sugestões dos alunos</h3><button type="button" id="admin-refresh">Atualizar lista</button></div>
         <p id="admin-status" role="status" hidden></p>
         <div id="admin-suggestions"></div>

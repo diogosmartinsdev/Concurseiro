@@ -438,7 +438,10 @@ async function showAccount(person) {
   const admin = person.role === 'admin'
   $('profile-role').textContent = admin ? 'Administrador' : 'Aluno'
   $('profile-link').hidden = $('logout').hidden = false
-  $('admin-link').hidden = $('administracao').hidden = !admin
+  $('admin-link').hidden = $('administracao').hidden = $('notices-discovery').hidden = !admin
+  $('notices-link').hidden = false
+  void loadImportedNotices()
+  if (admin) void loadNotices()
   $('delete-account-panel').hidden = admin
   $('import-progress').hidden = !legacyProgress().length
   await init()
@@ -583,6 +586,105 @@ $('admin-suggestions').addEventListener('click', async event => {
     button.disabled = false
     setStatus('admin-status', error.message, true)
   }
+})
+
+const noticeDates = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+let noticesTimer, selectedNotice
+const availableNotices = new Map()
+
+async function loadNotices() {
+  clearTimeout(noticesTimer)
+  if (account?.role !== 'admin') return
+  try {
+    const { sources, running, attempted_at } = await api('/editais')
+    $('notices-search').disabled = running
+    $('notices-sources').innerHTML = sources.map(source => {
+      const state = source.error ? 'Consulta indisponível nesta atualização' :
+        'Consultada em ' + noticeDates.format(new Date(source.checked_at))
+      return '<li>' + url(source.url, source.label) + ' · ' + esc(state) + '</li>'
+    }).join('')
+    availableNotices.clear()
+    $('notices-results').innerHTML = sources.flatMap(source =>
+      source.results.map(item => {
+        availableNotices.set(item.code, item)
+        return '<article class="question"><h3>' + url(item.url, item.title) + '</h3><p>' +
+          esc(item.source + ' · ' + item.status + (source.error ? ' · resultado da última consulta bem-sucedida' : '')) +
+          '</p>' + (account.role === 'admin' ? '<button type="button" data-notice="' + esc(item.code) +
+          '">Vincular PDF a este concurso</button>' : '') + '</article>'
+      })
+    ).join('')
+    setStatus('notices-state', running ? 'Buscando publicações nas fontes…' : attempted_at ?
+      (availableNotices.size ? 'Última busca em ' : 'Nenhum resultado nas fontes que responderam. Última busca em ') +
+        noticeDates.format(new Date(attempted_at)) : 'Aguardando a primeira busca.')
+    noticesTimer = setTimeout(loadNotices, running || !attempted_at ? 2000 : 60000)
+  } catch (error) {
+    setStatus('notices-state', error.message, true)
+    $('notices-search').disabled = false
+  }
+}
+
+async function loadImportedNotices() {
+  if (!account) return
+  try {
+    const { items } = await api('/editais/importados')
+    $('notices-imported').innerHTML = items.map(item => '<li><a href="/api/editais/importados/' +
+      esc(item.id) + '">' + esc(item.title) + '</a> · ' + item.pages + ' pág.</li>').join('')
+    setStatus('notices-library-status', items.length ? '' : 'Nenhum edital publicado.')
+  } catch (error) { setStatus('notices-library-status', error.message, true) }
+}
+
+$('notices-link').addEventListener('click', () => {
+  void loadImportedNotices()
+  if (account?.role === 'admin') void loadNotices()
+})
+$('notices-search').addEventListener('click', async () => {
+  $('notices-search').disabled = true
+  try {
+    await api('/admin/editais/buscar', {})
+    await loadNotices()
+  } catch (error) {
+    $('notices-search').disabled = false
+    setStatus('notices-state', error.message, true)
+  }
+})
+$('notices-results').addEventListener('click', event => {
+  const button = event.target.closest('[data-notice]')
+  if (!button || account?.role !== 'admin') return
+  const item = availableNotices.get(button.dataset.notice)
+  if (!item) return
+  selectedNotice = item
+  $('notice-title').value = item.title
+  window.location.hash = 'notice-upload'
+  $('notice-file').focus()
+  setStatus('notice-upload-status', 'Baixe o edital na fonte indicada e selecione o PDF.')
+})
+$('notice-title').addEventListener('input', () => { selectedNotice = undefined })
+$('notice-upload').addEventListener('submit', async event => {
+  event.preventDefault()
+  const form = event.currentTarget
+  const button = form.querySelector('button[type=submit]')
+  const file = $('notice-file').files[0]
+  if (!file) return
+  if (file.size > 25 * 1024 * 1024) {
+    setStatus('notice-upload-status', 'O PDF pode ter até 25 MB.', true)
+    return
+  }
+  button.disabled = true
+  setStatus('notice-upload-status', 'Importando PDF…')
+  try {
+    const params = new URLSearchParams({ title: $('notice-title').value })
+    if (selectedNotice) params.set('code', selectedNotice.code)
+    const response = await fetch('/api/admin/editais/importar?' + params, {
+      method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: file,
+    })
+    const data = await response.json()
+    if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Não foi possível importar o PDF.')
+    form.reset()
+    selectedNotice = undefined
+    setStatus('notice-upload-status', data.already_imported ? 'Este PDF já está na biblioteca.' : 'Edital publicado para os alunos.')
+    await loadImportedNotices()
+  } catch (error) { setStatus('notice-upload-status', error.message, true) }
+  finally { button.disabled = false }
 })
 
 async function bootstrap() {

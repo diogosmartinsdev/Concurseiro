@@ -1,4 +1,5 @@
 
+import asyncio
 import base64
 import hashlib
 import hmac
@@ -9,13 +10,13 @@ import sqlite3
 import unicodedata
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
 from urllib import request
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.exceptions import RequestValidationError
 from fastapi.exception_handlers import request_validation_exception_handler
@@ -24,7 +25,7 @@ from pydantic import BaseModel, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from concurseiro import accounts, feedback
+from concurseiro import accounts, feedback, notices
 from concurseiro.documents import archive_documents, read_pilot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,6 +220,13 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
     models = Path(os.getenv("VOXPDF_MODELS", VOXPDF / "data" / "models"))
     lessons = {lesson["id"]: lesson for lesson in json.loads(CONTENT.read_text(encoding="utf-8"))}
     extra_lock = Lock()
+    catalog = None
+    scan_task = None
+
+    async def refresh_notices():
+        while True:
+            await run_in_threadpool(catalog.refresh)
+            await asyncio.sleep(3600)
 
     def get_lesson(lesson_id):
         lesson = lessons.get(lesson_id) or app.state.materials.get(lesson_id)
@@ -231,6 +239,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        nonlocal catalog, scan_task
         app.state.contest = read_pilot(edital, retificacao)
         app.state.materials = study_materials(app.state.contest["topics"])
         app.state.mock = study_mock(app.state.contest["weights"])
@@ -241,9 +250,19 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
             VOICE: Piper(models), **kokoro_voices(models),
         })
         app.state.audio = queue
+        catalog = notices.Notices(data_root / "editais")
+        poll = asyncio.create_task(refresh_notices())
         try:
             yield
         finally:
+            poll.cancel()
+            if scan_task is not None:
+                scan_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await poll
+            if scan_task is not None:
+                with suppress(asyncio.CancelledError):
+                    await scan_task
             queue.executor.shutdown(wait=True, cancel_futures=True)
 
     app = FastAPI(title="Concurseiro", lifespan=lifespan)
@@ -302,6 +321,59 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         if not feedback.delete(suggestions_path, suggestion_id):
             raise HTTPException(404, "Sugestão não encontrada.")
         return {"ok": True}
+
+    @app.get("/api/editais")
+    def list_notices(req: Request):
+        accounts.require_admin(req)
+        return {**catalog.search_state(), "running": catalog.search_lock.locked() or (
+            scan_task is not None and not scan_task.done()
+        )}
+
+    @app.post("/api/admin/editais/buscar", status_code=202)
+    async def search_notices(req: Request):
+        nonlocal scan_task
+        accounts.require_admin(req)
+        if scan_task is None or scan_task.done():
+            scan_task = asyncio.create_task(run_in_threadpool(catalog.refresh, True))
+        return {"ok": True}
+
+    @app.get("/api/editais/importados")
+    def list_imported_notices():
+        return {"items": [{key: row[key] for key in ("id", "title", "pages")} for row in catalog.imported()]}
+
+    @app.post("/api/admin/editais/importar", status_code=201)
+    async def import_notice(req: Request, title: str = Query(min_length=2, max_length=200),
+                            code: str = Query(default="", max_length=32)):
+        accounts.require_admin(req)
+        title = " ".join(title.split())
+        if len(title) < 2 or not title.isprintable():
+            raise HTTPException(422, "Informe o nome do concurso.")
+        if code and not any(row["code"] == code for source in catalog.search_state()["sources"]
+                            for row in source["results"]):
+            raise HTTPException(404, "Atualize a lista ou importe o PDF sem vincular uma descoberta.")
+        if req.headers.get("content-type") != "application/pdf":
+            raise HTTPException(415, "Envie um arquivo PDF.")
+        with catalog.temporary_upload() as folder:
+            temporary = folder / "upload.pdf"
+            size = 0
+            with temporary.open("wb") as output:
+                async for chunk in req.stream():
+                    size += len(chunk)
+                    if size > notices.MAX_PDF:
+                        raise HTTPException(413, "O PDF pode ter até 25 MB.")
+                    output.write(chunk)
+            try:
+                return await run_in_threadpool(catalog.archive, temporary, folder, title, code)
+            except ValueError as exc:
+                raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/api/editais/importados/{identifier}")
+    def imported_notice_pdf(identifier: str):
+        path = catalog.pdf_path(identifier)
+        if path is None:
+            raise HTTPException(404, "PDF não encontrado.")
+        return FileResponse(path, media_type="application/pdf", filename=identifier + ".pdf",
+                            headers={"X-Content-Type-Options": "nosniff", "Content-Security-Policy": "sandbox"})
 
     @app.get("/api/concurso")
     def contest():
