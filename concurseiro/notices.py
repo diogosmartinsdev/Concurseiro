@@ -8,12 +8,12 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
-from functools import lru_cache
+from functools import lru_cache, partial
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
-from urllib.parse import urlencode, urljoin, urlsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import pymupdf
@@ -22,12 +22,16 @@ SOURCE = "https://www.vunesp.com.br/busca/concurso/inscricoes%20abertas"
 HOST = "www.vunesp.com.br"
 PROJECT = re.compile(r"[A-Z]{4}[0-9]{4}")
 FILE_ID = re.compile(r"[a-z0-9-]+-[a-f0-9]{16}")
-SEARCH_VERSION = 2
+SEARCH_VERSION = 3
 BRASILIA = timezone(timedelta(hours=-3))
 PDF_HOSTS = {
     "www.vunesp.com.br", "documento.vunesp.com.br",
     "concursos.ibfc.org.br", "fs.ibfc.org.br", "anexos-r2.selecao.net.br",
-    "conhecimento.fgv.br",
+    "conhecimento.fgv.br", "cdn.cebraspe.org.br", "www.cebraspe.org.br",
+    "institutoaocp.org.br", "www.institutoaocp.org.br", "www.fundatec.org.br",
+    "concursos-publicacoes.s3.amazonaws.com", "www.gov.br",
+    "prosel.correios.com.br", "www.trf3.jus.br", "cdn.campogrande.ms.gov.br",
+    "www.tjsp.jus.br", "www.concursosfcc.com.br", "concursos.cesgranrio.org.br", "fjp.mg.gov.br",
 }
 MAX_PDF = 25 * 1024 * 1024
 LOG = logging.getLogger(__name__)
@@ -55,11 +59,16 @@ class PortalPage(HTMLParser):
         if tag == "script" and dict(attrs).get("id") == "params":
             self.in_params = True
         if tag == "a":
-            self.anchor = [dict(attrs).get("href") or "", []]
-            location = urlsplit(urljoin(SOURCE, dict(attrs).get("href") or ""))
+            self.anchor = [dict(attrs).get("href") or "", [], ""]
+            try:
+                location = urlsplit(urljoin(SOURCE, self.anchor[0]))
+            except ValueError:
+                return
             code = location.path.strip("/")
             if location.scheme == "https" and location.netloc == HOST and PROJECT.fullmatch(code):
                 self.links[code] = f"https://{HOST}/{code}"
+        if tag == "img" and self.anchor:
+            self.anchor[2] = dict(attrs).get("alt") or ""
 
     def handle_endtag(self, tag):
         if tag == "title":
@@ -69,8 +78,8 @@ class PortalPage(HTMLParser):
             self.heading = None
 
         if tag == "a" and self.anchor:
-            href, words = self.anchor
-            self.anchors.append((href, " ".join("".join(words).split())))
+            href, words, alt = self.anchor
+            self.anchors.append((href, " ".join("".join(words).split()) or alt))
             self.anchor = None
         if tag == "script":
             self.in_params = False
@@ -173,6 +182,11 @@ REGISTRATION = re.compile(
 MONTHS = {name: number for number, name in enumerate(
     "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split(), 1,
 )}
+TIMED_REGISTRATION = re.compile(
+    r"(?:inscricoes(?: abertas)?|periodo de inscricao(?: para todos os candidatos)?)\s*[:.]?\s+"
+    r"das (\d{1,2})h(\d{2})?(?:min)? (?:do dia )?(\d{1,2}/\d{1,2}/\d{4})"
+    r" (?:ate )?as (\d{1,2})h(\d{2})?(?:min)? (?:do dia )?(\d{1,2}/\d{1,2}/\d{4})"
+)
 WRITTEN_REGISTRATION = re.compile(
     r"(?:inscricoes (?:serao|poderao ser) (?:realizadas|efetuadas|feitas)|periodo de inscricoes)"
     r".{0,190}?das (\d{1,2})h(\d{2})? (?:do dia )?(\d{1,2}) de (\w+) de (\d{4})"
@@ -211,6 +225,12 @@ def parse_registration(text):
             start_at = datetime.strptime(f"{start} {start_hour or '00:00'}", "%d/%m/%Y %H:%M").replace(tzinfo=BRASILIA)
             end_at = datetime.strptime(f"{end} {end_hour or '00:00'}", "%d/%m/%Y %H:%M").replace(tzinfo=BRASILIA)
             return start_at, end_at, bool(start_hour), bool(end_hour)
+        timed = TIMED_REGISTRATION.search(words)
+        if timed:
+            start_h, start_m, start, end_h, end_m, end = timed.groups()
+            start_at = datetime.strptime(f"{start} {start_h}:{start_m or '00'}", "%d/%m/%Y %H:%M").replace(tzinfo=BRASILIA)
+            end_at = datetime.strptime(f"{end} {end_h}:{end_m or '00'}", "%d/%m/%Y %H:%M").replace(tzinfo=BRASILIA)
+            return start_at, end_at, True, True
         written = WRITTEN_REGISTRATION.search(words)
         if written:
             start_h, start_m, start_d, start_month, start_y, end_h, end_m, end_d, end_month, end_y = written.groups()
@@ -391,14 +411,186 @@ def municipal_contests():
     return found
 
 
+CEBRASPE = "https://www.cebraspe.org.br/concursos/inscricoes-abertas"
+AOCP = "https://institutoaocp.org.br/concursos/status/inscricoes-abertas"
+FUNDATEC = "https://www.fundatec.org.br/portal/concursos/"
+CORREIOS = "https://prosel.correios.com.br/concursos"
+PF = "https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos"
+TRF3 = "https://www.trf3.jus.br/sege/concurso-servidores/"
+TJSP = "https://www.tjsp.jus.br/Concursos"
+FCC = "https://www.concursosfcc.com.br/concursoInscricaoAberta.html"
+CESGRANRIO = "https://concursos.cesgranrio.org.br/portal/avaliacoes"
+FJP = "https://fjp.mg.gov.br/editais-de-concursos-e-processos-seletivos/"
+FUNESP = "https://www.campogrande.ms.gov.br/cgnoticias/?s=funesp+processo+seletivo"
+
+DISCOVERY_PORTALS = (
+    ("gran", "Gran Cursos", "https://blog.grancursosonline.com.br/concursos/concursos-abertos/"),
+    ("qconcursos", "Qconcursos · Folha Dirigida", "https://folha.qconcursos.com/n/concursos-publicos-abertos"),
+    ("pci", "PCI Concursos", "https://www.pciconcursos.com.br/ultimas/"),
+    ("ache", "Ache Concursos", "https://www.acheconcursos.com.br/busca-concursos"),
+    ("cnb", "Concursos no Brasil", "https://concursosnobrasil.com/concursos/"),
+    ("direcao", "Direção Concursos", "https://www.direcaoconcursos.com.br/concursos"),
+    ("estrategia", "Estratégia Concursos", "https://concursos.estrategia.com/portal/concursos-abertos/"),
+    ("aprova", "Aprova Concursos", "https://www.aprovaconcursos.com.br/concursos?status=aberto"),
+    ("ecb", "Edital Concursos Brasil", "https://editalconcursosbrasil.com.br/assunto/concurso-publico"),
+    ("fdc", "Fundação Dom Cabral · Carreiras", "https://www.fdc.org.br/trabalhe-conosco"),
+)
+
+OFFICIAL_DETAILS = {
+    "conhecimento.fgv.br": ("FGV Conhecimento", r"/concursos?/[a-zA-Z0-9_-]+"),
+    "www.cebraspe.org.br": ("Cebraspe", r"/concursos/[a-zA-Z0-9_]+"),
+    "institutoaocp.org.br": ("Instituto AOCP", r"/concursos/[0-9]+"),
+    "www.institutoaocp.org.br": ("Instituto AOCP", r"/concursos/[0-9]+"),
+    "concursos.ibfc.org.br": ("IBFC", r"/informacoes/[0-9]+"),
+    "www.vunesp.com.br": ("Fundação Vunesp", r"/" + PROJECT.pattern),
+    "www.fundatec.org.br": ("Fundatec", r"/portal/concursos/index_concursos\.php"),
+    "prosel.correios.com.br": ("Correios", r"/concursos/detalharconcurso/[0-9]+"),
+    "www.gov.br": ("Polícia Federal", r"/pf/pt-br/(?:assuntos/noticias|acesso-a-informacao/servidores/concursos)/.+"),
+    "www.trf3.jus.br": ("TRF3", r"/sege/concurso-servidores/[a-zA-Z0-9_/-]+"),
+    "www.tjsp.jus.br": ("TJSP", r"/Segmento/(?:Magistrados/Concurso[0-9]+|Servidores/Concurso[^/]*)"),
+    "www.concursosfcc.com.br": ("Fundação Carlos Chagas", r"/concursos/[a-zA-Z0-9_-]+/index\.html"),
+    "concursos.cesgranrio.org.br": ("Fundação Cesgranrio", r"/portal/avaliacoes/[0-9]+"),
+    "fjp.mg.gov.br": ("Fundação João Pinheiro", r"/[^/]*(?:concurso|processo-seletivo)[^/]*"),
+    "www.campogrande.ms.gov.br": ("Prefeitura de Campo Grande · FUNESP",
+                                 r"/cgnoticias/noticia/[^/]*(?:funesp|processo-seletivo)[^/]*"),
+}
+
+
+def official_target(base, href):
+    target = urlsplit(urljoin(base, href))
+    host = target.netloc
+    path = target.path.rstrip("/")
+    if target.scheme != "https" or host not in OFFICIAL_DETAILS:
+        return None
+    board, pattern = OFFICIAL_DETAILS[host]
+    if not re.fullmatch(pattern, path, re.IGNORECASE) or path.casefold().endswith(".pdf"):
+        return None
+    if host == "www.fundatec.org.br":
+        contest = parse_qs(target.query).get("concurso", [""])[0]
+        if not contest.isdecimal():
+            return None
+        return f"https://{host}{path}?concurso={contest}", board
+    if host == "www.institutoaocp.org.br":
+        host = "institutoaocp.org.br"
+    suffix = "/" if host in {"concursos.ibfc.org.br", "fjp.mg.gov.br"} else ""
+    return f"https://{host}{path}{suffix}", board
+
+
+def official_candidates(page, index_url, board=None, limit=10):
+    matches = {}
+    for href, label in page.anchors:
+        try:
+            target = official_target(index_url, href)
+        except ValueError:
+            continue
+        if target and target[0].rstrip("/") != index_url.rstrip("/") and (not board or target[1] == board):
+            matches.setdefault(target, label)
+            if len(matches) == limit:
+                break
+    return matches
+
+
+def official_result(target, anchor, *, open_list=False):
+    url, board = target
+    detail = read_page(url)
+    headings = detail.headings + [" ".join(detail.title)]
+    headings += [label for _, label in detail.anchors if simple(label).startswith(("suspensao", "cancelamento"))]
+    if any(re.match(r"^(?:concurso |processo seletivo )?(?:suspens[oa]|suspensao|cancelad[oa]|cancelamento)\b", simple(title))
+           for title in headings):
+        return None
+    title = next((title for title in headings if len(title) > 12 and
+                  any(word in simple(title) for word in ("concurso", "processo seletivo", "prefeitura"))), anchor)
+    if len(title) < 4:
+        title = "Concurso · " + urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
+    code = urlsplit(url).path.lstrip("/") if board == "Fundação Vunesp" else None
+    item = confirmed_result(title, url, detail, code=code, open_list=open_list,
+                            check_pdf=not open_list)
+    if item:
+        item["source"] = board
+    return item
+
+
+def check_candidates(candidates, *, open_list=False):
+    found = []
+    for target, title in candidates.items():
+        try:
+            item = official_result(target, title, open_list=open_list)
+        except (OSError, ValueError, pymupdf.FileDataError) as exc:
+            LOG.debug("Não foi possível confirmar %s: %s", target[0], exc)
+            continue
+        if item:
+            found.append(item)
+    return found
+
+
+def official_index(index_url, board=None, *, open_list=False, empty_notice=None):
+    page = read_page(index_url)
+    text = simple(" ".join(page.text))
+    if empty_notice and empty_notice in text:
+        return []
+    candidates = official_candidates(page, index_url, board=board)
+    if not candidates:
+        raise ValueError("O portal não disponibilizou links verificáveis no formato consultado.")
+    return check_candidates(candidates, open_list=open_list)
+
+
+def portal_articles(page, index_url):
+    origin = urlsplit(index_url)
+    entries = {}
+    for href, label in page.anchors:
+        try:
+            target = urlsplit(urljoin(index_url, href))
+        except ValueError:
+            continue
+        if target.scheme != "https" or target.netloc != origin.netloc or target.path == origin.path:
+            continue
+        words = simple(label)
+        if (len(words) < 20 or not re.search(r"concurso|edital|seletivo|inscri", words)
+                or target.path.endswith((".pdf", ".jpg")) or "/curso/" in target.path):
+            continue
+        link = target._replace(query="", fragment="").geturl()
+        entries[link] = None
+        if len(entries) >= 6:
+            break
+    return entries
+
+
+def discovery_portal(index_url):
+    page = read_page(index_url)
+    candidates = official_candidates(page, index_url)
+    for article in portal_articles(page, index_url):
+        if len(candidates) >= 8:
+            break
+        try:
+            detail = read_page(article)
+        except (OSError, ValueError):
+            continue
+        candidates.update(official_candidates(detail, article, limit=8 - len(candidates)))
+    return check_candidates(dict(list(candidates.items())[:8]))
+
+
 SOURCES = (
+
     ("dou", "Diário Oficial da União · Seção 3", DOU, dou_contests),
     ("pa", "Diário Oficial do Estado do Pará", PARA, para_contests),
     ("municipal", "Diários municipais · Querido Diário", "https://queridodiario.ok.org.br/", municipal_contests),
     ("vunesp", "Fundação Vunesp", SOURCE, find_open_contests),
     ("ibfc", "IBFC", IBFC, ibfc_contests),
     ("fgv", "FGV Conhecimento", FGV, fgv_contests),
-)
+    ("cebraspe", "Cebraspe", CEBRASPE, lambda: official_index(CEBRASPE, "Cebraspe", open_list=True,
+        empty_notice="nao existem eventos com inscricoes abertas")),
+    ("aocp", "Instituto AOCP", AOCP, lambda: official_index(AOCP, "Instituto AOCP",
+        empty_notice="nenhum concurso encontrado")),
+    ("fundatec", "Fundatec", FUNDATEC, lambda: official_index(FUNDATEC, "Fundatec")),
+    ("correios", "Correios", CORREIOS, lambda: official_index(CORREIOS, "Correios")),
+    ("pf", "Polícia Federal", PF, lambda: official_index(PF)),
+    ("trf3", "TRF3", TRF3, lambda: official_index(TRF3)),
+    ("tjsp", "TJSP", TJSP, lambda: official_index(TJSP)),
+    ("fcc", "Fundação Carlos Chagas", FCC, lambda: official_index(FCC, "Fundação Carlos Chagas", open_list=True)),
+    ("cesgranrio", "Fundação Cesgranrio", CESGRANRIO, lambda: official_index(CESGRANRIO, "Fundação Cesgranrio")),
+    ("fjp", "Fundação João Pinheiro", FJP, lambda: official_index(FJP, "Fundação João Pinheiro")),
+    ("funesp", "FUNESP · Campo Grande", FUNESP, lambda: official_index(FUNESP, "Prefeitura de Campo Grande · FUNESP")),
+) + tuple((key, label, url, partial(discovery_portal, url)) for key, label, url in DISCOVERY_PORTALS)
 
 
 def collect_source(source, previous, now):
@@ -410,7 +602,7 @@ def collect_source(source, previous, now):
         return {**previous, "key": key, "label": label, "url": url, "error": True,
                 "checked_at": previous.get("checked_at"), "results": previous.get("results", [])}
     return {"key": key, "label": label, "url": url, "error": False, "checked_at": now,
-            "results": [{**row, "source": label} for row in rows]}
+            "results": [{"source": label, **row} for row in rows]}
 
 
 def write_json(path, value):
@@ -459,13 +651,16 @@ class Notices:
     def open_sources(self):
         now = datetime.now(timezone.utc)
         sources = []
+        seen = set()
         for source in self.search_state()["sources"]:
             results = []
             checked = source.get("checked_at")
             if not source["error"] and checked and now - datetime.fromisoformat(checked) < timedelta(days=1, minutes=5):
                 for row in source["results"]:
                     deadline = row.get("open_until")
-                    if row.get("confirmed_open") and (not deadline or now < datetime.fromisoformat(deadline)):
+                    if row.get("confirmed_open") and row["code"] not in seen and (
+                            not deadline or now < datetime.fromisoformat(deadline)):
+                        seen.add(row["code"])
                         results.append({**row, "has_official_pdf": official_pdf_url(row.get("pdf_url") or "")})
             sources.append({**source, "results": results})
         return sources
@@ -499,10 +694,16 @@ class Notices:
                 return
             old = {source["key"]: source for source in previous["sources"]}
             stamp = now.isoformat()
-            with ThreadPoolExecutor(max_workers=len(SOURCES)) as workers:
-                sources = list(workers.map(
-                    lambda source: collect_source(source, old.get(source[0], {}), stamp), SOURCES,
-                ))
+            def refresh_if_due(source):
+                cached = old.get(source[0], {})
+                checked = cached.get("checked_at")
+                if (not manual and checked and not cached["error"]
+                        and now - datetime.fromisoformat(checked) < timedelta(days=1)):
+                    return cached
+                return collect_source(source, cached, stamp)
+
+            with ThreadPoolExecutor(max_workers=min(8, len(SOURCES))) as workers:
+                sources = list(workers.map(refresh_if_due, SOURCES))
             write_json(self.cache, {"version": SEARCH_VERSION, "attempted_at": stamp, "sources": sources})
         finally:
             self.search_lock.release()
