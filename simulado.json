@@ -1,0 +1,752 @@
+[
+  {
+    "id": "portugues",
+    "questions": [
+      {
+        "prompt": "No aviso “O setor fez a conferência na terça-feira. Essa etapa evitou novas devoluções”, a que se refere “essa etapa”?",
+        "options": [
+          "À terça-feira",
+          "Ao setor em si",
+          "Às devoluções",
+          "À conferência feita pelo setor"
+        ],
+        "answer": 3,
+        "explanation": "A expressão retoma a ação de conferir e faz a ligação entre as duas frases."
+      },
+      {
+        "prompt": "No trecho “A equipe revisou o formulário, mas a fila continuou longa”, que relação o conectivo estabelece?",
+        "options": [
+          "Oposição",
+          "Causa",
+          "Finalidade",
+          "Conclusão"
+        ],
+        "answer": 0,
+        "explanation": "Mas introduz um fato que contraria a expectativa criada pela revisão do formulário."
+      },
+      {
+        "prompt": "“Leia o protocolo. Em seguida, assine e entregue o recibo.” Qual modo de organização predomina?",
+        "options": [
+          "Descrição",
+          "Injunção",
+          "Narração",
+          "Exposição"
+        ],
+        "answer": 1,
+        "explanation": "Os verbos orientam o leitor a executar ações numa sequência, característica do texto injuntivo."
+      },
+      {
+        "prompt": "Em “Os analistas que concluíram a triagem foram chamados”, qual interpretação resulta da ausência de vírgulas?",
+        "options": [
+          "Todos os analistas concluíram a triagem e foram chamados",
+          "Nenhum analista foi chamado",
+          "A frase não estabelece relação entre triagem e convocação",
+          "Foram chamados os analistas que concluíram a triagem"
+        ],
+        "answer": 3,
+        "explanation": "A oração relativa restringe o grupo de analistas a que se refere a informação."
+      },
+      {
+        "prompt": "Qual frase está adequada à norma-padrão quanto à concordância?",
+        "options": [
+          "Haviam três pedidos pendentes.",
+          "Existia três pedidos pendentes.",
+          "Faltava três pedidos para análise.",
+          "Havia três pedidos pendentes."
+        ],
+        "answer": 3,
+        "explanation": "Haver no sentido de existir é impessoal. Já existir e faltar concordam com seus sujeitos nesse contexto."
+      },
+      {
+        "prompt": "Em “Talvez o fornecedor entregue os itens amanhã”, qual é o efeito de “talvez”?",
+        "options": [
+          "Indicar ordem",
+          "Confirmar certeza",
+          "Expressar dúvida ou possibilidade",
+          "Exprimir oposição"
+        ],
+        "answer": 2,
+        "explanation": "O advérbio modaliza a afirmação e indica que a entrega não está confirmada."
+      },
+      {
+        "prompt": "Em “O formulário é a porta de entrada do processo”, que sentido tem “porta de entrada”?",
+        "options": [
+          "Sentido literal de passagem física",
+          "Sentido figurado de meio inicial de acesso",
+          "Sentido de encerramento",
+          "Sentido de impedimento definitivo"
+        ],
+        "answer": 1,
+        "explanation": "A expressão usa a imagem de uma entrada física para designar o acesso inicial ao processo."
+      },
+      {
+        "prompt": "Em “A gerente informou à analista que sua planilha precisava de revisão”, o que gera ambiguidade?",
+        "options": [
+          "A oração não tem verbo",
+          "O pronome “sua” admite mais de um referente",
+          "O substantivo planilha está no plural",
+          "O verbo informou indica uma ordem"
+        ],
+        "answer": 1,
+        "explanation": "A planilha pode ser entendida como sendo da gerente ou da analista. Nomear a proprietária elimina a ambiguidade."
+      },
+      {
+        "prompt": "Qual frase usa corretamente “retificar”?",
+        "options": [
+          "A banca publicou um aviso para retificar a data e confirmá-la sem mudança.",
+          "O setor retificou presença ao confirmar que compareceria.",
+          "A banca publicou um aviso para retificar a data incorreta.",
+          "O responsável retificou o pedido apenas para mantê-lo exatamente como estava."
+        ],
+        "answer": 2,
+        "explanation": "Retificar significa corrigir. Para confirmar uma decisão ou um texto, usa-se ratificar."
+      },
+      {
+        "prompt": "Num verbete, “adj.” aparece antes da definição de uma palavra. O que a abreviatura normalmente indica?",
+        "options": [
+          "Origem geográfica da palavra",
+          "Gênero textual normativo",
+          "Forma verbal no subjuntivo",
+          "Classe gramatical de adjetivo"
+        ],
+        "answer": 3,
+        "explanation": "O dicionário pode indicar a classe da entrada antes da definição. Adj. é a abreviatura usual de adjetivo."
+      }
+    ]
+  },
+  {
+    "id": "ingles",
+    "questions": [
+      {
+        "prompt": "“This notice explains how employees can request access to archived records.” What is the main purpose of the notice?",
+        "options": [
+          "To explain a procedure for requesting access",
+          "To list records that have been deleted",
+          "To announce changes in staff schedules",
+          "To evaluate employee performance"
+        ],
+        "answer": 0,
+        "explanation": "The wording “explains how” signals procedural guidance on requesting access."
+      },
+      {
+        "prompt": "“Applications must be submitted by Friday. Late applications will not be reviewed.” What is the deadline?",
+        "options": [
+          "Monday",
+          "The following week",
+          "No deadline is stated",
+          "Friday"
+        ],
+        "answer": 3,
+        "explanation": "“By Friday” gives the deadline, and the second sentence confirms that late submissions are excluded."
+      },
+      {
+        "prompt": "“Check the updated figures before publishing the report.” What does “updated” mean here?",
+        "options": [
+          "Deleted from the report",
+          "Brought up to date",
+          "Kept unchanged forever",
+          "Made available in printed form"
+        ],
+        "answer": 1,
+        "explanation": "The context asks the reader to check figures that reflect the latest information."
+      },
+      {
+        "prompt": "“The inspection was brief. However, it identified two serious problems.” What does “however” express?",
+        "options": [
+          "Purpose",
+          "Sequence in time",
+          "Contrast",
+          "Addition of similar points"
+        ],
+        "answer": 2,
+        "explanation": "The second sentence contrasts the short inspection with the importance of what it uncovered."
+      },
+      {
+        "prompt": "“Do not use the equipment unless a supervisor has approved the request.” When is equipment use permitted?",
+        "options": [
+          "Whenever a request has been written",
+          "Before a supervisor reviews the request",
+          "After a supervisor approves the request",
+          "When the equipment is new"
+        ],
+        "answer": 2,
+        "explanation": "Unless introduces the condition that can override the prohibition."
+      },
+      {
+        "prompt": "A table shows completed requests: March, 18; April, 25; May, 21. Which month had the most completed requests?",
+        "options": [
+          "March",
+          "May",
+          "All three had the same number",
+          "April"
+        ],
+        "answer": 3,
+        "explanation": "April had 25 completed requests, more than March or May."
+      },
+      {
+        "prompt": "In “The results are actually better than expected”, what does “actually” mean?",
+        "options": [
+          "Nowadays",
+          "In fact",
+          "Every month",
+          "Possibly"
+        ],
+        "answer": 1,
+        "explanation": "Actually means “na verdade” in this context. It does not mean “atualmente”."
+      },
+      {
+        "prompt": "A reader needs only to find a report’s publication date. Which strategy fits best?",
+        "options": [
+          "Translating every sentence",
+          "Summarizing every section",
+          "Scanning",
+          "Skimming for the general argument"
+        ],
+        "answer": 2,
+        "explanation": "Scanning searches for a specific detail, such as a date or a figure."
+      },
+      {
+        "prompt": "“Employees may request a copy. They shall provide a valid ID for collection.” Which requirement is mandatory?",
+        "options": [
+          "Requesting a copy",
+          "Providing a valid ID for collection",
+          "Producing a second copy",
+          "Updating the records before collection"
+        ],
+        "answer": 1,
+        "explanation": "May indicates permission, while shall expresses the requirement in this rule."
+      },
+      {
+        "prompt": "“Records must be kept for a minimum of five years.” Which interpretation is correct?",
+        "options": [
+          "They must be preserved for at least five years",
+          "They must be destroyed after five years",
+          "They may be removed whenever needed",
+          "They must be kept for less than five years"
+        ],
+        "answer": 0,
+        "explanation": "“A minimum of” means at least, and “must be kept” expresses an obligation to preserve the records."
+      }
+    ]
+  },
+  {
+    "id": "normas",
+    "questions": [
+      {
+        "prompt": "Um órgão usa publicidade institucional para promover a imagem pessoal de seu dirigente. Qual princípio constitucional é mais diretamente comprometido pelo favorecimento pessoal?",
+        "options": [
+          "Eficiência",
+          "Impessoalidade",
+          "Continuidade",
+          "Autotutela"
+        ],
+        "answer": 1,
+        "explanation": "O art. 37, § 1º, veda que a publicidade oficial caracterize promoção pessoal. A impessoalidade é o foco do enunciado.",
+        "source": {
+          "title": "Constituição Federal, art. 37",
+          "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art37"
+        }
+      },
+      {
+        "prompt": "Segundo a Lei 9.784/1999, um interessado em processo administrativo federal pretende apresentar documentos antes da decisão. Qual alternativa descreve seu direito?",
+        "options": [
+          "Só pode apresentar documentos depois da decisão definitiva",
+          "Pode formular alegações e apresentar documentos antes da decisão",
+          "Pode apresentar documentos apenas se o processo estiver em sigilo",
+          "Não pode apresentar documentos quando o processo começa de ofício"
+        ],
+        "answer": 1,
+        "explanation": "O art. 3º, inciso III, assegura esse direito e prevê que as alegações e os documentos sejam objeto de consideração pelo órgão competente.",
+        "source": {
+          "title": "Lei 9.784/1999, art. 3º",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm#art3"
+        }
+      },
+      {
+        "prompt": "Para a Lei 12.846/2013, como é a responsabilização administrativa e civil da pessoa jurídica pelos atos lesivos abrangidos pela lei?",
+        "options": [
+          "Sempre dependente de condenação penal do dirigente",
+          "Subjetiva e limitada às empresas públicas",
+          "Objetiva",
+          "Apenas disciplinar"
+        ],
+        "answer": 2,
+        "explanation": "Os arts. 1º e 2º preveem responsabilidade objetiva nas esferas administrativa e civil da pessoa jurídica, nas condições da lei.",
+        "source": {
+          "title": "Lei 12.846/2013, arts. 1º e 2º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12846.htm"
+        }
+      },
+      {
+        "prompt": "Um candidato pede acesso a uma informação pública sem explicar o motivo. Pela Lei de Acesso à Informação, qual conduta é adequada quanto ao motivo?",
+        "options": [
+          "Exigir prova de interesse patrimonial antes de receber",
+          "Recusar o pedido por falta de motivação pessoal",
+          "Exigir que a justificativa seja apresentada em cartório",
+          "Receber o pedido sem exigir justificativa de interesse"
+        ],
+        "answer": 3,
+        "explanation": "O art. 10, § 3º, da LAI veda exigências relativas aos motivos determinantes da solicitação de interesse público.",
+        "source": {
+          "title": "Lei 12.527/2011, art. 10",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm#art10"
+        }
+      },
+      {
+        "prompt": "Qual dado, quando vinculado a uma pessoa natural, é classificado pela LGPD como sensível?",
+        "options": [
+          "Número de inscrição, por si só",
+          "Endereço postal, por si só",
+          "Dado referente à saúde",
+          "Nome completo, por si só"
+        ],
+        "answer": 2,
+        "explanation": "O art. 5º, inciso II, inclui os dados referentes à saúde entre os sensíveis. As outras informações podem ser dados pessoais sem pertencer a essa categoria, isoladamente.",
+        "source": {
+          "title": "Lei 13.709/2018, art. 5º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm#art5"
+        }
+      },
+      {
+        "prompt": "Um agente público federal usa informação privilegiada obtida no trabalho para beneficiar um amigo. Qual tema normativo esse caso exemplifica diretamente?",
+        "options": [
+          "Imperatividade do ato administrativo",
+          "Conflito de interesses",
+          "Controle de constitucionalidade concentrado",
+          "Transparência ativa"
+        ],
+        "answer": 1,
+        "explanation": "A Lei 12.813/2013 trata do uso de informação privilegiada em proveito próprio ou de terceiro como situação de conflito de interesses no âmbito que disciplina.",
+        "source": {
+          "title": "Lei 12.813/2013, art. 5º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12813.htm#art5"
+        }
+      },
+      {
+        "prompt": "Qual atividade corresponde à finalidade institucional da Autoridade Nacional de Segurança Nuclear?",
+        "options": [
+          "Aplicar a prova objetiva dos concursos da INB",
+          "Regular e fiscalizar a segurança nuclear e a proteção radiológica na sua esfera de atuação",
+          "Definir a política monetária do setor industrial",
+          "Conceder benefício previdenciário a trabalhadores"
+        ],
+        "answer": 1,
+        "explanation": "A Lei 14.222/2021 estabelece as atribuições institucionais da ANSN. O enunciado cobra a finalidade regulatória e fiscalizatória.",
+        "source": {
+          "title": "Lei 14.222/2021, art. 2º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14222.htm#art2"
+        }
+      },
+      {
+        "prompt": "Uma organização estrutura um programa para identificar perigos e avaliar riscos ocupacionais. Qual norma regulamentadora traz disposições gerais sobre esse gerenciamento?",
+        "options": [
+          "Lei de Acesso à Informação",
+          "Lei de Improbidade Administrativa",
+          "NR 01",
+          "Lei das Estatais"
+        ],
+        "answer": 2,
+        "explanation": "A NR 01 trata de disposições gerais e do gerenciamento de riscos ocupacionais.",
+        "source": {
+          "title": "NR 01 · Ministério do Trabalho e Emprego",
+          "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1"
+        }
+      },
+      {
+        "prompt": "Na Política Nacional do Meio Ambiente, como é classificado o licenciamento de atividades efetiva ou potencialmente poluidoras?",
+        "options": [
+          "Indenização obrigatória em todas as situações",
+          "Substituto da fiscalização ambiental",
+          "Forma de seleção para cargos públicos",
+          "Instrumento da política ambiental"
+        ],
+        "answer": 3,
+        "explanation": "O licenciamento e a revisão de atividades efetiva ou potencialmente poluidoras são instrumentos previstos no art. 9º, inciso IV, da Lei 6.938/1981.",
+        "source": {
+          "title": "Lei 6.938/1981, art. 9º",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l6938.htm#art9"
+        }
+      },
+      {
+        "prompt": "A organização usa o total de entregas rejeitadas dividido pelo total de entregas para acompanhar um serviço. Que medida está construindo?",
+        "options": [
+          "Um organograma de projetos",
+          "Um rol de sanções administrativas",
+          "Uma classificação de fornecedores pelo capital social",
+          "Um indicador de não conformidade"
+        ],
+        "answer": 3,
+        "explanation": "A razão indica a proporção de entregas rejeitadas e pode acompanhar o desempenho do processo de recebimento."
+      }
+    ]
+  },
+  {
+    "id": "especificos",
+    "questions": [
+      {
+        "prompt": "Um estudo de gestão compara a divisão das tarefas no posto de trabalho com a coordenação da empresa como um todo. Que autor está mais associado a esse segundo enfoque clássico?",
+        "options": [
+          "Frederick Taylor",
+          "Elton Mayo",
+          "Max Weber",
+          "Henri Fayol"
+        ],
+        "answer": 3,
+        "explanation": "Fayol analisa funções administrativas e princípios aplicáveis à organização como conjunto. Taylor enfatiza os métodos de execução das tarefas.",
+        "topic": 1
+      },
+      {
+        "prompt": "A encarregada reorganiza os turnos e define quem terá autoridade para aprovar exceções. Qual função administrativa predomina?",
+        "options": [
+          "Controle",
+          "Direção",
+          "Organização",
+          "Planejamento estratégico"
+        ],
+        "answer": 2,
+        "explanation": "Distribuir responsabilidades, recursos e autoridade é atividade de organização.",
+        "topic": 2
+      },
+      {
+        "prompt": "O posto de atendimento define um roteiro para conferir os campos de cada solicitação toda manhã. Qual nível de planejamento está descrito?",
+        "options": [
+          "Estratégico",
+          "Tático corporativo",
+          "Institucional",
+          "Operacional"
+        ],
+        "answer": 3,
+        "explanation": "Uma rotina detalhada de execução diária se situa no nível operacional.",
+        "topic": 3
+      },
+      {
+        "prompt": "Na matriz SWOT, uma nova exigência de mercado aumenta a dificuldade de manter a empresa competitiva. Em que quadrante entra esse fator?",
+        "options": [
+          "Fraqueza",
+          "Oportunidade",
+          "Ameaça",
+          "Força"
+        ],
+        "answer": 2,
+        "explanation": "A exigência é externa e tem efeito desfavorável na situação descrita.",
+        "topic": 4
+      },
+      {
+        "prompt": "Uma organização cria unidades de atendimento por estado para ajustar serviços às necessidades locais. Qual o critério de departamentalização utilizado?",
+        "options": [
+          "Territorial",
+          "Funcional",
+          "Matricial",
+          "Por etapa do processo"
+        ],
+        "answer": 0,
+        "explanation": "O agrupamento foi definido pela área geográfica atendida.",
+        "topic": 5
+      },
+      {
+        "prompt": "Um gestor escolhe uma alternativa suficientemente boa porque tem pouco tempo e dados incompletos. Qual conceito explica a situação?",
+        "options": [
+          "Racionalidade limitada",
+          "Otimização com informação perfeita",
+          "Departamentalização matricial",
+          "Controle por auditoria"
+        ],
+        "answer": 0,
+        "explanation": "Tempo, informação e capacidade de análise limitam a busca de alternativas e favorecem a escolha de uma opção satisfatória.",
+        "topic": 6
+      },
+      {
+        "prompt": "Novos trabalhadores aprendem, por histórias e exemplos dos colegas, que a equipe valoriza comunicar erros rapidamente. Qual elemento organizacional está mais diretamente em jogo?",
+        "options": [
+          "Orçamento flexível",
+          "Cultura organizacional",
+          "Clima medido por questionário",
+          "Estrutura de custos"
+        ],
+        "answer": 1,
+        "explanation": "Valores compartilhados e transmitidos ao longo do tempo integram a cultura.",
+        "topic": 7
+      },
+      {
+        "prompt": "A unidade precisa de empregados capazes de preparar relatórios, mas parte da equipe ainda não domina as ferramentas. Qual informação orienta o plano de capacitação?",
+        "options": [
+          "Somente o tempo de serviço dos trabalhadores",
+          "O custo total de todas as compras",
+          "A lacuna entre competências requeridas e disponíveis",
+          "O número de departamentos no organograma"
+        ],
+        "answer": 2,
+        "explanation": "O diagnóstico de competências compara a capacidade necessária com a capacidade observada.",
+        "topic": 8
+      },
+      {
+        "prompt": "Depois de transmitir um procedimento por escrito, a líder pede que a equipe descreva o que entendeu. Que prática de comunicação é aplicada?",
+        "options": [
+          "Centralização do orçamento",
+          "Confirmação do entendimento por devolutiva",
+          "Substituição de comunicação formal por informal",
+          "Eliminação da necessidade de feedback"
+        ],
+        "answer": 1,
+        "explanation": "A devolutiva permite verificar se a mensagem foi compreendida como pretendido.",
+        "topic": 9
+      },
+      {
+        "prompt": "Pedidos chegam incompletos e retornam várias vezes. Qual melhoria atua mais diretamente sobre a origem do retrabalho?",
+        "options": [
+          "Validar os campos obrigatórios no envio",
+          "Duplicar o número de conferências finais",
+          "Medir somente o tempo de arquivamento",
+          "Expandir o estoque de formulários impressos sem alterar o fluxo"
+        ],
+        "answer": 0,
+        "explanation": "A validação na entrada evita que pedidos incompletos avancem antes de serem corrigidos.",
+        "topic": 10
+      },
+      {
+        "prompt": "Uma equipe tem contagens de defeitos por tipo e precisa localizar os tipos responsáveis pela maior parcela das ocorrências. Qual ferramenta é mais adequada?",
+        "options": [
+          "Organograma",
+          "Cronograma de Gantt",
+          "Matriz de responsabilidades",
+          "Diagrama de Pareto"
+        ],
+        "answer": 3,
+        "explanation": "Pareto ordena categorias para visualizar a concentração das ocorrências ou impactos.",
+        "topic": 11
+      },
+      {
+        "prompt": "O usuário aceita formalmente a entrega, os materiais são transferidos à operação e as lições aprendidas são registradas. Qual etapa do projeto aparece com maior clareza?",
+        "options": [
+          "Encerramento",
+          "Iniciação",
+          "Formulação inicial do escopo",
+          "Planejamento da primeira versão"
+        ],
+        "answer": 0,
+        "explanation": "Aceite, transição e registro de lições são atividades típicas do encerramento.",
+        "topic": 12
+      },
+      {
+        "prompt": "Após um controle ser aplicado, continua existindo alguma possibilidade de atraso. Como se chama o risco que permanece?",
+        "options": [
+          "Risco residual",
+          "Risco extinto",
+          "Apetite a risco",
+          "Controle corretivo"
+        ],
+        "answer": 0,
+        "explanation": "Risco residual é a exposição remanescente depois do tratamento.",
+        "topic": 13
+      },
+      {
+        "prompt": "O fornecedor pertence a um parente de quem tomaria a decisão de compra. Qual providência protege a integridade do processo?",
+        "options": [
+          "Omitir o vínculo se a proposta parecer econômica",
+          "Declarar o vínculo e encaminhar a decisão conforme as regras de impedimento aplicáveis",
+          "Permitir que a pessoa interessada decida informalmente",
+          "Suspender o registro documental da compra"
+        ],
+        "answer": 1,
+        "explanation": "Declarar e tratar o possível conflito permite avaliar a decisão com transparência e independência.",
+        "topic": 14
+      },
+      {
+        "prompt": "O consumo médio é de oito unidades por dia, a reposição leva quatro dias e o estoque de segurança é de nove. Qual é o ponto de pedido na fórmula simples?",
+        "options": [
+          "41 unidades",
+          "32 unidades",
+          "17 unidades",
+          "45 unidades"
+        ],
+        "answer": 0,
+        "explanation": "O consumo esperado durante a reposição é 8 vezes 4, ou 32. Somando nove, chega-se a 41.",
+        "topic": 15
+      },
+      {
+        "prompt": "Antes de aceitar um lote, o fiscal compara o certificado do material com as exigências contratadas. Qual dimensão está sendo verificada?",
+        "options": [
+          "Liquidez corrente do fornecedor",
+          "Estrutura hierárquica da contratante",
+          "Participação de mercado",
+          "Conformidade técnica da entrega"
+        ],
+        "answer": 3,
+        "explanation": "O certificado permite conferir se o material atende à especificação pactuada.",
+        "topic": 16
+      },
+      {
+        "prompt": "Uma organização tem ativo circulante de 180 mil reais e passivo circulante de 125 mil reais. Qual é o capital circulante líquido?",
+        "options": [
+          "305 mil reais",
+          "55 mil reais",
+          "125 mil reais",
+          "180 mil reais"
+        ],
+        "answer": 1,
+        "explanation": "O capital circulante líquido é ativo circulante menos passivo circulante. A diferença é 55 mil reais.",
+        "topic": 17
+      },
+      {
+        "prompt": "Em uma reunião, os responsáveis devem justificar novamente cada grupo de gastos para a próxima previsão, sem incorporar automaticamente a base passada. Qual abordagem está indicada?",
+        "options": [
+          "Orçamento incremental",
+          "Inventário rotativo",
+          "Orçamento base zero",
+          "Controle meramente retrospectivo"
+        ],
+        "answer": 2,
+        "explanation": "O orçamento base zero exige justificar as despesas em vez de tomar o orçamento anterior como base automática.",
+        "topic": 18
+      },
+      {
+        "prompt": "Qual indicador mede a intensidade hídrica da produção?",
+        "options": [
+          "Litros totais consumidos no exercício",
+          "Litros consumidos por unidade produzida",
+          "Número de fornecedores de água",
+          "Percentual do orçamento da comunicação"
+        ],
+        "answer": 1,
+        "explanation": "Intensidade relaciona o consumo ao volume produzido. O total absoluto fornece informação diferente.",
+        "topic": 19
+      },
+      {
+        "prompt": "Uma equipe transforma as soluções de ocorrências frequentes em guias pesquisáveis e acessíveis a novos trabalhadores. Qual prática foi descrita?",
+        "options": [
+          "Centralização de decisões de investimento",
+          "Avaliação de desempenho sem critérios",
+          "Registro e compartilhamento de conhecimento explícito",
+          "Recrutamento de fornecedores"
+        ],
+        "answer": 2,
+        "explanation": "Quando o conhecimento é articulado em guias, passa a ser um recurso explícito que pode ser consultado e compartilhado.",
+        "topic": 20
+      },
+      {
+        "prompt": "O conselho de uma estatal pede indicadores para acompanhar a execução das diretrizes. Qual papel exerce nessa situação?",
+        "options": [
+          "Execução da rotina de compras",
+          "Conferência diária de estoque",
+          "Supervisão da gestão",
+          "Processamento de folha"
+        ],
+        "answer": 2,
+        "explanation": "Acompanhar resultados frente às diretrizes faz parte da governança. Cabe à gestão executar as rotinas.",
+        "topic": 21
+      },
+      {
+        "prompt": "Segundo o art. 4º da Lei 13.303/2016, qual forma societária caracteriza a sociedade de economia mista?",
+        "options": [
+          "Sociedade simples necessariamente",
+          "Associação sem finalidade econômica",
+          "Fundação de direito público",
+          "Sociedade anônima"
+        ],
+        "answer": 3,
+        "explanation": "O art. 4º estabelece a forma de sociedade anônima e disciplina o controle da maioria das ações com direito a voto.",
+        "topic": 22,
+        "source": {
+          "title": "Lei 13.303/2016, art. 4º",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm#art4"
+        }
+      },
+      {
+        "prompt": "Num sistema de atendimento, um relatório consolida os pedidos concluídos por semana. No fluxo de informação, qual é a função do relatório?",
+        "options": [
+          "Entrada inicial",
+          "Cópia de segurança",
+          "Saída",
+          "Regra de validação"
+        ],
+        "answer": 2,
+        "explanation": "O relatório resulta do processamento e apresenta a informação ao usuário.",
+        "topic": 23
+      },
+      {
+        "prompt": "Na abordagem de sistemas, um indicador de qualidade retorna à operação e orienta ajustes. Que elemento do sistema esse retorno representa?",
+        "options": [
+          "Retroalimentação",
+          "Isolamento ambiental",
+          "Entrada física de materiais",
+          "Departamentalização"
+        ],
+        "answer": 0,
+        "explanation": "A retroalimentação devolve informação sobre o resultado para que o processo possa ser ajustado.",
+        "topic": 1
+      },
+      {
+        "prompt": "No Balanced Scorecard, desenvolver habilidades da equipe para sustentar melhorias futuras se relaciona mais diretamente a qual perspectiva clássica?",
+        "options": [
+          "Financeira",
+          "Clientes",
+          "Processos internos",
+          "Aprendizado e crescimento"
+        ],
+        "answer": 3,
+        "explanation": "Desenvolver capacidades e competências é um enfoque da perspectiva de aprendizado e crescimento.",
+        "topic": 4
+      },
+      {
+        "prompt": "O gerente quer medir a proporção de pedidos aceitos sem correção. Qual indicador atende ao objetivo?",
+        "options": [
+          "Pedidos aprovados sem ajuste divididos pelo total de pedidos analisados",
+          "Total de horas de treinamento no semestre",
+          "Pedidos abertos por usuário cadastrado",
+          "Unidades entregues divididas pelo orçamento anual"
+        ],
+        "answer": 0,
+        "explanation": "A razão relaciona pedidos que passam sem ajuste ao total analisado e mede qualidade do fluxo.",
+        "topic": 10
+      },
+      {
+        "prompt": "Uma mudança de escopo compromete o cronograma de um projeto. Qual providência gerencial é mais adequada antes de incorporá-la?",
+        "options": [
+          "Avaliar o impacto e encaminhar a alteração pelo processo definido",
+          "Alterar o prazo informalmente após a entrega",
+          "Incorporar toda solicitação sem analisar recursos",
+          "Excluir o registro original do escopo"
+        ],
+        "answer": 0,
+        "explanation": "A gestão de mudanças exige entender efeitos sobre prazo, custo e entregas e decidir com registro.",
+        "topic": 12
+      },
+      {
+        "prompt": "Uma peça barata é indispensável para a operação. Mesmo com baixo valor de consumo, sua falta pode paralisar o serviço. Qual critério complementa a classe ABC nesse caso?",
+        "options": [
+          "Criticidade operacional",
+          "Preço de catálogo isolado",
+          "Quantidade de casas decimais do custo",
+          "Ordem alfabética dos itens"
+        ],
+        "answer": 0,
+        "explanation": "ABC destaca impacto financeiro. Criticidade mede consequências operacionais da falta.",
+        "topic": 15
+      },
+      {
+        "prompt": "Com a taxa de desconto definida pela organização, o valor presente das entradas de um projeto é maior que o desembolso inicial, já considerando os fluxos relevantes. Qual conclusão cabe sobre o VPL?",
+        "options": [
+          "É positivo",
+          "É necessariamente zero",
+          "É negativo",
+          "É igual ao prazo de retorno"
+        ],
+        "answer": 0,
+        "explanation": "Valor presente líquido é o valor presente dos fluxos líquidos descontados, considerado o investimento inicial. Pelos dados, o saldo é positivo.",
+        "topic": 17
+      },
+      {
+        "prompt": "O sistema mantém um registro com usuário, horário e operação de cada aprovação. Que finalidade isso atende diretamente?",
+        "options": [
+          "Rastreabilidade das ações",
+          "Aumento automático do armazenamento disponível",
+          "Remoção da necessidade de controle de acesso",
+          "Apuração da nota da prova"
+        ],
+        "answer": 0,
+        "explanation": "A trilha de eventos permite identificar quem realizou cada operação e quando isso ocorreu.",
+        "topic": 23
+      }
+    ]
+  }
+]

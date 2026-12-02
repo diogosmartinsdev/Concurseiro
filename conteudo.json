@@ -1,0 +1,224 @@
+[
+  {
+    "id": "planejamento",
+    "title": "Planejamento e funções administrativas",
+    "topic": "Itens 2 a 4",
+    "subtitle": "Identifique o que pertence a cada função e nível de planejamento.",
+    "paragraphs": [
+      "Imagine um setor que leva dez dias para atender a uma solicitação interna. A direção quer reduzir esse prazo para seis dias em três meses. Antes de decidir contratar mais gente, a equipe precisa entender onde o tempo está sendo gasto. Esse caso vai nos acompanhar ao longo da revisão. Comece com uma pergunta: se o gerente fixa um novo prazo, ele está planejando ou controlando? Observe o verbo principal da ação. Fixar uma meta é planejar. Comparar o resultado real com essa meta, mais tarde, é controlar.",
+      "As quatro funções administrativas formam um ciclo. Planejar é decidir objetivos, ações e critérios. Organizar é distribuir responsabilidades, recursos e autoridade. Dirigir é orientar as pessoas que executarão o trabalho, com comunicação, liderança e acompanhamento. Controlar é medir resultados, compará-los com o esperado e apoiar uma correção quando necessário. Na prática elas podem aparecer juntas. Na prova, isole a tarefa descrita e pergunte qual problema ela está resolvendo. Se alguém apenas propôs o objetivo, planejamento. Se definiu quem faz cada parte, organização. Se mobilizou a equipe, direção. Se mediu o resultado e ajustou o desvio, controle.",
+      "Volte ao prazo de atendimento. A meta de seis dias e o cronograma de três meses são decisões de planejamento. Separar quem registra o pedido, quem verifica as informações e quem resolve as exceções é organização. Explicar o novo procedimento, ouvir dúvidas e remover obstáculos junto da equipe é direção. Ler os números da semana, verificar que o prazo ficou em oito dias e investigar a causa da diferença é controle. O relatório por si só é uma fonte de informação. A comparação com um padrão e a decisão diante do desvio são o que tornam o controle concreto.",
+      "Outro eixo importante é o nível do planejamento. O estratégico envolve prioridades da organização e sua direção geral. O tático traduz a estratégia para áreas ou departamentos, com responsabilidades e metas intermediárias. O operacional define como o trabalho acontece no dia a dia. O tempo ajuda a distinguir os níveis, mas abrangência e tipo de decisão costumam ser pistas mais fortes. Uma decisão para toda a organização pode ser estratégica mesmo quando precisa produzir efeitos rápidos. Uma rotina repetida por anos ainda pode ser operacional.",
+      "Pense numa organização que escolheu melhorar a confiabilidade de seus serviços. Esse é um exemplo de prioridade estratégica. Uma área define reduzir o volume de pedidos devolvidos e revisa suas metas para o semestre. Essa é a tradução tática. Por fim, quem atende confere campos obrigatórios, registra o pedido e encaminha exceções segundo um procedimento. Isso é operacional. Uma boa prova troca os rótulos, por exemplo chamando o checklist diário de plano estratégico. Olhe para a ação e ignore o nome atribuído a ela.",
+      "Missão, visão, valores, objetivos e indicadores também cumprem papéis distintos. A missão expressa o propósito da organização. A visão descreve um estado futuro desejado. Os valores orientam escolhas e condutas. O objetivo diz o que se pretende alcançar. O indicador mostra como acompanhar esse resultado. No caso do atendimento, ter um serviço acessível é uma direção de trabalho. Reduzir o prazo a seis dias em três meses é uma meta. O tempo médio, medido sempre do mesmo ponto inicial e final, é um indicador. Uma meta sem método de medição é difícil de acompanhar. Uma medida sem objetivo pode acumular números sem ajudar a decidir.",
+      "Para revisar a análise de ambientes, use a pergunta: a organização consegue alterar diretamente este fator? No modelo de forças, fraquezas, oportunidades e ameaças, forças e fraquezas são internas. Oportunidades e ameaças vêm do ambiente externo. Domínio da equipe sobre o sistema é uma força. Ausência de registro padronizado é uma fraqueza. Disponibilidade de uma tecnologia que pode ser contratada é uma oportunidade. Uma exigência externa que encurte os prazos pode ser uma ameaça. O mesmo assunto, tecnologia, pode aparecer em ambientes diferentes conforme o enunciado descreve um recurso interno ou uma mudança externa.",
+      "Antes das questões, tente reconstruir o caso em quatro passos. Primeiro, declare a meta. Segundo, distribua papéis. Terceiro, explique por que a equipe precisa aderir ao novo procedimento. Quarto, compare o resultado com a meta e corrija o que estiver impedindo o avanço. Se o resultado até melhorar, mas o prazo continuar acima de seis dias, ainda existe desvio. E se o indicador mostrar progresso às custas da qualidade, a equipe deve examinar também as devoluções. Uma decisão responsável considera o resultado que pretende proteger, não só o número que está mais fácil de medir."
+    ],
+    "questions": [
+      {
+        "prompt": "Um gerente define responsáveis pelo recebimento, pela análise e pelo arquivamento dos pedidos. Qual função predomina?",
+        "options": [
+          "Planejamento",
+          "Organização",
+          "Direção",
+          "Controle"
+        ],
+        "answer": 1,
+        "explanation": "O gerente está distribuindo tarefas e responsabilidades. A meta poderia ter sido definida antes. Explicar as tarefas seria direção. Medir o desempenho de cada etapa seria controle. A pista aqui é quem faz o quê."
+      },
+      {
+        "prompt": "A direção define uma prioridade institucional. A área de atendimento estabelece suas metas anuais a partir dela. Em que nível atua a área?",
+        "options": [
+          "Estratégico",
+          "Operacional",
+          "Tático",
+          "Individual"
+        ],
+        "answer": 2,
+        "explanation": "A área converte uma prioridade da organização em metas departamentais. Isso caracteriza o nível tático. A execução de um roteiro diário continuaria sendo operacional. O horizonte anual, sozinho, não decide o nível."
+      },
+      {
+        "prompt": "O prazo médio esperado é seis dias. Os registros mostram oito dias. A equipe compara os dois números e corrige uma etapa. Que função está sendo exercida?",
+        "options": [
+          "Organização",
+          "Planejamento",
+          "Direção",
+          "Controle"
+        ],
+        "answer": 3,
+        "explanation": "O núcleo do caso é confrontar resultado e padrão e agir diante do desvio. Existe planejamento na definição do prazo original. No momento descrito pela pergunta, a função predominante é controle."
+      },
+      {
+        "prompt": "A equipe já domina o sistema de pedidos. Outro setor passou a oferecer uma ferramenta externa que poderia reduzir falhas. Como classificar esses dois fatores?",
+        "options": [
+          "Força interna e oportunidade externa",
+          "Oportunidade externa e força interna",
+          "Fraqueza interna e ameaça externa",
+          "Ameaça externa e força interna"
+        ],
+        "answer": 0,
+        "explanation": "O conhecimento já disponível pertence à equipe e favorece o desempenho. A ferramenta está no ambiente externo e apresenta uma possibilidade favorável. A distinção vem da origem do fator, não da palavra tecnologia."
+      },
+      {
+        "prompt": "Qual definição cumpre o papel de indicador para uma meta de agilidade?",
+        "options": [
+          "Tratar os usuários com respeito",
+          "Ser referência em qualidade",
+          "Tempo médio entre abertura e conclusão de um pedido",
+          "Melhorar o atendimento no próximo semestre"
+        ],
+        "answer": 2,
+        "explanation": "O indicador determina o que observar. As outras opções expressam valor, visão ou objetivo, mas não descrevem uma medida. Em prova, procure uma variável com definição que possa ser observada repetidamente."
+      }
+    ],
+    "recap": "Feche a sessão com três distinções. Planejar fixa o caminho; organização estrutura; direção mobiliza; controle corrige desvios. Estratégico é institucional, tático é departamental e operacional é a rotina. Objetivo orienta a ação e indicador mede. Na próxima sessão, essas ideias passam para processos, projetos e riscos."
+  },
+  {
+    "id": "processos",
+    "title": "Processos, projetos e riscos",
+    "topic": "Itens 10 a 13",
+    "subtitle": "Passe do mapa do trabalho à melhoria e ao controle de riscos.",
+    "paragraphs": [
+      "Nesta revisão, imagine uma organização que recebe solicitações de reembolso. Cada solicitação passa por conferência, autorização e pagamento. O trabalho se repete toda semana. Ao mesmo tempo, uma equipe tem quatro meses para implantar um sistema que substitua as planilhas existentes. Você tem, no mesmo caso, um processo e um projeto. A diferença é especialmente útil em provas que descrevem as duas coisas sem dar nome a nenhuma. A pergunta inicial é: o trabalho se repete para produzir um resultado recorrente ou foi organizado para entregar uma mudança ao longo de um período definido?",
+      "Um processo transforma entradas em saídas por meio de atividades relacionadas. No reembolso, há um pedido e documentos como entradas. Conferir, autorizar e lançar são atividades. O pagamento ou a devolução fundamentada é uma saída. Parte da análise consiste em entender quem fornece as entradas, quem usa as saídas e onde o trabalho muda de mãos. Mapear a rotina real é diferente de desenhar a rotina ideal. O primeiro mapa mostra onde há fila, esperas, retrabalho e exceções. O segundo expressa uma mudança a ser testada. Redesenhar sem conhecer a rotina pode apenas deslocar um gargalo para outra área.",
+      "Veja uma falha frequente. A área ordena que toda solicitação seja revisada duas vezes, esperando aumentar a qualidade. As duas revisões usam os mesmos campos, seguem a mesma lista e são feitas na mesma etapa. A medida aumenta o tempo e pode não reduzir os erros mais relevantes. Entenda primeiro a causa da falha. Se a maioria dos pedidos volta por um campo que poderia ser obrigatório já no envio, é mais útil corrigir a entrada do que acrescentar uma inspeção tardia. Uma boa melhoria atua onde o problema nasce e mede o efeito também nas etapas seguintes.",
+      "Escolha indicadores vinculados ao problema. Tempo médio de atendimento mostra a velocidade do serviço. Percentual de pedidos que retornam para correção dá uma pista de qualidade. Quantidade em fila ajuda a reconhecer acúmulo. Cada um responde a uma pergunta diferente. Se o número de pedidos pagos aumentar porque os casos complexos foram empurrados para a semana seguinte, há melhora aparente na produção, mas o estoque de trabalho difícil pode ter crescido. Compare indicadores complementares, use períodos equivalentes e anote as exceções que explicam variações. Isso torna a decisão mais defensável.",
+      "O ciclo de melhoria contínua ajuda a organizar esse raciocínio. Planeje uma mudança, execute um teste, verifique o resultado e aja sobre o que aprendeu. É comum encontrar as letras P, D, C e A. A ideia é verificar antes de institucionalizar. Por exemplo, experimente o formulário novo com uma equipe, compare o retrabalho com o observado anteriormente e ajuste o formulário. Se a mudança for útil, padronize. Se não funcionar, aproveite o dado para revisar a hipótese. Confundir verificação com execução é uma armadilha recorrente. Aplicar a mudança é execução. Medir se a mudança melhorou o processo é verificação.",
+      "O projeto de implantação tem duração delimitada, entregas definidas e dependências. A conclusão do projeto não deve interromper o serviço de reembolso. Após a transição, a operação continua, usando o novo sistema. Planejamento de projeto envolve objetivos, escopo, prazos, recursos e critérios de aceite. Monitorar significa identificar variações e tomar decisões antes de perder o controle do prazo ou do resultado. Implantar em etapas curtas pode permitir feedback mais cedo. Isso não elimina a necessidade de critérios de aceite, priorização e verificação do valor entregue.",
+      "Um risco é uma incerteza que pode afetar um objetivo. Se permissões forem configuradas incorretamente, por exemplo, um usuário pode aprovar pedidos que também cadastrou. Identifique a causa, o evento e o impacto. Depois decida como tratar. Separar atribuições e restringir o acesso é um controle preventivo. Revisar registros de aprovações já realizadas é detectivo. Corrigir registros e revogar um acesso indevido após a descoberta são providências corretivas. A mesma situação pode pedir camadas diferentes de controle. Um relatório de auditoria pode detectar um desvio sem impedir que ele aconteça.",
+      "Para encerrar a parte conceitual, responda mentalmente: o que de fato está atrasando o reembolso? O que muda quando chega o sistema novo? Qual resultado comprova que a mudança valeu a pena? Que risco aparece na transição? Note como as respostas são diferentes. Um mapa descreve o fluxo. Um projeto entrega uma mudança. Um indicador mostra o resultado. Um controle protege o objetivo. Reconhecer o papel de cada instrumento ajuda a resolver enunciados longos sem se perder nos detalhes."
+    ],
+    "questions": [
+      {
+        "prompt": "Uma equipe mapeia as etapas semanais de pagamento e outra implanta um novo sistema em quatro meses. Como classificar as duas atividades?",
+        "options": [
+          "Projeto e projeto",
+          "Processo e projeto",
+          "Projeto e processo",
+          "Processo e processo"
+        ],
+        "answer": 1,
+        "explanation": "O pagamento regular é um processo recorrente. A implantação é temporária e busca uma entrega específica. Depois da implantação, a operação continua com outro meio de executar o mesmo serviço."
+      },
+      {
+        "prompt": "Um setor testa um formulário e compara o percentual de devoluções antes e depois. Qual etapa do ciclo de melhoria é a comparação?",
+        "options": [
+          "Planejar",
+          "Executar",
+          "Verificar",
+          "Agir"
+        ],
+        "answer": 2,
+        "explanation": "O teste é a execução. A comparação examina se houve melhoria e pertence à verificação. Padronizar o formulário ou corrigi-lo seria a ação resultante."
+      },
+      {
+        "prompt": "Qual indicador responde mais diretamente à pergunta sobre quantos pedidos precisam ser refeitos?",
+        "options": [
+          "Valor total pago",
+          "Número de computadores",
+          "Tempo de treinamento da equipe",
+          "Percentual de pedidos devolvidos para correção"
+        ],
+        "answer": 3,
+        "explanation": "O percentual de devoluções está ligado ao retrabalho. O volume financeiro e os recursos podem importar para outras decisões, mas não medem a necessidade de refazer os pedidos."
+      },
+      {
+        "prompt": "O sistema impede que a mesma pessoa registre e aprove a própria solicitação. Que tipo de controle predomina?",
+        "options": [
+          "Preventivo",
+          "Detectivo",
+          "Corretivo",
+          "Indicador de produtividade"
+        ],
+        "answer": 0,
+        "explanation": "A regra atua antes do evento e reduz a chance de que a mesma pessoa execute ações incompatíveis. Um relatório de ocorrências depois do fato seria um exemplo de controle detectivo."
+      },
+      {
+        "prompt": "Após a entrega do novo sistema, o processamento semanal dos pedidos continua. O que acontece com o projeto de implantação?",
+        "options": [
+          "Vira obrigatoriamente um projeto semanal",
+          "Termina com a entrega e a transição previstas",
+          "Substitui todos os processos da organização",
+          "Continua enquanto houver pedidos"
+        ],
+        "answer": 1,
+        "explanation": "O projeto tem um fim. A operação que ele modifica é recorrente. O encerramento deve incluir entrega, aceite e passagem de responsabilidade para quem mantém o processo."
+      }
+    ],
+    "recap": "Processo é a rotina que cria uma saída. Projeto faz uma mudança definida. Indicadores ajudam a testar o resultado. Riscos são incertezas que afetam objetivos, e controles reduzem a exposição ou detectam desvios. Guarde o caso do reembolso e tente recontá-lo em uma frase para cada conceito."
+  },
+  {
+    "id": "estoques",
+    "title": "Compras, estoques e contratos",
+    "topic": "Itens 15 e 16",
+    "subtitle": "Revise reposição, inventário e acompanhamento do fornecedor.",
+    "paragraphs": [
+      "Pense num almoxarifado que abastece equipes de manutenção. Quando um item falta, o trabalho atrasa. Quando sobra demais, dinheiro e espaço ficam presos num material que pode perder utilidade. Administrar estoques é decidir quando e quanto repor, considerando custo, consumo, prazo e risco de falta. Compras, recebimento e acompanhamento de contratos fazem parte do mesmo fluxo. Uma questão de prova pode começar numa falha de estoque, mas pedir uma providência no recebimento ou no controle do fornecedor. Por isso, separe cada etapa antes de decidir.",
+      "O estoque disponível de hoje não garante que haverá material no dia da entrega. Quando um pedido é emitido, existe um prazo de reposição. Nesse período, o consumo continua. Imagine um item com demanda média de dez unidades por dia e prazo de entrega de quatro dias. A demanda esperada enquanto se aguarda a entrega é de quarenta unidades. Se a organização decidir manter quinze unidades como proteção contra variações, um cálculo simples do ponto de pedido é cinquenta e cinco. Ao atingir esse nível, deve avaliar ou disparar uma reposição conforme sua política. Isso não significa comprar exatamente cinquenta e cinco unidades.",
+      "Ponto de pedido e quantidade de pedido respondem a perguntas distintas. O ponto de pedido indica quando comprar. A quantidade indica quanto comprar. A proteção adicional é o estoque de segurança. Ela absorve parte da incerteza do consumo ou do prazo e tem um custo. Se os fornecedores se tornam mais rápidos e previsíveis, o nível de segurança pode ser revisto. Se a demanda varia muito, usar só a média pode esconder semanas de alto consumo. Quando o enunciado der uma demanda semanal e um prazo em dias, converta as unidades antes de multiplicar. Um cálculo correto com unidade errada produz uma resposta errada.",
+      "A classificação A, B, C geralmente ordena os itens pelo valor de consumo no período. Esse valor é uma combinação de quantidade consumida e custo unitário. Um item barato e usado todos os dias pode pesar mais no orçamento do que um item caro e raramente usado. A classe A costuma concentrar uma parcela importante do valor total e, por isso, recebe acompanhamento mais atento. Isso não substitui a análise de criticidade. Uma peça de baixo valor pode parar um serviço inteiro quando falta. Use a classificação para entender o impacto financeiro e a criticidade para entender o impacto operacional.",
+      "Inventário é a conferência do que existe fisicamente com o que está registrado. Divergências podem surgir por erros de recebimento, baixas fora do prazo, endereçamento incorreto ou perdas. Imagine um saldo de oitenta unidades no sistema e a contagem de sessenta e oito. Existe uma diferença de doze. Antes de ajustar o registro, procure a origem e deixe evidência da apuração. Ajustar o saldo pode ser necessário, mas isso não corrige a causa. Se a divergência vier de saídas anotadas em papel que nunca foram lançadas, a melhoria deve tratar o fluxo de registro e a responsabilidade por ele.",
+      "No recebimento, separar quantidade e qualidade facilita a conferência. Uma entrega pode trazer o número correto de unidades e, ainda assim, estar fora da especificação. Compare o que chegou com o que foi pedido e identifique se há aceitação, recusa ou necessidade de avaliação. Na gestão contratual, acompanhar prazos e evidências de execução ajuda a entender se o fornecedor está cumprindo as condições combinadas. Em uma revisão conceitual, pense na sequência: necessidade, especificação, aquisição, entrega, verificação e registro. Use o documento aplicável para decidir as providências de um caso concreto.",
+      "Imagine que um fornecedor entregou no prazo, mas dois lotes seguidos apresentaram falhas de qualidade. Uma análise baseada só no indicador de pontualidade trataria esse fornecedor como satisfatório. Um conjunto mínimo de informações inclui quantidades aceitas, ocorrências, prazos e efeito sobre a operação. A análise também precisa separar problema eventual de desvio recorrente. O ideal é registrar o que foi constatado, acompanhar as ações combinadas e medir se a entrega seguinte resolveu a falha. Uma memória confiável ajuda a tomar decisões e evita que a próxima equipe comece a investigação do zero.",
+      "Para revisar enquanto escuta, volte à pergunta inicial. Se a compra é acionada quando o estoque cai a determinado nível, você está falando de ponto de pedido. Se o material extra existe para proteger contra atrasos, está falando de estoque de segurança. Se alguém confronta o registro com a quantidade física, está fazendo inventário. Se a caixa chegou lacrada, ainda é preciso verificar se o material está de acordo com o previsto. São ações relacionadas, mas cada uma tem uma finalidade. A melhor forma de acertar uma questão longa é localizar o evento que a alternativa precisa explicar."
+    ],
+    "questions": [
+      {
+        "prompt": "O consumo médio é de dez unidades por dia, o prazo é de quatro dias e o estoque de segurança é de quinze unidades. Qual é o ponto de pedido?",
+        "options": [
+          "25 unidades",
+          "40 unidades",
+          "55 unidades",
+          "65 unidades"
+        ],
+        "answer": 2,
+        "explanation": "A demanda esperada durante a reposição é quarenta. Some quinze de segurança para obter cinquenta e cinco. O resultado indica quando disparar a reposição, não define a quantidade a comprar."
+      },
+      {
+        "prompt": "Qual critério costuma orientar uma análise A, B, C pelo valor de consumo?",
+        "options": [
+          "Somente o preço de uma unidade",
+          "Somente a quantidade de itens em estoque",
+          "Somente a data da última compra",
+          "Custo unitário multiplicado pela quantidade consumida no período"
+        ],
+        "answer": 3,
+        "explanation": "O critério combina custo e volume consumido. Nem o item mais caro por unidade nem o mais frequente isoladamente precisa ser o de maior impacto financeiro."
+      },
+      {
+        "prompt": "O sistema registra oitenta unidades, mas a contagem física mostra sessenta e oito. Qual é uma primeira providência adequada?",
+        "options": [
+          "Registrar a divergência e investigar sua origem",
+          "Modificar o saldo para oitenta sem apuração",
+          "Comprar doze unidades para encobrir a diferença",
+          "Ignorar porque o item ainda existe"
+        ],
+        "answer": 0,
+        "explanation": "A divergência é um sinal para investigar baixa, recebimento ou perdas. Além de ajustar o número quando cabível, a equipe precisa tratar a causa para que o problema não se repita."
+      },
+      {
+        "prompt": "O fornecedor entrega a quantidade correta no prazo, mas parte dos itens não atende à especificação. Qual indicador adicional é mais útil?",
+        "options": [
+          "Número de pedidos feitos no mês",
+          "Percentual de itens aceitos conforme especificação",
+          "Tempo gasto para abrir o sistema",
+          "Valor total sem considerar devoluções"
+        ],
+        "answer": 1,
+        "explanation": "A conformidade complementa a pontualidade. A entrega dentro do prazo pode preservar o calendário e ainda comprometer a qualidade. A proporção de itens aprovados torna esse desvio visível."
+      },
+      {
+        "prompt": "Que termo descreve a margem extra para absorver variações de consumo e prazo?",
+        "options": [
+          "Ponto de pedido",
+          "Consumo médio",
+          "Estoque de segurança",
+          "Quantidade de pedido"
+        ],
+        "answer": 2,
+        "explanation": "Estoque de segurança é a margem contra incerteza. Ele pode entrar no cálculo do ponto de pedido, mas cada conceito cumpre um papel diferente. Um é proteção; o outro é um nível que aciona uma decisão."
+      }
+    ],
+    "recap": "Na última revisão, leve quatro pares. Quando repor: ponto de pedido. Quanto comprar: quantidade de pedido. Proteção contra variação: estoque de segurança. Conferência física com o registro: inventário. Para avaliar o fornecedor, combine pontualidade, conformidade e evidências de execução."
+  }
+]

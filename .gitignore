@@ -1,0 +1,9 @@
+data/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+*.wav
+*.pdf

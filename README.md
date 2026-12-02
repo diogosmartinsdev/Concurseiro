@@ -1,0 +1,48 @@
+# Concurseiro
+
+Aplicativo de estudo em áudio para concursos. O piloto cobre o cargo de Administrador do Edital INB 01/2026. Há três sessões, 15 questões inéditas comentadas, conteúdo programático e uma prova anterior da FGV com gabarito, indicada como material de outro concurso.
+
+## Rodar no Windows
+
+A instalação local usa C:\Programas\Concurseiro. Abra o PowerShell nessa pasta e execute `.\start.ps1`. Abra [o Concurseiro no navegador](http://localhost:8090/).
+
+O padrão usa o Python, o motor de voz e os modelos já instalados em `C:\Programas\VoxPDF`. Se o VoxPDF estiver em outra pasta, use `-VoxPDF`. Se os PDFs forem movidos, passe `-Edital` e `-Retificacao` com os caminhos corretos. O piloto verifica se os arquivos são os dois PDFs de referência.
+
+Selecione uma sessão e clique em **Preparar áudio**. Quando ficar pronto, você pode reproduzir ou baixar. O WAV baixado pode ser aberto no player do celular com o PC desligado. O mesmo pedido de áudio é reaproveitado ao usar a mesma voz e o mesmo roteiro.
+
+Para acessar pelo celular na mesma rede Wi-Fi, use `.\start.ps1 -Lan -Ip 192.168.1.78`, substituindo pelo IPv4 atual do computador. Digite uma senha com pelo menos 12 caracteres e use o usuário `concurseiro` no navegador. Deixe o servidor rodando durante o acesso.
+
+**Gerar reforço** usa o Ollama no mesmo computador e o modelo `qwen3:4b-instruct`. As três sessões e o áudio das aulas funcionam com as vozes do VoxPDF, mesmo com o Ollama fechado.
+
+## Contas do piloto
+
+Use **Criar conta de aluno** no primeiro acesso. Nome, e-mail e senha são necessários para o cadastro. O aplicativo registra o aceite dos termos e mantém o progresso separado por conta no navegador. Para trazer dados de antes do login, acesse **Meu perfil → Importar progresso anterior deste navegador**.
+
+Na pasta do Concurseiro, execute `.\criar-admin.ps1` no PowerShell para criar o administrador. Use um e-mail diferente do cadastro de aluno e uma senha de 12 a 128 caracteres. Entre com a conta administrativa e abra **Administração** para ler ou excluir sugestões.
+
+Em **Meu perfil**, você pode baixar os dados da conta e o progresso local. Alunos podem excluir a própria conta após confirmar a senha.
+
+As variáveis `CONCURSEIRO_RESPONSAVEL` e `CONCURSEIRO_CONTATO_PRIVACIDADE` configuram a identificação e o contato exibidos no aviso de privacidade. Antes da publicação, revise os textos e o tratamento real com o responsável, incluindo finalidade, base legal, retenção, fornecedores e atendimento aos titulares.
+
+## Sugestões dos alunos
+
+Use **Enviar sugestão** no topo do aplicativo. A mensagem fica registrada no computador que roda o servidor. Para consultar as mais recentes, abra o PowerShell na pasta do Concurseiro e execute `.\ver-sugestoes.ps1`. Use `-Limite 100` para listar mais mensagens. O banco fica em `data/sugestoes.sqlite3`. A área **Administração** mostra as mensagens mais recentes e permite excluí-las. A mensagem não é vinculada ao ID da conta.
+
+## Simulado INB
+
+Selecione **Simulado INB** para responder 60 questões inéditas com quatro alternativas. A distribuição e os pesos seguem o item 10.2 do edital de nível superior. Português tem 10 questões de 3 pontos, Inglês tem 10 de 1 ponto, Normas tem 10 de 2 pontos e Específicos tem 30 de 3 pontos. O máximo é 150 pontos. A nota de 0 a 10 é a pontuação obtida dividida por 15.
+
+As respostas, os acertos e a nota ficam no navegador. A primeira resposta de cada questão é registrada e libera o comentário. Em **Recomeçar tentativa**, você pode zerar suas respostas. Os materiais por tópico continuam disponíveis no leitor. No fim da revisão, **Abrir simulado completo** leva às 60 questões. Dentro de cada disciplina, role para responder às questões seguintes. No fim da lista, use **Próxima disciplina** ou **Ver pontuação**.
+
+## Material por tópico
+
+Abra **Conteúdo programático** e selecione um dos 23 itens. Cada item mostra explicação, exemplo, uma questão comentada e referências. O mesmo player prepara o áudio para ouvir ou baixar.
+
+## Documentos do piloto
+
+- O edital enviado e a primeira retificação são arquivados em `data/inb-01-2026/documentos` na primeira execução. A pasta de dados fica fora do Git.
+- O conteúdo programático é extraído do Anexo I, página 39. A primeira retificação é lida por coluna e atualiza a formação para Administrador.
+- A segunda retificação foi identificada na FGV e é referenciada por link. Ela altera os prazos de inscrição. [Documentos oficiais da INB na FGV](https://conhecimento.fgv.br/concurso/inb2026)
+- A seleção dos três temas e os roteiros são editoriais. O Ollama é usado sob demanda para gerar um reforço adicional a partir da sessão.
+
+O plano para atender vários concursos e publicar na nuvem está em [ESCALA.md](ESCALA.md).

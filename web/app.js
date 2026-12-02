@@ -1,0 +1,601 @@
+const $ = id => document.getElementById(id)
+const esc = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char])
+const url = (href, label) => '<a target="_blank" rel="noopener" href="' + esc(href) + '">' + esc(label) + '</a>'
+let account, legalVersion, authMode = 'login'
+const scopedKey = key => 'concurseiro-conta-' + account.id + ':' + key
+const storage = {
+  get(key) { try { return account ? localStorage.getItem(scopedKey(key)) : null } catch { return null } },
+  set(key, value) { try { if (account) localStorage.setItem(scopedKey(key), value) } catch { /* private mode */ } },
+}
+let contest, selected, audioRequest, reinforcement, track, answers, activeGroup
+const scoreFormatter = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 })
+const extra = new Map()
+const audio = $('audio')
+
+async function api(path, data, signal) {
+  const response = await fetch('/api' + path, data === undefined ? { signal } : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal,
+  })
+  if (!response.ok) {
+    const issue = await response.json().catch(() => null)
+    throw new Error(typeof issue?.detail === 'string' ? issue.detail : 'Erro ao acessar o servidor.')
+  }
+  return response.json()
+}
+
+function notice(text = '') {
+  $('notice').hidden = !text
+  $('notice').textContent = text
+}
+
+function showLesson(id, focus = false) {
+  selected = (id === 'simulado-inb' ? contest.simulado : null)
+    || contest.materials.find(item => item.id === id)
+    || contest.lessons.find(item => item.id === id) || contest.lessons[0]
+  const isMock = selected.id === 'simulado-inb'
+  const isTopic = Boolean(selected.number)
+  $('open-mock').setAttribute('aria-current', String(isMock))
+  $('player-panel').hidden = $('transcript-panel').hidden = $('reinforcement-panel').hidden = isMock
+  if (isTopic) $('topic-list-panel').open = true
+  $('transcript-panel').open = isTopic
+  $('transcript-label').textContent = isTopic ? 'Ler o material de estudo' : 'Ler o roteiro'
+  storage.set('trajeto-aula', selected.id)
+  audioRequest?.abort()
+  reinforcement?.abort()
+  audio.pause()
+  audio.removeAttribute('src')
+  audio.load()
+  track = undefined
+  audio.hidden = $('download').hidden = $('progress').hidden = true
+  $('generate').disabled = !contest.voices.length
+  $('extra').disabled = false
+  $('extra-audio').disabled = !contest.voices.length
+  $('extra-audio').hidden = !extra.has(selected.id)
+  $('extra-text').textContent = extra.get(selected.id) || ''
+  notice(contest.voices.length ? '' : 'Instale uma voz no VoxPDF para preparar a narração.')
+  $('lessons').innerHTML = contest.lessons.map((lesson, index) =>
+    '<button class="navbtn" data-lesson="' + esc(lesson.id) + '" aria-current="' +
+    (lesson.id === selected.id) + '"><small>Sessão ' + (index + 1) + '</small>' + esc(lesson.title) + '</button>'
+  ).join('')
+  $('lesson').innerHTML = '<p class="meta">' + esc(selected.topic) +
+    (isMock ? ' · Item 10.2 do edital' : ' · Anexo I, p. 39') +
+    '</p><h2 id="lesson-title" tabindex="-1">' + esc(selected.title) +
+    '</h2><p class="sub">' + esc(selected.subtitle) + '</p>'
+  const paragraphsHtml = paragraphs => paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('')
+  $('transcript').innerHTML = (selected.sections
+    ? selected.sections.map(section => '<section class="material-section"><h3>' + esc(section.title) + '</h3>' +
+      paragraphsHtml(section.paragraphs) + '</section>').join('')
+    : paragraphsHtml(selected.paragraphs))
+    + (isTopic ? '<p><strong>Para revisar</strong><br>' + esc(selected.recap) + '</p>' : '')
+  $('material-sources').innerHTML = selected.sources ? '<p><strong>Fontes para consulta</strong></p><ul>' +
+    selected.sources.map(source => '<li>' + url(source.url, source.title) + '</li>').join('') + '</ul>' : ''
+  $('topics').querySelectorAll('[data-topic]').forEach(button =>
+    button.setAttribute('aria-current', String(button.dataset.topic === selected.id)))
+  if (focus) {
+    $('lesson-title').focus({ preventScroll: true })
+    $('lesson-title').scrollIntoView({ block: 'start' })
+  }
+  answers = loadAnswers(selected)
+  activeGroup = isMock
+    ? (selected.questions.find((_, index) => answers[index] === null)?.group || contest.mock[0].id)
+    : null
+  renderQuiz()
+}
+
+$('lessons').addEventListener('click', event => {
+  const button = event.target.closest('[data-lesson]')
+  if (button) showLesson(button.dataset.lesson, true)
+})
+$('topics').addEventListener('click', event => {
+  const button = event.target.closest('[data-topic]')
+  if (button) showLesson(button.dataset.topic, true)
+})
+function answerKey(item) {
+  return 'concurseiro-respostas-v1-' + item.id
+}
+
+function loadAnswers(item) {
+  let saved
+  try { saved = JSON.parse(storage.get(answerKey(item))) } catch { /* discard invalid storage */ }
+  return item.questions.map((question, index) => {
+    const choice = Array.isArray(saved) ? saved[index] : null
+    return Number.isInteger(choice) && choice >= 0 && choice < question.options.length ? choice : null
+  })
+}
+
+function calculateScore(questions, choices) {
+  return questions.reduce((result, question, index) => {
+    const weight = question.weight ?? 1
+    result.maximum += weight
+    if (choices[index] != null) result.answered += 1
+    if (choices[index] === question.answer) {
+      result.correct += 1
+      result.points += weight
+    }
+    return result
+  }, { answered: 0, correct: 0, points: 0, maximum: 0 })
+}
+
+function updateScore() {
+  const count = selected.questions.length
+  if (!count) return
+  const result = calculateScore(selected.questions, answers)
+  const note = scoreFormatter.format(10 * result.points / result.maximum)
+  const complete = result.answered === count
+  const label = activeGroup
+    ? (complete ? 'Nota final do simulado' : 'Nota parcial do simulado')
+    : (complete ? 'Nota da revisão' : 'Nota parcial da revisão')
+  $('quiz-score').innerHTML = '<strong>' + label + ' ' + note + ' / 10</strong>' +
+    '<span>' + result.correct + ' de ' + count + ' acertos · ' + result.answered + ' de ' + count + ' respondidas</span>' +
+    (activeGroup ? '<span>' + result.points + ' / ' + result.maximum + ' pontos pelos pesos do edital</span>' : '')
+  $('reset-quiz').hidden = !result.answered
+}
+
+function feedbackHtml(question, choice) {
+  if (choice === null) return ''
+  const details = esc((choice === question.answer ? 'Correto. ' : 'Resposta incorreta. Resposta certa: ' + 'ABCD'[question.answer] + '. ') +
+    question.explanation)
+  return '<p>' + details + '</p>' +
+    (question.source ? url(question.source.url, question.source.title) : '') +
+    (question.topic ? '<button type="button" data-review-topic="' + question.topic + '">Revisar item ' + question.topic + '</button>' : '')
+}
+
+function markAnswer(container, question, choice) {
+  container.querySelectorAll('.option').forEach(option => {
+    const index = Number(option.dataset.choice)
+    option.disabled = true
+    option.setAttribute('aria-pressed', String(index === choice))
+    option.classList.toggle('is-correct', index === question.answer)
+    option.classList.toggle('is-incorrect', index === choice && choice !== question.answer)
+  })
+  const feedback = container.querySelector('.feedback')
+  feedback.innerHTML = feedbackHtml(question, choice)
+  feedback.hidden = false
+  feedback.focus()
+}
+
+function renderQuiz() {
+  const isMock = Boolean(activeGroup)
+  $('questions-title').textContent = isMock ? 'Questões do simulado' : 'Questões de revisão'
+  $('quiz-open-full').hidden = isMock
+  if (!isMock) $('quiz-open-full').textContent = 'Abrir simulado completo · ' + contest.simulado.questions.length + ' questões'
+  const groupIndex = contest.mock.findIndex(group => group.id === activeGroup)
+  const next = contest.mock[groupIndex + 1]
+  $('quiz-range').hidden = !isMock
+  $('quiz-next').hidden = !isMock
+  if (isMock) {
+    const start = contest.mock.slice(0, groupIndex).reduce((sum, group) => sum + group.questions.length, 0) + 1
+    const end = start + contest.mock[groupIndex].questions.length - 1
+    $('quiz-range').textContent = 'Questões ' + start + ' a ' + end + ' de ' + selected.questions.length
+    $('quiz-next').dataset.group = next?.id ?? ''
+    $('quiz-next').textContent = next ? 'Próxima disciplina: ' + next.label : 'Ver pontuação'
+  }
+  const tabs = $('quiz-groups')
+  tabs.hidden = !isMock
+  tabs.innerHTML = activeGroup ? contest.mock.map(group =>
+    '<button type="button" aria-pressed="' + (group.id === activeGroup) + '" data-group="' + group.id + '">' +
+    esc(group.label) + ' (' + group.questions.length + ')</button>'
+  ).join('') : ''
+  $('questions').innerHTML = selected.questions.map((question, index) => {
+    if (activeGroup && question.group !== activeGroup) return ''
+    const choice = answers[index]
+    const answered = choice !== null
+    return '<div class="question"><p><strong>' + (index + 1) + '.</strong> ' + esc(question.prompt) + '</p>' +
+      '<div class="options">' + question.options.map((option, optionIndex) => {
+        const tone = answered && optionIndex === question.answer ? ' is-correct'
+          : answered && optionIndex === choice ? ' is-incorrect' : ''
+        return '<button type="button" class="option' + tone + '" aria-pressed="' + (choice === optionIndex) +
+          '" data-question="' + index + '" data-choice="' + optionIndex + '"' + (answered ? ' disabled' : '') + '>' +
+          'ABCD'[optionIndex] + '. ' + esc(option) + '</button>'
+      }).join('') + '</div><div class="feedback" role="status" tabindex="-1"' +
+      (answered ? '' : ' hidden') + '>' + feedbackHtml(question, choice) + '</div></div>'
+  }).join('')
+  updateScore()
+}
+
+function openFullMock() {
+  showLesson('simulado-inb')
+  $('questions-title').focus({ preventScroll: true })
+  $('questions-title').scrollIntoView({ block: 'start' })
+}
+
+$('open-mock').addEventListener('click', openFullMock)
+$('quiz-open-full').addEventListener('click', openFullMock)
+$('quiz-next').addEventListener('click', event => {
+  const nextGroup = event.currentTarget.dataset.group
+  if (!nextGroup) {
+    focusQuizElement('quiz-score')
+    return
+  }
+  activeGroup = nextGroup
+  renderQuiz()
+  focusQuizElement('questions-title')
+})
+$('quiz-groups').addEventListener('click', event => {
+  const button = event.target.closest('[data-group]')
+  if (!button || button.dataset.group === activeGroup) return
+  activeGroup = button.dataset.group
+  renderQuiz()
+  $('quiz-groups').querySelector('[aria-pressed="true"]')?.focus()
+})
+$('reset-quiz').addEventListener('click', () => {
+  if (!window.confirm('Zerar as respostas desta tentativa?')) return
+  answers = selected.questions.map(() => null)
+  storage.set(answerKey(selected), JSON.stringify(answers))
+  renderQuiz()
+})
+function focusQuizElement(id) {
+  const element = $(id)
+  element?.focus({ preventScroll: true })
+  element?.scrollIntoView({ block: 'start' })
+}
+
+$('questions').addEventListener('click', event => {
+  const review = event.target.closest('[data-review-topic]')
+  if (review) {
+    showLesson('tema-' + review.dataset.reviewTopic, true)
+    return
+  }
+  const button = event.target.closest('[data-choice]')
+  if (!button) return
+  const index = Number(button.dataset.question)
+  const choice = Number(button.dataset.choice)
+  const question = selected.questions[index]
+  if (!question || answers[index] !== null || !Number.isInteger(choice) || choice < 0 || choice >= question.options.length) return
+  answers[index] = choice
+  storage.set(answerKey(selected), JSON.stringify(answers))
+  markAnswer(button.closest('.question'), question, choice)
+  updateScore()
+})
+
+async function prepare(variant) {
+  audioRequest?.abort()
+  const ctrl = new AbortController()
+  audioRequest = ctrl
+  const id = selected.id
+  $('generate').disabled = $('extra-audio').disabled = true
+  $('progress').hidden = false
+  $('progress').removeAttribute('value')
+  notice('Preparando a narração…')
+  try {
+    let job = await api('/aulas/' + id + '/audio', { voice: $('voices').value, variant }, ctrl.signal)
+    while (!ctrl.signal.aborted && job.state !== 'ready') {
+      if (job.state === 'failed') throw new Error(job.error)
+      if (job.total) {
+        $('progress').max = job.total
+        $('progress').value = job.done
+        notice('Preparando a narração: ' + job.done + ' de ' + job.total + ' partes.')
+      }
+      await new Promise(resolve => setTimeout(resolve, 800))
+      job = await api('/audio/' + job.key, undefined, ctrl.signal)
+    }
+    if (ctrl.signal.aborted) return
+    track = job.key
+    const path = '/api/audio/' + job.key + '/arquivo'
+    audio.src = path
+    audio.hidden = $('download').hidden = false
+    $('download').href = path + '?download=true'
+    $('progress').hidden = true
+    notice('Áudio pronto. Toque em Reproduzir ou baixe para ouvir offline.')
+  } catch (error) {
+    if (!ctrl.signal.aborted) notice(error.message)
+  } finally {
+    if (!ctrl.signal.aborted) {
+      $('progress').hidden = true
+      $('generate').disabled = $('extra-audio').disabled = false
+    }
+  }
+}
+
+audio.addEventListener('loadedmetadata', () => {
+  const time = Number(storage.get('trajeto-audio-' + track))
+  if (track && time > 0 && time < audio.duration - 3) audio.currentTime = time
+})
+audio.addEventListener('timeupdate', () => {
+  if (track) storage.set('trajeto-audio-' + track, String(audio.currentTime))
+})
+audio.addEventListener('ended', () => {
+  if (!track) return
+  storage.set('trajeto-audio-' + track, '0')
+  notice('Sessão concluída.')
+})
+audio.addEventListener('play', () => {
+  if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return
+  navigator.mediaSession.metadata = new MediaMetadata({ title: selected.title, artist: 'Concurseiro · INB', album: 'Administrador' })
+})
+$('generate').addEventListener('click', () => void prepare('normal'))
+$('extra-audio').addEventListener('click', () => void prepare('reforco'))
+$('extra').addEventListener('click', async () => {
+  reinforcement?.abort()
+  const ctrl = new AbortController()
+  reinforcement = ctrl
+  const id = selected.id
+  $('extra').disabled = true
+  $('extra-text').textContent = 'O Ollama está preparando o reforço…'
+  try {
+    const item = await api('/aulas/' + id + '/reforco', {}, ctrl.signal)
+    extra.set(id, item.text)
+    if (!ctrl.signal.aborted) {
+      $('extra-text').textContent = item.text
+      $('extra-audio').hidden = false
+    }
+  } catch (error) {
+    if (!ctrl.signal.aborted) $('extra-text').textContent = error.message
+  } finally {
+    if (!ctrl.signal.aborted) $('extra').disabled = false
+  }
+})
+
+$('suggestion-form').addEventListener('submit', async event => {
+  event.preventDefault()
+  const field = $('suggestion-message')
+  const button = $('suggestion-submit')
+  const status = $('suggestion-status')
+  if (button.disabled) return
+  const message = field.value.trim()
+  status.hidden = false
+  if (message.length < 5) {
+    status.dataset.error = 'true'
+    status.textContent = 'Escreva pelo menos 5 caracteres.'
+    field.focus()
+    return
+  }
+  button.disabled = true
+  status.dataset.error = 'false'
+  status.textContent = 'Enviando sugestão…'
+  try {
+    const result = await api('/sugestoes', { message })
+    if (field.value.trim() === message) field.value = ''
+    status.textContent = result.message
+  } catch (error) {
+    status.dataset.error = 'true'
+    status.textContent = error.message
+  } finally {
+    button.disabled = false
+  }
+})
+
+async function init() {
+  try {
+    contest = await api('/concurso')
+    contest.simulado = {
+      id: 'simulado-inb', topic: 'Administrador · Questões inéditas',
+      title: 'Simulado INB',
+      subtitle: 'Responda por disciplina. A correção mostra o comentário e soma a pontuação conforme o edital.',
+      paragraphs: [],
+      questions: contest.mock.flatMap(group => group.questions.map(question => ({
+        ...question, weight: group.weight, group: group.id,
+      }))),
+    }
+    $('contest').textContent = contest.name + ' · ' + contest.board
+    $('role').textContent = contest.role
+    $('position').textContent = contest.exam
+    $('official').href = contest.official
+    $('official').hidden = false
+    $('suggestion-link').hidden = false
+    $('voices').innerHTML = contest.voices.map(voice => '<option value="' + esc(voice.id) + '">' + esc(voice.name) + '</option>').join('')
+    $('sources').innerHTML = '<p><strong>Formação após a 1ª retificação</strong><br>' + esc(contest.requirement) +
+      '</p><p>' + esc(contest.registrations) + '</p><ul>' +
+      contest.sources.map(source => '<li>' + url(source.url, source.title) + '</li>').join('') + '</ul>' +
+      '<p>A prova do nível superior soma 150 pontos. ' + contest.weights.map(([label, count, points]) =>
+      esc(label) + ': ' + count + ' questões, ' + points + ' pontos').join(' · ') + '.</p>'
+    $('topics').innerHTML = contest.materials.map(topic => '<li><button type="button" class="topic-button" data-topic="' +
+      esc(topic.id) + '" aria-current="false">' + esc(topic.title) + '</button></li>').join('')
+    $('previous').innerHTML = '<p>Prova de outro concurso, para praticar temas de Administração.</p><p>' +
+      url(contest.previous.url, contest.previous.title) + '<br>' + url(contest.previous.answers, 'Gabarito definitivo · tipo 1') + '</p><ul>' +
+      contest.previous.selected.map(item => '<li>' + url(contest.previous.url + '#page=' + item.page,
+        'Questão ' + item.number + ' · ' + item.topic) + ' <small>Gabarito: ' + esc(item.answer) + '</small></li>').join('') + '</ul>'
+    showLesson(storage.get('trajeto-aula'))
+    $('loading').hidden = true
+    $('app').hidden = false
+  } catch (error) { $('loading').textContent = error.message }
+}
+function setStatus(id, message = '', failed = false) {
+  const status = $(id)
+  status.hidden = !message
+  status.textContent = message
+  status.dataset.error = String(failed)
+}
+
+function storageKeys() {
+  return Object.keys(localStorage)
+}
+
+function legacyProgress() {
+  try { return storageKeys().filter(key => /^(trajeto-aula$|trajeto-audio-|concurseiro-respostas-v1-)/.test(key)) }
+  catch { return [] }
+}
+
+function localProgress() {
+  const prefix = 'concurseiro-conta-' + account.id + ':'
+  try {
+    return Object.fromEntries(storageKeys().filter(key => key.startsWith(prefix)).map(key => [
+      key.slice(prefix.length), localStorage.getItem(key),
+    ]))
+  } catch { return {} }
+}
+
+function setAuthMode(mode) {
+  authMode = mode
+  const registering = mode === 'register'
+  document.querySelectorAll('[data-auth-mode]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.authMode === mode)))
+  $('auth-name-field').hidden = $('auth-accepted-field').hidden = !registering
+  $('auth-name').required = $('auth-accepted').required = registering
+  $('auth-password').autocomplete = registering ? 'new-password' : 'current-password'
+  $('auth-submit').textContent = registering ? 'Criar conta' : 'Entrar'
+  setStatus('auth-status')
+}
+
+async function showAccount(person) {
+  account = person
+  $('auth-panel').hidden = true
+  $('loading').hidden = false
+  $('profile-name').textContent = person.name
+  $('profile-email').textContent = person.email
+  const admin = person.role === 'admin'
+  $('profile-role').textContent = admin ? 'Administrador' : 'Aluno'
+  $('profile-link').hidden = $('logout').hidden = false
+  $('admin-link').hidden = $('administracao').hidden = !admin
+  $('delete-account-panel').hidden = admin
+  $('import-progress').hidden = !legacyProgress().length
+  await init()
+  if (admin && window.location.hash === '#administracao') void loadSuggestions()
+}
+
+document.querySelector('.auth-modes').addEventListener('click', event => {
+  const button = event.target.closest('[data-auth-mode]')
+  if (button) setAuthMode(button.dataset.authMode)
+})
+
+$('auth-form').addEventListener('submit', async event => {
+  event.preventDefault()
+  const submit = $('auth-submit')
+  if (submit.disabled) return
+  const payload = { email: $('auth-email').value.trim(), password: $('auth-password').value }
+  const registering = authMode === 'register'
+  if (registering) {
+    if (!$('auth-accepted').checked || !legalVersion) {
+      setStatus('auth-status', 'Confirme os termos de uso e a leitura do aviso de privacidade.', true)
+      return
+    }
+    payload.name = $('auth-name').value.trim()
+    payload.accepted_version = legalVersion
+  }
+  submit.disabled = true
+  setStatus('auth-status', registering ? 'Criando conta…' : 'Verificando acesso…')
+  try {
+    const { account: person } = await api('/auth/' + authMode, payload)
+    $('auth-password').value = ''
+    await showAccount(person)
+  } catch (error) {
+    setStatus('auth-status', error.message, true)
+  } finally {
+    submit.disabled = false
+  }
+})
+
+function pausePendingWork() {
+  audioRequest?.abort()
+  reinforcement?.abort()
+  audio.pause()
+}
+
+$('logout').addEventListener('click', async () => {
+  $('logout').disabled = true
+  try {
+    await api('/auth/logout', {})
+    pausePendingWork()
+    window.location.assign('/')
+  } catch (error) {
+    $('logout').disabled = false
+    setStatus('profile-status', error.message, true)
+    $('perfil').scrollIntoView({ block: 'start' })
+  }
+})
+
+$('import-progress').addEventListener('click', () => {
+  try {
+    let moved = 0
+    for (const key of legacyProgress()) {
+      const target = 'concurseiro-conta-' + account.id + ':' + key
+      if (localStorage.getItem(target) !== null) continue
+      localStorage.setItem(target, localStorage.getItem(key))
+      localStorage.removeItem(key)
+      moved += 1
+    }
+    if (moved) {
+      const lessonId = storage.get('trajeto-aula')
+      if (lessonId) showLesson(lessonId)
+    }
+    $('import-progress').hidden = true
+    setStatus('profile-status', moved ? 'Progresso importado.' : 'Os dados atuais da sua conta foram preservados.')
+  } catch {
+    setStatus('profile-status', 'O navegador não disponibilizou o progresso anterior.', true)
+  }
+})
+
+$('export-account').addEventListener('click', async () => {
+  const button = $('export-account')
+  button.disabled = true
+  try {
+    const details = await api('/auth/export')
+    const file = new Blob([JSON.stringify({ ...details, progresso_neste_navegador: localProgress() }, null, 2)], { type: 'application/json' })
+    const href = URL.createObjectURL(file)
+    const link = document.createElement('a')
+    link.href = href
+    link.download = 'meus-dados-concurseiro.json'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(href), 1000)
+    setStatus('profile-status', 'Dados preparados para download.')
+  } catch (error) { setStatus('profile-status', error.message, true) }
+  finally { button.disabled = false }
+})
+
+$('delete-account-form').addEventListener('submit', async event => {
+  event.preventDefault()
+  if (!window.confirm('Excluir a conta e o progresso deste navegador? Esta ação é permanente.')) return
+  const button = $('delete-account-button')
+  button.disabled = true
+  try {
+    await api('/auth/delete', { password: $('delete-password').value })
+    pausePendingWork()
+    const prefix = 'concurseiro-conta-' + account.id + ':'
+    try { for (const key of storageKeys()) if (key.startsWith(prefix)) localStorage.removeItem(key) } catch { /* armazenamento indisponível */ }
+    window.location.assign('/')
+  } catch (error) {
+    $('delete-password').value = ''
+    button.disabled = false
+    setStatus('profile-status', error.message, true)
+  }
+})
+
+async function loadSuggestions() {
+  if (account?.role !== 'admin') return
+  const refresh = $('admin-refresh')
+  refresh.disabled = true
+  setStatus('admin-status', 'Carregando sugestões…')
+  try {
+    const { suggestions } = await api('/admin/sugestoes')
+    const dates = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+    $('admin-suggestions').innerHTML = suggestions.map(item =>
+      '<article class="question"><p class="meta">' + esc(dates.format(new Date(item.created_at))) +
+      '</p><p class="admin-message">' + esc(item.message) +
+      '</p><button type="button" data-delete-suggestion="' + item.id + '">Excluir sugestão</button></article>'
+    ).join('')
+    setStatus('admin-status', suggestions.length ? '' : 'Ainda não há sugestões.')
+  } catch (error) { setStatus('admin-status', error.message, true) }
+  finally { refresh.disabled = false }
+}
+
+$('admin-link').addEventListener('click', () => void loadSuggestions())
+$('admin-refresh').addEventListener('click', () => void loadSuggestions())
+$('admin-suggestions').addEventListener('click', async event => {
+  const button = event.target.closest('[data-delete-suggestion]')
+  if (!button || !window.confirm('Excluir esta sugestão?')) return
+  button.disabled = true
+  try {
+    await api('/admin/sugestoes/' + button.dataset.deleteSuggestion + '/excluir', {})
+    await loadSuggestions()
+  } catch (error) {
+    button.disabled = false
+    setStatus('admin-status', error.message, true)
+  }
+})
+
+async function bootstrap() {
+  try {
+    const [legal, session] = await Promise.all([api('/legal'), api('/auth/session')])
+    legalVersion = legal.version
+    if (session.account) await showAccount(session.account)
+    else {
+      $('loading').hidden = true
+      $('auth-panel').hidden = false
+      $('auth-email').focus()
+    }
+  } catch (error) { $('loading').textContent = error.message }
+}
+
+void bootstrap()

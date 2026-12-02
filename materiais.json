@@ -1,0 +1,1300 @@
+[
+  {
+    "number": 1,
+    "subtitle": "Entenda como as escolas mudaram o foco da administração.",
+    "questions": [
+      {
+        "prompt": "Um gestor afirma que o desenho adequado da estrutura depende da tecnologia e da estabilidade do ambiente. Qual abordagem explica essa ideia?",
+        "options": [
+          "Administração científica",
+          "Teoria clássica",
+          "Abordagem contingencial",
+          "Burocracia weberiana"
+        ],
+        "answer": 2,
+        "explanation": "A contingência relaciona a escolha da estrutura às condições do contexto. A administração científica enfatiza o método da tarefa, a teoria clássica examina a administração do conjunto e a burocracia weberiana destaca regras e autoridade legal-racional."
+      }
+    ],
+    "recap": "Revise em voz alta: Taylor e a tarefa; Fayol e a administração do conjunto; Weber e as regras impessoais; relações humanas e os grupos; sistemas e a interdependência; contingência e o contexto.",
+    "sources": [
+      {
+        "title": "História do pensamento administrativo · OpenStax",
+        "url": "https://assets.openstax.org/oscms-prodcms/media/documents/PrinciplesofManagement-OP_mGBMvoU.pdf#page=87"
+      },
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Com a industrialização e o crescimento das organizações, o pensamento administrativo passou a tratar problemas como produtividade, coordenação e relações de trabalho. As escolas se sobrepõem. Na prova, a melhor pista costuma ser o foco do autor ou da abordagem, mesmo quando o enunciado usa termos parecidos.",
+          "Frederick Taylor e a administração científica olharam de perto para a execução das tarefas. Estudar métodos e tempos, selecionar e treinar trabalhadores e padronizar operações eram formas de aumentar a eficiência. Henri Fayol, na teoria clássica, olhou para a organização como um todo e para a atividade de quem administra. Planejamento, coordenação e controle pertencem a esse segundo foco. Taylor ajuda a identificar como a tarefa é feita. Fayol ajuda a identificar como se administra o conjunto.",
+          "Max Weber descreveu a burocracia como um tipo ideal de organização apoiado em regras, cargos, hierarquia e autoridade legal-racional. Quando uma decisão segue critérios impessoais e documentados, aparece a lógica burocrática. Lentidão, formalismo excessivo e apego a procedimentos são possíveis disfunções, e não a definição do modelo.",
+          "A abordagem das relações humanas enfatizou grupos informais, interação social e fatores humanos no trabalho. Elton Mayo é associado aos estudos de Hawthorne. Abordagens comportamentais posteriores ampliaram o foco para motivação, liderança e tomada de decisão. Em uma questão, um grupo que combina normas próprias é uma pista social. Um gestor que escolhe sob restrição de informação é uma pista comportamental.",
+          "A teoria dos sistemas considera a organização um conjunto de partes interdependentes em interação com o ambiente. Entradas, transformação, saídas e retorno de informação ajudam a ler um caso. A abordagem contingencial destaca que a estrutura ou prática mais adequada depende de condições como ambiente, tecnologia, porte e estratégia. Em questões, desconfie de afirmações de que um único modelo serve para todas as organizações.",
+          "Exemplo de prova: suponha que uma unidade recebe pedidos com erro. Estudar o movimento de cada operador e testar um método mais rápido lembra Taylor. Rever papéis e coordenação entre setores lembra Fayol. Exigir critérios impessoais para autorizar pedidos lembra Weber. Investigar acordos informais do grupo lembra relações humanas. Ajustar o arranjo conforme a tecnologia e a incerteza do trabalho lembra a abordagem contingencial."
+        ]
+      },
+      {
+        "title": "Da produção em escala à coordenação",
+        "paragraphs": [
+          "Taylor estudou como selecionar e desenvolver trabalhadores, padronizar métodos e repartir a responsabilidade entre gestão e execução. A linha de montagem móvel, associada ao fordismo, é outra resposta ao problema da escala: o produto se desloca por estações especializadas. Fayol procurou formular princípios da administração geral, como a unidade de comando. Essa unidade diz respeito a receber ordens de um superior para determinada atividade; unidade de direção diz respeito a um plano e uma direção para atividades com o mesmo objetivo.",
+          "As abordagens clássicas ajudam a entender coordenação e eficiência, mas organizações também precisam lidar com conflitos, cooperação, aprendizado e mudança. Uma prova pode apresentar produtividade e motivação na mesma situação. Pergunte o que explica o resultado segundo o enunciado: método de trabalho, desenho administrativo, normas impessoais ou relações do grupo."
+        ]
+      },
+      {
+        "title": "Comportamento, sistemas e adaptação",
+        "paragraphs": [
+          "A teoria comportamental destaca a decisão e a motivação. Herbert Simon associou decisão à racionalidade limitada: uma pessoa pode escolher algo que satisfaça critérios mínimos porque tempo e informação são escassos. Em uma abordagem sistêmica, a organização recebe recursos e informação, transforma entradas e entrega resultados; o feedback permite revisar o funcionamento. A contingência pergunta quais condições tornam um arranjo mais adequado que outro.",
+          "Exemplo resolvido: um setor de tarefas previsíveis trabalha com procedimentos detalhados; outro, sujeito a mudanças frequentes, trabalha com equipes flexíveis. A diferença de desenho em função do ambiente é explicada pela contingência. Se o foco fosse a informação devolvida pelos usuários para ajustar o processo, a pista seria sistêmica. Se o foco fosse um gestor satisfeito com a primeira opção viável sob pressão, a pista seria comportamental."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "subtitle": "Diferencie planejamento, organização, direção e controle.",
+    "questions": [
+      {
+        "prompt": "O gerente compara o prazo real com a meta e muda uma etapa que causa atrasos. Que função predomina?",
+        "options": [
+          "Direção",
+          "Controle",
+          "Planejamento",
+          "Organização"
+        ],
+        "answer": 1,
+        "explanation": "O exercício descreve a comparação entre resultado e padrão e a decisão de corrigir a diferença."
+      }
+    ],
+    "recap": "Meta, estrutura, orientação e correção são pistas para distinguir as quatro funções.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Planejar significa definir objetivos, caminhos e critérios de sucesso. Organizar é distribuir recursos, autoridade, equipes e responsabilidades. Dirigir é orientar e mobilizar as pessoas durante a execução. Controlar é acompanhar resultados, compará-los com o padrão e agir diante das diferenças.",
+          "Em um setor de atendimento, estabelecer a meta de responder em dois dias é planejamento. Dividir tarefas entre triagem e análise é organização. Explicar a mudança e apoiar a equipe é direção. Verificar se os dois dias foram atingidos e corrigir gargalos é controle.",
+          "Identifique a ação principal descrita. Coletar números é parte do acompanhamento, mas o controle fica mais claro quando há comparação com uma referência e correção do desvio."
+        ]
+      },
+      {
+        "title": "Quatro funções, quatro perguntas",
+        "paragraphs": [
+          "No planejamento, converta um diagnóstico em objetivos, metas e ações. A organização transforma esse plano em responsabilidades, recursos e autoridade. Direção envolve coordenar e orientar o trabalho, comunicar expectativas, dar retorno e remover obstáculos. Controle envolve definir ou usar um padrão, medir resultados, interpretar as diferenças e agir. Uma meta pode ser revisada quando o controle revela que a premissa original mudou.",
+          "Na prática, um mesmo gerente pode exercer as quatro funções no mesmo dia. Em uma questão, localize o verbo que define a decisão principal. Fazer escala é organização; treinar a equipe para aderir à escala está ligado à direção; medir absenteísmo frente ao padrão é controle. A frequência da atividade não muda sua finalidade."
+        ]
+      },
+      {
+        "title": "Do controle preventivo ao feedback",
+        "paragraphs": [
+          "O acompanhamento pode ocorrer antes, durante ou depois da operação. Verificar condições antes de abrir um atendimento ajuda a prevenir problemas. Monitorar filas em tempo real permite ajustes durante a execução. Analisar o relatório consolidado usa feedback posterior. Em qualquer modalidade, a medida precisa ter relação com o objetivo. A mera existência de um painel não demonstra controle eficaz.",
+          "Exemplo resolvido: o setor precisa atender 90% dos pedidos em até 48 horas. De 200 pedidos, 162 ficaram no prazo. A taxa foi 81%, nove pontos percentuais abaixo da meta. Medir e comparar são passos do controle. Se a equipe detecta que a fila cresce às segundas, redistribuir atendentes altera a organização para agir sobre o desvio."
+        ]
+      },
+      {
+        "title": "O que a banca pode trocar",
+        "paragraphs": [
+          "Não confunda eficiência, eficácia e efetividade. Eficiência olha para a relação entre recursos e entregas; eficácia pergunta se a meta foi atingida; efetividade examina o efeito para os usuários ou para a sociedade. Atender mais pedidos por servidor pode aumentar a eficiência. Bater o prazo indica eficácia. Reduzir o tempo que o usuário perde no processo é um possível efeito a avaliar."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "subtitle": "Reconheça a abrangência de cada nível de planejamento.",
+    "questions": [
+      {
+        "prompt": "A equipe de compras converte uma prioridade da organização em metas próprias para o próximo semestre. Qual é o nível?",
+        "options": [
+          "Operacional",
+          "Estratégico",
+          "Tático",
+          "Individual"
+        ],
+        "answer": 2,
+        "explanation": "A equipe traduz a estratégia para uma área. O nível tático é reconhecido por esse recorte, mesmo sem saber o prazo."
+      }
+    ],
+    "recap": "Estratégico orienta a organização. Tático organiza prioridades da área. Operacional torna o trabalho executável.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "O planejamento estratégico estabelece prioridades e objetivos para a organização. O tático traduz a estratégia para as áreas. O operacional organiza a execução com rotinas, cronogramas, responsáveis e critérios de acompanhamento.",
+          "Exemplo: elevar a qualidade dos serviços é uma diretriz institucional. A área de atendimento transforma essa diretriz numa meta de reduzir devoluções. O posto de atendimento usa um checklist para executar a mudança. Os três níveis precisam ter coerência entre si.",
+          "Use a abrangência como pista principal. Um procedimento mantido por anos pode continuar operacional, enquanto uma decisão institucional que precisa produzir efeito rápido pode continuar estratégica."
+        ]
+      },
+      {
+        "title": "Ligação entre estratégia, áreas e rotina",
+        "paragraphs": [
+          "O planejamento estratégico delimita prioridades e escolhas institucionais. O tático traduz essas escolhas em planos de áreas, metas intermediárias e alocação de recursos. O operacional detalha a ação: sequência, frequência, responsáveis e padrão. A ligação entre os três permite testar se a rotina contribui para os resultados da organização.",
+          "Considere também premissas e restrições. Um plano pressupõe volume de trabalho, equipe disponível e recursos. Se a premissa falhar, revise ações antes de atribuir todo desvio à execução. Planos de contingência preveem uma resposta para eventos específicos, como interrupção de um fornecedor ou indisponibilidade de sistema."
+        ]
+      },
+      {
+        "title": "Como transformar uma intenção em plano",
+        "paragraphs": [
+          "Uma meta pode indicar o que será entregue, quanto, até quando e de que forma será medido. Identifique quem responde por ela e quais entregas intermediárias mostram avanço. Separe o indicador de resultado, como prazo total, de um indicador de acompanhamento, como casos em fila. A periodicidade precisa permitir decisão útil.",
+          "Exemplo resolvido: a instituição quer aumentar a previsibilidade do atendimento. A coordenação de triagem planeja reduzir devoluções de 20% para 10% em seis meses. Na operação, o atendente confere campos e anexos conforme um roteiro diário. A primeira decisão é estratégica, a segunda é tática e a terceira é operacional. O percentual de devoluções mede a meta da área."
+        ]
+      },
+      {
+        "title": "Erros de classificação",
+        "paragraphs": [
+          "Preste atenção à abrangência e ao conteúdo. A palavra plano não torna um documento estratégico. Um cronograma diário pode integrar uma estratégia sem deixar de ser operacional. Da mesma forma, uma meta de área pode ter prazo semelhante ao de uma meta institucional e continuar tática. Num enunciado, identifique para quem a decisão vale."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "subtitle": "Separe propósito, metas, diagnóstico e indicadores.",
+    "questions": [
+      {
+        "prompt": "Para o objetivo de reduzir atrasos, qual opção é um indicador?",
+        "options": [
+          "Agir com integridade",
+          "Tempo médio de atendimento",
+          "Ser reconhecido pela comunidade",
+          "Treinar os atendentes"
+        ],
+        "answer": 1,
+        "explanation": "O tempo médio é uma medida. Integridade é um valor, reconhecimento pode integrar a visão e treinamento é uma iniciativa."
+      }
+    ],
+    "recap": "Aprenda a separar o que a organização quer alcançar, como acompanha e o que faz para avançar.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "A missão exprime por que a organização existe. A visão descreve o futuro desejado. Os valores orientam a conduta. Objetivos indicam o resultado pretendido, metas o tornam concreto, e indicadores permitem acompanhar a evolução.",
+          "Na análise SWOT, forças e fraquezas são internas, enquanto oportunidades e ameaças são externas. Uma equipe treinada é força. Um novo fornecedor no mercado pode ser oportunidade. A classificação depende da origem do fator e de seu efeito para a organização.",
+          "O Balanced Scorecard relaciona os objetivos da estratégia a medidas, metas e iniciativas. Uma formulação clássica considera dimensões financeiras, clientes, processos internos e aprendizado e crescimento. Exemplo: reduzir a devolução de pedidos pode exigir medir o percentual de devolução e treinar quem preenche os formulários."
+        ]
+      },
+      {
+        "title": "Da missão ao indicador",
+        "paragraphs": [
+          "Missão explica o propósito; visão descreve um futuro desejado; valores orientam condutas. Objetivos dão direção a resultados; metas fixam magnitude e prazo. Indicadores medem evolução, e iniciativas são as ações escolhidas. Um bom indicador tem definição, fonte de dados, periodicidade e responsável. Isso permite repetir o cálculo e discutir divergências.",
+          "A consistência é importante. Se o objetivo for melhorar a confiabilidade do serviço, medir apenas número de atendimentos pode incentivar velocidade sem qualidade. Combine acesso, prazo e devoluções quando esses fatores expressarem partes diferentes do resultado."
+        ]
+      },
+      {
+        "title": "SWOT e Balanced Scorecard",
+        "paragraphs": [
+          "Na SWOT, faça duas perguntas: o fator é interno ou externo, e favorece ou prejudica o objetivo? Tecnologia obsoleta já instalada é fraqueza interna; tecnologia disponível no mercado pode ser oportunidade externa. A lista é um diagnóstico. Ela precisa orientar escolhas, como usar competências internas para aproveitar oportunidades ou reduzir vulnerabilidades diante de ameaças.",
+          "No Balanced Scorecard, o mapa estratégico explicita relações esperadas entre objetivos. Desenvolver habilidades pode melhorar processos; processos melhores podem beneficiar clientes e apoiar objetivos financeiros. As quatro perspectivas clássicas são financeira, clientes, processos internos e aprendizado e crescimento. Organizações podem adaptá-las ao contexto."
+        ]
+      },
+      {
+        "title": "Exemplo resolvido",
+        "paragraphs": [
+          "Um setor quer reduzir a devolução de pedidos. Objetivo: aumentar a qualidade da instrução dos processos. Indicador: pedidos devolvidos divididos pelo total analisado. Meta: reduzir de 20% para 10% até dezembro. Iniciativa: criar validações no formulário e treinar a equipe. Se 18 de 150 pedidos voltarem, o resultado é 12%; a meta ainda não foi atingida."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "subtitle": "Compare estruturas, critérios de agrupamento e delegação.",
+    "questions": [
+      {
+        "prompt": "Um analista responde tecnicamente ao gerente funcional e, no projeto, ao gerente do projeto. Que configuração o caso sugere?",
+        "options": [
+          "Estrutura territorial",
+          "Estrutura matricial",
+          "Centralização integral",
+          "Departamentalização por cliente"
+        ],
+        "answer": 1,
+        "explanation": "A combinação de autoridade funcional e autoridade de projeto é uma pista de estrutura matricial."
+      }
+    ],
+    "recap": "Identifique primeiro como o trabalho é agrupado. Depois descubra onde está a autoridade para decidir.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Departamentalizar é agrupar atividades segundo um critério. O agrupamento funcional reúne especialidades; por produto ou serviço reúne etapas em torno de uma entrega; por cliente ou território responde a públicos ou regiões. Uma estrutura matricial combina dimensões, o que pode criar dupla referência gerencial.",
+          "Centralização concentra autoridade em instâncias superiores. Descentralização distribui decisões a níveis ou unidades. Delegar significa atribuir autoridade para uma tarefa ou decisão com limites e prestação de contas. Estrutura, processo e autoridade precisam ser analisados separadamente.",
+          "Exemplo: uma empresa organiza as equipes por finanças, compras e tecnologia, mas permite que unidades regionais decidam compras até um limite. O agrupamento é funcional e há alguma descentralização decisória."
+        ]
+      },
+      {
+        "title": "Como escolher o agrupamento",
+        "paragraphs": [
+          "A estrutura funcional favorece especialização e compartilhamento de competências, mas pode criar barreiras entre áreas. O desenho por produto ou serviço favorece foco no resultado da entrega e pode duplicar especialidades. O territorial aproxima a decisão do local; o por cliente concentra atenção nas necessidades de um público. O agrupamento por processo acompanha fases do fluxo.",
+          "A estrutura matricial combina dimensões, como função e projeto. Ela melhora a coordenação entre especialistas, mas precisa definir quem decide prioridades e como resolver conflitos de autoridade. Distinguir a matriz de uma estrutura apenas funcional exige observar se existe de fato uma segunda dimensão de comando ou coordenação."
+        ]
+      },
+      {
+        "title": "Autoridade, coordenação e delegação",
+        "paragraphs": [
+          "Amplitude de controle descreve quantas pessoas respondem diretamente a uma chefia. Formalização indica até que ponto existe padronização por regras e procedimentos. Centralização mostra onde ficam as decisões. Uma organização pode ter alta formalização e delegar decisões locais dentro de regras claras. Essas características não são sinônimas.",
+          "Delegar exige especificar a decisão, o limite, a informação que retorna e as exceções que devem subir. Estruturas com muitos níveis podem melhorar supervisão em certos contextos, mas também podem alongar percursos. A avaliação do desenho considera a complexidade das tarefas, a capacidade da equipe e as necessidades de coordenação."
+        ]
+      },
+      {
+        "title": "Exemplo resolvido",
+        "paragraphs": [
+          "Uma instituição reúne pessoal em finanças, compras e tecnologia. Cada unidade regional pode aprovar despesas dentro de um limite. O primeiro fato indica departamentalização funcional; o segundo indica descentralização parcial. Se um projeto reunir pessoas dessas áreas com autoridade simultânea do gestor do projeto e do gestor funcional, surge uma característica matricial."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "subtitle": "Organize a escolha entre alternativas sob restrições.",
+    "questions": [
+      {
+        "prompt": "A organização usa uma regra conhecida toda vez que o estoque cai abaixo do ponto definido. Que tipo de decisão é?",
+        "options": [
+          "Não programada",
+          "Programada",
+          "Exclusivamente estratégica",
+          "Sem critérios"
+        ],
+        "answer": 1,
+        "explanation": "A situação se repete e há uma regra definida para orientar a escolha."
+      }
+    ],
+    "recap": "Defina o problema e os critérios antes de comparar soluções.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "O processo decisório envolve identificar o problema, estabelecer critérios, formular alternativas, comparar consequências, escolher e acompanhar a decisão. A importância dos critérios depende do objetivo. Uma compra pode exigir que prazo, custo total e qualidade sejam comparados.",
+          "Decisões programadas usam procedimentos para situações recorrentes. As não programadas tratam problemas novos ou pouco estruturados. A racionalidade limitada lembra que informação, tempo e capacidade de análise têm restrições; uma alternativa satisfatória pode ser escolhida sem examinar todas as opções.",
+          "Exemplo: um setor segue uma regra de reposição para compras rotineiras. Diante da interrupção de todos os fornecedores, precisa construir opções de contingência e avaliar riscos e prazos."
+        ]
+      },
+      {
+        "title": "Estruture a decisão antes de escolher",
+        "paragraphs": [
+          "Formule o problema em termos de objetivo e diferença observada. Depois identifique alternativas, restrições e critérios. Uma empresa com atrasos de entrega pode ter escassez de fornecedores, falhas na especificação ou demora na aprovação. A alternativa eficaz muda de acordo com a causa; escolher a primeira solução visível pode tratar somente o sintoma.",
+          "Em decisões sob certeza, o resultado relevante de cada alternativa é conhecido para o modelo usado. Sob risco, existem probabilidades estimadas. Sob incerteza, faltam bases suficientes para estimá-las de modo confiável. A racionalidade limitada descreve limites de informação, tempo e processamento; escolher uma opção satisfatória pode ser racional diante dessas restrições."
+        ]
+      },
+      {
+        "title": "Matriz de decisão resolvida",
+        "paragraphs": [
+          "A equipe avalia dois fornecedores usando qualidade com peso três e prazo com peso dois, em notas de um a cinco. O fornecedor Alfa recebe quatro em qualidade e três em prazo. O resultado é quatro vezes três, mais três vezes dois: dezoito. Beta recebe três em qualidade e cinco em prazo. O resultado é três vezes três, mais cinco vezes dois: dezenove.",
+          "Beta fica na frente pelos critérios e pesos informados. Um requisito obrigatório, como a nota mínima de qualidade, deve ser aplicado antes de pontuar. Se a qualidade mínima for quatro, Beta não é elegível apesar da maior pontuação. Na prova, verifique se a condição é eliminatória ou apenas um fator de comparação."
+        ]
+      },
+      {
+        "title": "Vieses e acompanhamento",
+        "paragraphs": [
+          "Ancoragem é a influência excessiva da primeira informação; viés de confirmação é procurar mais evidência favorável à hipótese inicial. Critérios registrados, revisão por outra pessoa e pesquisa de alternativas ajudam a reduzir esses efeitos. Depois da decisão, compare o resultado com a expectativa para identificar premissas que precisam ser revistas."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "subtitle": "Reconheça o que é compartilhado e o que é percebido no trabalho.",
+    "questions": [
+      {
+        "prompt": "Uma pesquisa aponta queda na percepção de apoio da chefia após mudança recente. O que ela mede diretamente?",
+        "options": [
+          "Estrutura formal",
+          "Clima organizacional",
+          "Missão",
+          "Cultura em toda sua extensão"
+        ],
+        "answer": 1,
+        "explanation": "A pesquisa descreve como as pessoas percebem o ambiente atual. Sozinha, ela não identifica todos os valores e pressupostos da cultura."
+      }
+    ],
+    "recap": "Cultura ajuda a explicar como o grupo funciona. Clima retrata como o grupo percebe o ambiente agora.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Cultura organizacional reúne valores, crenças e práticas que ganham sentido ao longo do tempo. Ela aparece em hábitos, símbolos, histórias, linguagem e pressupostos. O clima corresponde à percepção do ambiente de trabalho em determinado período, por exemplo sobre apoio, confiança e justiça.",
+          "O clima pode mudar depois de uma troca de liderança ou de uma política nova. A cultura costuma mudar mais lentamente. Pesquisa de clima ajuda a localizar problemas percebidos, enquanto a análise da cultura investiga padrões que explicam como as pessoas interpretam as práticas.",
+          "Exemplo: a equipe tem longa tradição de decidir em conjunto. Depois de mudanças no horário, relata insatisfação. A tradição é uma pista cultural; a percepção atual das pessoas ilustra o clima."
+        ]
+      },
+      {
+        "title": "Como a cultura aparece",
+        "paragraphs": [
+          "Os artefatos são manifestações visíveis, como ritos, linguagem e formas de organizar o espaço. Valores declarados expressam o que a organização diz considerar importante. Pressupostos compartilhados são crenças mais profundas que orientam comportamentos. Um cartaz que recomenda colaboração é um artefato; observar como a organização recompensa decisões revela se esse valor é praticado.",
+          "O clima expressa percepções sobre aspectos do ambiente em determinado período. Unidades de uma mesma organização podem mostrar climas diferentes sem deixar de compartilhar traços da cultura institucional. Uma pesquisa de clima permite comparar percepções, mas convém considerar taxa de resposta, diferenças de contexto e o modo como a pergunta foi formulada."
+        ]
+      },
+      {
+        "title": "Diagnóstico e intervenção",
+        "paragraphs": [
+          "Use mais de uma evidência: pesquisas, conversas, observação de práticas, dados de rotatividade ou reclamações. Para entender cultura, observe também o que acontece diante de erros, quais decisões têm prestígio e como pessoas recém-chegadas aprendem a trabalhar. Para entender clima, investigue o que mudou e como a equipe percebe apoio, comunicação e justiça.",
+          "Exemplo resolvido: há anos uma área evita comunicar erros com receio de punição. Depois de uma troca de chefia, uma pesquisa mostra melhora na percepção de segurança para falar. A melhora é um sinal de clima. Verificar se a nova conduta se mantém, chega a diferentes equipes e muda recompensas e ritos ajuda a avaliar transformação cultural."
+        ]
+      },
+      {
+        "title": "O que observar na prova",
+        "paragraphs": [
+          "Não deduza a cultura de toda a organização com base em uma única fala ou pesquisa. Indicadores de satisfação são importantes, mas não explicam por si a origem da mudança. Observe se a questão fala de percepção momentânea, sinais visíveis ou crenças e hábitos compartilhados."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "subtitle": "Ligue competências a seleção, desenvolvimento e desempenho.",
+    "questions": [
+      {
+        "prompt": "Qual atividade procura candidatos para participar de uma seleção?",
+        "options": [
+          "Recrutamento",
+          "Avaliação de desempenho",
+          "Desenvolvimento",
+          "Gestão da remuneração"
+        ],
+        "answer": 0,
+        "explanation": "O recrutamento busca formar um conjunto de candidatos. A seleção decide, com critérios, quais atendem melhor à necessidade."
+      }
+    ],
+    "recap": "Atraia, selecione, desenvolva e avalie com objetivos claros. Diagnostique a causa antes de escolher a solução.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Recrutamento atrai candidatos; seleção compara as pessoas com requisitos do trabalho. Treinamento cobre necessidades de aprendizagem ligadas ao desempenho. Desenvolvimento amplia capacidades para desafios atuais e futuros. Conhecimentos, habilidades e atitudes são uma forma comum de representar competências.",
+          "A gestão por competências identifica o que a organização precisa, o que as pessoas já conseguem fazer e a lacuna entre os dois. A avaliação de desempenho deve usar critérios observáveis e gerar devolutiva. Remuneração, reconhecimento e qualidade de vida podem apoiar a estratégia de pessoas.",
+          "Exemplo: se há erros porque o procedimento é confuso, um curso, sozinho, pode não resolver. Compare o desempenho esperado com o observado e investigue se a causa está em habilidade, recursos, processo ou comunicação."
+        ]
+      },
+      {
+        "title": "Da necessidade à escolha do candidato",
+        "paragraphs": [
+          "A análise do trabalho descreve entregas, responsabilidades e condições. Com isso, a equipe define critérios de recrutamento e seleção. Recrutar busca atrair pessoas; selecionar compara evidências em função dos requisitos. Entrevistas com perguntas comparáveis, exercícios de trabalho e critérios explícitos tornam a avaliação mais consistente.",
+          "Competência costuma ser compreendida como a mobilização de conhecimentos, habilidades e atitudes para gerar entregas. Um erro de desempenho pode decorrer de falta de competência, mas também de sistema indisponível, processo mal desenhado ou meta conflitante. Diagnostique a causa antes de prescrever treinamento."
+        ]
+      },
+      {
+        "title": "Desenvolvimento, avaliação e remuneração",
+        "paragraphs": [
+          "Treinamento responde a lacunas mais imediatas; desenvolvimento prepara capacidades mais amplas para responsabilidades futuras. Avalie aprendizado e aplicação no trabalho. Um curso bem avaliado pelos participantes pode ter pouco efeito operacional se a equipe não dispõe dos recursos para aplicar o que aprendeu.",
+          "A avaliação de desempenho usa evidências e devolutiva. Efeito halo é deixar uma impressão forte dominar todas as dimensões; recência é dar peso excessivo aos fatos mais novos. Indicadores claros e observações distribuídas no tempo ajudam a evitar esses erros. Remuneração pode combinar componentes fixos e variáveis conforme as regras; ações de qualidade de vida tratam também condições de trabalho."
+        ]
+      },
+      {
+        "title": "Caso resolvido",
+        "paragraphs": [
+          "Doze pessoas precisam emitir relatórios; cinco dominam o sistema. A diferença de sete indica a lacuna inicial de pessoas, mas é preciso identificar quais etapas elas ainda não conseguem executar. Treine com tarefas reais e verifique, depois, taxa de erros e prazo. Se a falha for permissão de acesso, regularizar o acesso tem prioridade sobre o curso."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "subtitle": "Associe liderança e comunicação ao trabalho em equipe.",
+    "questions": [
+      {
+        "prompt": "Dois setores discordam sobre fornecedores por valorizarem prazo e custo de formas diferentes. Qual é um bom primeiro passo?",
+        "options": [
+          "Suprimir qualquer discussão",
+          "Mapear interesses e combinar critérios",
+          "Transferir toda decisão a um setor",
+          "Julgar a motivação pessoal"
+        ],
+        "answer": 1,
+        "explanation": "Identificar interesses e critérios compartilhados permite tratar o problema de forma verificável."
+      }
+    ],
+    "recap": "Esclareça metas, confirme entendimento e trate conflitos com critérios.",
+    "sources": [
+      {
+        "title": "Principles of Management · OpenStax",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Motivação envolve os fatores que orientam e sustentam o esforço. Liderança é a capacidade de influenciar um grupo para alcançar objetivos. A comunicação torna objetivos, expectativas e devolutivas compreensíveis. Escuta e confirmação do entendimento reduzem erros.",
+          "Conflitos podem surgir de prioridades, metas, recursos, papéis ou relações. Mapear interesses ajuda a encontrar acordos. Uma divergência técnica pode melhorar uma decisão quando discutida com critérios; ataques pessoais tendem a prejudicar a cooperação.",
+          "Exemplo: compras quer reduzir custo e manutenção quer minimizar o risco de parada. Em vez de rotular os setores, registre os interesses, defina um padrão de confiabilidade e compare soluções com custo total e prazo."
+        ]
+      },
+      {
+        "title": "Motivação, liderança e escolhas",
+        "paragraphs": [
+          "Motivação diz respeito à direção, à intensidade e à persistência do esforço. Nas teorias de conteúdo, a atenção recai sobre necessidades e fatores motivadores; nas teorias de processo, sobre como as pessoas avaliam o esforço e suas consequências. Em Herzberg, condições, salário e políticas aparecem como fatores higiênicos; realização, reconhecimento e conteúdo do trabalho aparecem associados à motivação. Use a classificação dentro desse modelo, sem generalizá-la a todo contexto.",
+          "Pela teoria da expectativa, é relevante perceber que o esforço pode gerar desempenho, que o desempenho pode gerar um resultado e que esse resultado tem valor. Na liderança, observe adequação do modo de orientar à tarefa e à equipe. Uma equipe nova pode precisar de instruções mais claras; uma equipe experiente pode precisar principalmente de autonomia e coordenação."
+        ]
+      },
+      {
+        "title": "Comunicação, equipe e conflito",
+        "paragraphs": [
+          "Ruído é qualquer interferência que prejudica a mensagem, incluindo linguagem ambígua e prioridades contraditórias. Feedback permite verificar o entendimento. Equipes funcionam melhor quando responsabilidades, metas e critérios de decisão estão claros. Divergências sobre o conteúdo do trabalho podem melhorar a análise se houver respeito e critérios.",
+          "Exemplo resolvido: compras quer menor custo e manutenção quer reduzir o risco de parada. Mapeie interesses, estabeleça um requisito de confiabilidade e compare alternativas pelo custo total, disponibilidade e prazo. A negociação por interesses abre espaço para soluções que uma disputa por posições fixas deixaria de considerar."
+        ]
+      },
+      {
+        "title": "Como ler o enunciado",
+        "paragraphs": [
+          "Se o gestor estabelece recompensas por metas, o caso pode enfatizar uma relação de troca. Se mobiliza a equipe em torno de uma visão e apoia mudanças de comportamento, a pista pode ser transformacional. Se pede que a equipe devolva com suas palavras o que entendeu, a questão descreve confirmação da comunicação."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "subtitle": "Mapeie o fluxo atual antes de propor mudanças.",
+    "questions": [
+      {
+        "prompt": "Uma etapa acumula solicitações aguardando autorização. Que informação ajuda mais a confirmar o gargalo?",
+        "options": [
+          "Número de cadeiras",
+          "Tempo de espera e tamanho da fila naquela etapa",
+          "Orçamento anual de outra área",
+          "Quantidade de cargos no organograma"
+        ],
+        "answer": 1,
+        "explanation": "Tempo de espera e tamanho da fila revelam acúmulo e sustentam o diagnóstico do fluxo."
+      }
+    ],
+    "recap": "Mapeie, analise, redesenhe e acompanhe com indicadores ligados ao problema.",
+    "sources": [
+      {
+        "title": "Guia Prático de Gestão de Processos · MGI",
+        "url": "https://www.gov.br/gestao/pt-br/acesso-a-informacao/estrategia-e-governanca/gestaodeprocessos/arquivos_pdf/GuiaPrticodeGestodeProcessosv1maiode2024.pdf#page=16"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Um processo conecta atividades para transformar entradas em saídas. Mapeá-lo exige reconhecer responsáveis, etapas, decisões, esperas, retrabalho e quem recebe a entrega. Na melhoria, compare o fluxo atual com o fluxo desejado.",
+          "Modele a realidade antes de padronizar uma mudança. Analise a causa do gargalo e teste o redesenho. Indicadores devem acompanhar o objetivo. Para prazo, acompanhe tempos; para qualidade, devoluções e erros; para fluxo, volume em espera.",
+          "Exemplo: pedidos param porque chegam sem dados obrigatórios. Corrigir o formulário de entrada pode gerar mais efeito do que acelerar a revisão posterior. Meça devoluções e tempo total para confirmar."
+        ]
+      },
+      {
+        "title": "Do fluxo real ao fluxo proposto",
+        "paragraphs": [
+          "Identifique objetivo, evento inicial, entradas, atividades, decisões, responsáveis, saídas e destinatários. Um fluxo atual, também chamado de as is, representa o que acontece de fato. Um fluxo futuro, ou to be, descreve a mudança proposta. Registre exceções, esperas e passagens entre equipes. Elas podem consumir mais tempo que as tarefas em si.",
+          "Uma ficha SIPOC resume fornecedores, entradas, processo, saídas e clientes. Um fluxograma mostra sequência e decisões com mais detalhe. As duas representações servem a perguntas diferentes. Comece com uma visão ampla para delimitar o processo e detalhe as etapas que precisam de análise."
+        ]
+      },
+      {
+        "title": "Indicadores e redesenho",
+        "paragraphs": [
+          "Tempo de ciclo mede o percurso definido para cada caso; produtividade relaciona volume a recursos ou tempo; qualidade pode ser medida pela proporção que passa sem correção. Antes de comparar, fixe o denominador, o período e os limites da medição. Um aumento de produção acompanhado de mais retrabalho pede investigação.",
+          "Exemplo resolvido: de 100 solicitações, 30 voltam por falta de documento. A validação no envio reduz o número para 12 entre 100 solicitações comparáveis. A taxa caiu de 30% para 12%, diferença de 18 pontos percentuais. Observe também tempo total e facilidade para o usuário antes de generalizar a mudança."
+        ]
+      },
+      {
+        "title": "O que pode aparecer na prova",
+        "paragraphs": [
+          "Digitalizar uma etapa pode acelerar o fluxo, mas também automatizar uma exigência desnecessária. Na revisão do processo, primeiro localize o gargalo e pergunte por que a etapa existe. Redesenho útil muda a causa do desperdício e deixa evidências que permitem acompanhar o efeito."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "subtitle": "Use ferramentas de melhoria de acordo com a pergunta.",
+    "questions": [
+      {
+        "prompt": "Depois de testar um novo formulário, a equipe compara as devoluções com a meta. Em qual etapa do PDCA está?",
+        "options": [
+          "Planejar",
+          "Executar",
+          "Verificar",
+          "Agir"
+        ],
+        "answer": 2,
+        "explanation": "A comparação dos resultados é a etapa de verificação. Testar foi executar; padronizar ou rever a mudança será agir."
+      }
+    ],
+    "recap": "Escolha a ferramenta conforme o que precisa saber. Use dados para verificar o resultado antes de padronizar.",
+    "sources": [
+      {
+        "title": "Ferramentas básicas da qualidade · ASQ",
+        "url": "https://asq.org/quality-resources/seven-basic-quality-tools"
+      },
+      {
+        "title": "Ciclo PDCA e ferramentas · ASQ",
+        "url": "https://asq.org/quality-resources/quality-tools"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "O ciclo PDCA organiza a melhoria contínua. Planeje a mudança, execute em escala adequada, confira os resultados e aja sobre o aprendizado. Padronizar uma solução validada ou rever a hipótese faz parte do último passo.",
+          "O diagrama de causa e efeito organiza hipóteses sobre origens do problema. O Pareto ajuda a enxergar quais categorias representam parcela maior das ocorrências ou impactos quando há dados. O fluxograma mostra o encadeamento das tarefas. Essas ferramentas se complementam.",
+          "Exemplo: classifique os motivos de devolução, identifique os mais frequentes e teste uma mudança num grupo. Compare a taxa antes e depois antes de levar a solução ao processo inteiro."
+        ]
+      },
+      {
+        "title": "Qualidade, prevenção e verificação",
+        "paragraphs": [
+          "Qualidade pode ser analisada pela adequação a requisitos e pelo uso esperado. Uma entrega pode cumprir uma medida formal e ainda não atender à finalidade se os requisitos estiverem incompletos. Gestão da qualidade envolve definir padrões, prevenir falhas, medir resultados e aprender com os desvios.",
+          "No PDCA, planejar inclui definir o problema, formular hipótese, escolher mudança e medida. Executar inclui colocar a mudança em prática. Verificar compara evidência com a previsão. Agir padroniza a solução que funcionou ou revisa a proposta. Um teste sem medidas comparáveis limita a conclusão."
+        ]
+      },
+      {
+        "title": "Ferramentas e exercício",
+        "paragraphs": [
+          "Uma folha de verificação estrutura a coleta. Pareto ordena categorias para mostrar concentração. O diagrama de causa e efeito organiza hipóteses. O fluxograma representa o percurso. Uma carta de controle acompanha a variação ao longo do tempo, com limites calculados para o processo. Limites de controle e especificações do cliente têm funções distintas.",
+          "Exemplo resolvido: em 50 falhas, 25 são de preenchimento, 15 de prazo e dez de encaminhamento. Os dois tipos mais frequentes somam 40, ou 80%. Isso orienta a priorização, mas não prova as causas. Investigue por que o preenchimento falha antes de desenhar o teste."
+        ]
+      },
+      {
+        "title": "Como evitar uma conclusão apressada",
+        "paragraphs": [
+          "Uma queda de reclamações não basta se também caiu o volume de atendimento. Compare taxas ou grupos equivalentes e verifique se o canal de registro permaneceu disponível. A melhoria contínua depende de evidências que permitam aprender e ajustar a solução."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "subtitle": "Diferencie atividades recorrentes e entregas temporárias.",
+    "questions": [
+      {
+        "prompt": "Uma equipe entrega versões utilizáveis em ciclos curtos e reordena prioridades com o feedback. Isso se aproxima de qual abordagem?",
+        "options": [
+          "Iterativa ou ágil",
+          "Apenas encerramento",
+          "Operação sem projeto",
+          "Controle apenas financeiro"
+        ],
+        "answer": 0,
+        "explanation": "Entregas curtas e adaptação com feedback são características de abordagens iterativas e ágeis."
+      }
+    ],
+    "recap": "Projeto tem entrega e fim definidos. Escolha a abordagem conforme a incerteza e o tipo de entrega.",
+    "sources": [
+      {
+        "title": "Guia do Scrum em português",
+        "url": "https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-PortugueseBR-3.0.pdf"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Um projeto é um esforço temporário com uma entrega definida. Rotinas operacionais continuam depois que o projeto termina. No ciclo de vida, iniciação esclarece a finalidade; planejamento detalha como entregar; execução produz; monitoramento acompanha variações; encerramento formaliza aceite e lições.",
+          "Abordagens preditivas detalham mais cedo quando escopo e requisitos estão bem definidos. Abordagens ágeis favorecem entregas iterativas, adaptação e feedback frequente. Existem arranjos híbridos. O contexto decide quais práticas são úteis.",
+          "Exemplo: implantar um sistema de atendimento em quatro meses é projeto. Atender os pedidos semanalmente com esse sistema é operação. O projeto pode terminar mesmo que o atendimento nunca pare."
+        ]
+      },
+      {
+        "title": "Escopo, prazos e aceite",
+        "paragraphs": [
+          "Na iniciação, esclareça objetivo, justificativa e pessoas interessadas. No planejamento, defina entregas, limites do escopo, dependências, recursos, riscos e critério de aceite. Na execução, produza os resultados; no acompanhamento, compare o desempenho com o previsto. No encerramento, confirme o aceite, transfira responsabilidades e registre lições.",
+          "A estrutura analítica do projeto decompõe entregas em partes gerenciáveis. O cronograma organiza atividades e dependências no tempo. Alterar o escopo pode afetar prazo, custo e qualidade. Por isso, registre a solicitação, avalie impacto e encaminhe para decisão antes de alterar o compromisso assumido."
+        ]
+      },
+      {
+        "title": "Métodos preditivos e ágeis",
+        "paragraphs": [
+          "Abordagens preditivas são úteis quando os requisitos podem ser definidos com antecedência. Abordagens iterativas permitem revisar a solução a partir do que se aprende em entregas sucessivas. Uma abordagem ágil prioriza valor, feedback e adaptação. Um arranjo híbrido pode combinar obrigações estáveis com partes que exigem experimentação.",
+          "Em Scrum, o Product Backlog registra o trabalho necessário de forma ordenada. O Product Owner responde por maximizar o valor do produto, os Developers planejam e realizam o trabalho da Sprint, e o Scrum Master apoia a efetividade do time e o uso de Scrum. Revisão da Sprint inspeciona o resultado com as partes interessadas; retrospectiva examina como melhorar o trabalho."
+        ]
+      },
+      {
+        "title": "Caso resolvido",
+        "paragraphs": [
+          "Um projeto de portal precisa entregar autenticação, formulário e consulta. O usuário pede notificações depois que o cronograma foi aprovado. A equipe avalia impacto no esforço, na segurança e na entrega, registra a decisão e incorpora a demanda conforme a abordagem usada. Em métodos iterativos, ela pode entrar na lista de prioridades sem comprometer automaticamente a entrega corrente."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "subtitle": "Aprenda a identificar, avaliar e tratar riscos e a verificar se os controles funcionam.",
+    "questions": [
+      {
+        "prompt": "Qual medida é principalmente detectiva?",
+        "options": [
+          "Bloquear a autorização de pagamento pelo próprio solicitante",
+          "Revisar relatórios de pagamentos já efetuados",
+          "Estornar depois da confirmação da falha",
+          "Escolher uma meta de redução de custos"
+        ],
+        "answer": 1,
+        "explanation": "A revisão investiga fatos já ocorridos e identifica exceções. Os outros exemplos são preventivo, corretivo e definição de objetivo."
+      }
+    ],
+    "recap": "Objetivo, causa, evento e impacto. Compare o risco residual com a tolerância, teste os controles e acompanhe as exceções.",
+    "sources": [
+      {
+        "title": "Referencial Básico de Gestão de Riscos · TCU",
+        "url": "https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca/outros-documentos-externos/tcu_referencial_gestao_riscos.pdf#page=11"
+      },
+      {
+        "title": "Metodologia de Gestão de Riscos · CGU",
+        "url": "https://basedeconhecimento.cgu.gov.br/items/7ca86f75-047a-45a7-8ad1-8e1a1f5f54de"
+      },
+      {
+        "title": "Modelo das Três Linhas · IIA",
+        "url": "https://www.theiia.org/globalassets/site/resources/statements-of-position/tlm_assurance_advice_support_effective_gov_br.pdf#page=5"
+      }
+    ],
+    "sections": [
+      {
+        "title": "1. O que é risco",
+        "paragraphs": [
+          "Risco é o efeito da incerteza sobre um objetivo. Para avaliá-lo, declare primeiro o resultado que precisa proteger. Em contas a pagar, um objetivo pode ser pagar apenas obrigações válidas, no valor correto e dentro do prazo.",
+          "Descreva o risco em três partes. A causa é a condição que favorece o problema, como cadastros duplicados. O evento é o que pode ocorrer, como pagar duas vezes a mesma fatura. O impacto é a consequência para o objetivo, como perda financeira e trabalho de recuperação. Quando o pagamento em duplicidade já ocorreu, ele é uma ocorrência a tratar. A chance de voltar a acontecer permanece como risco.",
+          "Um controle é uma medida que ajuda a manter o risco em nível aceitável. Ele precisa responder a um problema identificado. Exigir mais assinaturas pode aumentar o tempo de processamento sem evitar o erro, se todas as pessoas conferirem os mesmos campos e ignorarem a duplicidade."
+        ]
+      },
+      {
+        "title": "2. Avaliação, apetite e tolerância",
+        "paragraphs": [
+          "O risco inerente é a exposição antes de considerar os controles. O risco residual é a exposição que permanece depois de considerar os controles e outras medidas efetivas. Uma regra escrita no manual só deve reduzir a avaliação do risco se houver evidência de que a regra é aplicada e funciona.",
+          "Probabilidade indica a possibilidade de ocorrência. Impacto indica a gravidade da consequência. Uma matriz usa critérios previamente definidos para combinar esses fatores e priorizar riscos. O resultado pode ser expresso em faixas como baixo, médio, alto e crítico. A escala precisa refletir o contexto e não é uma medida exata de perda.",
+          "Apetite a risco é o tipo e o nível de risco que a organização está disposta a assumir para alcançar objetivos. A tolerância pode traduzir essa disposição em limites ou desvios aceitáveis para um objetivo específico. Exemplo: uma organização pode aceitar experimentar um novo fluxo de atendimento, mas fixar um limite para o aumento de atrasos durante o teste. Compare o risco residual com os critérios definidos antes de decidir."
+        ]
+      },
+      {
+        "title": "3. Matriz resolvida",
+        "paragraphs": [
+          "Imagine uma matriz didática de um a cinco para probabilidade e impacto. Neste exercício, o nível resulta da multiplicação das duas notas. A organização hipotética aceita até seis pontos para esse processo. Esses números servem apenas ao exercício.",
+          "Antes dos controles, estime probabilidade quatro e impacto cinco para o pagamento em duplicidade. Quatro vezes cinco dá vinte. Esse é o risco inerente neste exemplo. Depois de implementar uma validação de duplicidade e confirmar que ela funciona, estime probabilidade dois e mantenha impacto cinco. Dois vezes cinco dá dez. O risco residual diminuiu, mas continua acima do limite de seis.",
+          "A decisão é reforçar o tratamento ou encaminhar a exposição à autoridade competente. Uma revisão independente dos casos sinalizados, antes do pagamento, pode reduzir a probabilidade ainda mais. Se os dados sustentarem probabilidade um, com impacto ainda cinco, o risco residual será cinco. Nesse cenário, cabe documentar a aceitação e continuar acompanhando."
+        ]
+      },
+      {
+        "title": "4. Respostas ao risco",
+        "paragraphs": [
+          "Evitar significa modificar ou abandonar a atividade que origina a exposição. Reduzir ou mitigar significa agir sobre a probabilidade, o impacto ou ambos. Compartilhar envolve distribuir parte dos efeitos com outro agente, por exemplo por meio de seguro, quando cabível. Aceitar significa assumir conscientemente o risco residual, dentro dos critérios e da competência definida, e acompanhá-lo.",
+          "Compartilhar parte da perda pode deixar obrigações, custos e impactos de reputação com a organização. Aceitar também exige uma decisão: registre quem aceitou, por quê, por quanto tempo e em que condições a avaliação deverá ser revista.",
+          "Para organizar o tratamento, anote a medida, o responsável, o prazo, a exposição esperada após a implementação e a evidência que permitirá verificar se a medida entrou em operação."
+        ]
+      },
+      {
+        "title": "5. Controles preventivos, detectivos e corretivos",
+        "paragraphs": [
+          "Preventivos atuam antes do evento que se quer evitar. São exemplos: separar quem cadastra de quem autoriza, restringir permissões e impedir a liberação de uma fatura duplicada. Detectivos identificam desvios, como uma conciliação que aponta valores pagos em duplicidade ou uma revisão de registros que encontra aprovações fora do padrão.",
+          "Corretivos atuam depois que o problema é detectado. Recuperar um valor pago indevidamente e corrigir o registro são exemplos. Em prova, classifique pelo efeito principal em relação ao evento de referência. Um relatório gerado depois do pagamento é detectivo em relação ao pagamento. Se a revisão ocorrer antes da liberação e bloquear a operação, ela pode prevenir o pagamento indevido.",
+          "Um controle pode ser manual, como conferir uma amostra, ou automatizado, como bloquear números de fatura repetidos. Essa distinção descreve como ele é executado. Preventivo, detectivo e corretivo descrevem para que ele serve."
+        ]
+      },
+      {
+        "title": "6. Como verificar se o controle funciona",
+        "paragraphs": [
+          "Avaliar o desenho é perguntar se o controle, executado como previsto, enfrenta o risco. A verificação da operação examina se o responsável executa o controle na frequência definida e trata as exceções. Um bloqueio bem desenhado pode falhar na prática se perfis de acesso permitirem contorná-lo sem registro.",
+          "No caso de pagamentos, examine registros de aprovações, exceções e evidências de revisão. Um indicador de risco pode acompanhar o aumento de cadastros duplicados. Um indicador do controle pode acompanhar a proporção de alertas revisados antes da liberação. Use os dados para saber onde agir.",
+          "No Modelo das Três Linhas, a gestão operacional executa atividades e gerencia riscos. Papéis de segunda linha apoiam, monitoram e questionam a gestão de riscos. A terceira linha, a auditoria interna, fornece avaliação independente. Exemplo: contas a pagar aplica a conferência; a área de riscos acompanha exceções; a auditoria avalia se a conferência e o acompanhamento funcionam."
+        ]
+      },
+      {
+        "title": "7. Caso prático e revisão para a prova",
+        "paragraphs": [
+          "Uma equipe aprovava manualmente pedidos e, depois do pagamento, conferia o extrato. Ela passou a bloquear pagamentos com o mesmo fornecedor e número de fatura. Manteve a conciliação e criou um procedimento para recuperar valores indevidos. Classifique as três medidas antes de ler a resposta.",
+          "O bloqueio é preventivo porque atua antes do pagamento. A conciliação é detectiva porque identifica divergências em operações realizadas. A recuperação é corretiva porque trata os efeitos da ocorrência. Se o bloqueio permitir liberações excepcionais, também avalie quem pode autorizá-las, que evidência é exigida e quem verifica o uso desse poder.",
+          "Em outro exercício, você vê um controle previsto numa norma e nenhum registro de que tenha sido executado. A resposta mais adequada é buscar evidência de operação antes de concluir que a exposição diminuiu. Para revisar, comece sempre por quatro perguntas: qual é o objetivo, o que pode acontecer, qual medida atua sobre esse risco e o que ainda permanece?"
+        ]
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "subtitle": "Diferencie governança, conformidade, integridade e ética.",
+    "questions": [
+      {
+        "prompt": "Quem acompanha a gestão e orienta prioridades sem executar cada atividade cotidiana exerce sobretudo qual papel?",
+        "options": [
+          "Operação",
+          "Governança",
+          "Contagem de estoque",
+          "Treinamento"
+        ],
+        "answer": 1,
+        "explanation": "Direcionar, acompanhar e avaliar a gestão são atividades de governança."
+      }
+    ],
+    "recap": "Governança orienta e acompanha. Gestão executa. Integridade transforma princípios em práticas verificáveis.",
+    "sources": [
+      {
+        "title": "Referencial Básico de Governança · TCU",
+        "url": "https://portal.tcu.gov.br/governanca/governanca-no-tcu"
+      },
+      {
+        "title": "Gestão de riscos, governança e controle · CGU",
+        "url": "https://www.gov.br/cgu/pt-br/acesso-a-informacao/governanca/gestao-de-riscos"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Governança define como as decisões relevantes são direcionadas, supervisionadas e avaliadas. Gestão planeja e executa o trabalho cotidiano. Compliance trata da conformidade com obrigações aplicáveis e regras internas. Integridade inclui prevenção, detecção e resposta a desvios, sustentadas pela conduta da liderança.",
+          "Ética orienta escolhas quando regras não respondem sozinhas a todos os casos. Transparência e prestação de contas permitem acompanhar decisões. Responsabilidade corporativa inclui considerar impactos das atividades e os interesses legítimos das partes afetadas.",
+          "Exemplo: uma área deseja contratar empresa ligada a um dirigente. A boa prática é declarar o vínculo, avaliar o conflito, afastar a pessoa da decisão quando cabível e registrar o tratamento."
+        ]
+      },
+      {
+        "title": "Quem decide, quem executa e quem acompanha",
+        "paragraphs": [
+          "Governança orienta a gestão e acompanha seus resultados. Gestão transforma diretrizes em planos, operações e controles. No setor público, a prestação de contas deve permitir que decisões, uso de recursos e resultados sejam compreendidos pelas partes interessadas. Defina quem decide, quem executa, quem supervisiona e que evidências sustentam cada papel.",
+          "Ética oferece referências para decisões responsáveis. Compliance cuida do atendimento às obrigações legais, regulatórias e internas aplicáveis. Integridade reúne práticas que ajudam a prevenir, detectar e responder a desvios. Uma política que existe apenas no papel oferece pouca proteção se não houver responsáveis, canais e acompanhamento."
+        ]
+      },
+      {
+        "title": "Programa de integridade em ação",
+        "paragraphs": [
+          "Em termos gerenciais, um programa pode reunir liderança, mapeamento de riscos, normas de conduta, orientação, controles, mecanismos de relato, apuração, resposta e monitoramento. O desenho deve refletir os riscos reais. Um treinamento de compras precisa tratar situações que de fato ocorrem, como presentes, vínculos com fornecedores e acesso a informações restritas.",
+          "Exemplo resolvido: um integrante da comissão descobre interesse particular ligado a um proponente. O caminho é declarar o vínculo, encaminhar a avaliação do conflito e seguir as regras de afastamento ou impedimento aplicáveis. Registre a decisão e os responsáveis. Um preço aparentemente favorável não elimina a necessidade de tratar o conflito."
+        ]
+      },
+      {
+        "title": "O que observar na prova",
+        "paragraphs": [
+          "Transparência significa disponibilizar informações pertinentes e verificáveis observando as restrições aplicáveis. Prestação de contas envolve explicar decisões e responder por elas. Um canal de denúncias ajuda a detectar problemas, mas o programa precisa tratar os relatos e medir se as ações corretivas funcionaram."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "subtitle": "Relacione reposição, inventário e fluxo de suprimentos.",
+    "questions": [
+      {
+        "prompt": "O estoque de segurança existe principalmente para quê?",
+        "options": [
+          "Substituir o inventário",
+          "Aumentar o preço de compra",
+          "Proteger contra variação de demanda ou prazo",
+          "Definir a quantidade de um pedido"
+        ],
+        "answer": 2,
+        "explanation": "É uma margem de proteção frente à incerteza. Pode integrar o cálculo do ponto de pedido, mas cumpre função própria."
+      }
+    ],
+    "recap": "Quando repor, quanto comprar e quanto manter de proteção são perguntas diferentes.",
+    "sources": [
+      {
+        "title": "Gestão da cadeia de suprimentos · CSCMP",
+        "url": "https://cscmp.org/CSCMP/educate/scm_definitions_and_glossary_of_terms.aspx"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Ponto de pedido indica quando iniciar a reposição. Num caso simplificado, é a demanda esperada durante o prazo de entrega mais o estoque de segurança. O tamanho do pedido responde a quanto comprar. Na classificação ABC por valor de consumo, a análise combina custo unitário e volume consumido.",
+          "Compras, recebimento, armazenamento e distribuição formam etapas relacionadas. O inventário compara quantidades físicas e registros. Divergências pedem apuração e correção. Na gestão patrimonial, acompanham-se identificação, localização, responsabilidade e situação dos bens.",
+          "Exemplo: consumo de cinco unidades por dia, entrega em seis dias e proteção de dez unidades produzem ponto de pedido de quarenta unidades. A quantidade por compra depende de critérios próprios de custo, fornecimento e consumo."
+        ]
+      },
+      {
+        "title": "Reposição, estoque e serviço",
+        "paragraphs": [
+          "Planeje a reposição considerando consumo, tempo de entrega, variabilidade e consequência da falta. No modelo simples, ponto de pedido é o consumo esperado no prazo de reposição somado ao estoque de segurança. Ponto de pedido diz quando comprar; tamanho do lote diz quanto comprar. Estoque de segurança protege contra variações.",
+          "Exemplo resolvido: um item sai à média de oito unidades por dia. A reposição leva quatro dias e a proteção é de doze unidades. Consumo esperado durante a espera: 32. Ponto de pedido: 44 unidades. O resultado não informa o tamanho do lote. Se o prazo passar a seis dias e a proteção não mudar, o ponto passa a 60."
+        ]
+      },
+      {
+        "title": "Classificação, inventário e patrimônio",
+        "paragraphs": [
+          "A análise ABC por valor de consumo multiplica quantidade consumida pelo custo unitário e ordena os itens pela participação no total. Ela ajuda a priorizar o acompanhamento financeiro. Criticidade operacional é outra dimensão: um item barato pode paralisar um serviço. Na gestão patrimonial, registre identificação, localização, responsável e movimentações dos bens.",
+          "O inventário compara o registrado com o físico. Uma diferença pede apuração de saídas, recebimentos, endereçamento ou perdas, além do ajuste autorizado. A contagem rotativa pode dar mais atenção a itens críticos ou mais relevantes sem esperar um inventário anual."
+        ]
+      },
+      {
+        "title": "Compras e cadeia de suprimentos",
+        "paragraphs": [
+          "Compras traduzem uma necessidade em especificação e aquisição. Recebimento confere quantidade e conformidade; armazenagem protege e localiza; distribuição entrega ao demandante. Avalie também fornecedores, prazo, qualidade e custo total. Preço inicial baixo pode custar mais se houver atrasos, perdas ou devoluções."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "subtitle": "Acompanhe as obrigações e evidências da execução.",
+    "questions": [
+      {
+        "prompt": "O fornecedor entrega no prazo, com quantidade correta, mas a qualidade está fora da especificação. O que falta conferir para o aceite?",
+        "options": [
+          "Apenas pontualidade",
+          "Somente preço de mercado",
+          "Conformidade técnica prevista",
+          "Apenas o número de entregas anteriores"
+        ],
+        "answer": 2,
+        "explanation": "O aceite requer conferir o que foi previsto. Quantidade e prazo não substituem o critério de qualidade."
+      }
+    ],
+    "recap": "Acompanhe o que foi combinado, registre o que ocorreu e encaminhe divergências com evidência.",
+    "sources": [
+      {
+        "title": "Lei 13.303/2016 · texto oficial compilado",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "O acompanhamento contratual compara entregas com escopo, prazos, quantidade, qualidade e condições acordadas. Antes do aceite, registre evidências do que foi entregue. Divergências devem ser tratadas conforme as condições contratuais, as responsabilidades e o regime aplicável.",
+          "Indicadores dão visibilidade ao desempenho. Pontualidade e conformidade medem coisas diferentes. A gestão usa registros de ocorrências para monitorar correções e tomar decisões. Fiscalização e gestão podem ter atribuições distintas conforme a organização.",
+          "Exemplo: material chega no prazo, mas a especificação está errada. A equipe registra a não conformidade e utiliza o procedimento aplicável. A entrega pontual não prova execução integral."
+        ]
+      },
+      {
+        "title": "Do planejamento à entrega",
+        "paragraphs": [
+          "Comece pelo objeto, resultados esperados e critérios de aceite. Acompanhe escopo, cronograma, níveis de serviço e evidências. Defina responsáveis, rotinas de comunicação, periodicidade das verificações e tratamento de exceções. Um contrato com critérios vagos dificulta verificar se o fornecedor cumpriu o prometido.",
+          "Em cada entrega, confronte a documentação com o executado. Prazo, quantidade e qualidade são dimensões diferentes. Garanta registro do que foi constatado, de quem acompanhou e de como a pendência será resolvida. É a evidência de execução, relacionada ao que foi contratado, que sustenta uma decisão de aceite."
+        ]
+      },
+      {
+        "title": "Indicadores, mudança e encerramento",
+        "paragraphs": [
+          "Um indicador de entrega no prazo mede pontualidade. A proporção aprovada sem ajustes mede conformidade. Para alterações de escopo, prazo ou valor, avalie os efeitos e siga as responsabilidades e o regime aplicável. Uma ocorrência deve ser tratada de acordo com o contrato e as regras pertinentes, com comunicação e registro.",
+          "Exemplo resolvido: num período, 18 de 20 entregas chegam no prazo, mas apenas 15 atendem à especificação. A pontualidade é 90%; a conformidade é 75%. Se o gestor analisar só prazo, perde a informação de qualidade. O próximo passo é identificar quais falhas são recorrentes e acompanhar as medidas previstas."
+        ]
+      },
+      {
+        "title": "Atenção ao regime aplicável",
+        "paragraphs": [
+          "Gestão contratual e fiscalização podem ter atribuições distintas conforme o regulamento da entidade. Em questão sobre estatal, confira se o enunciado cobra conceitos de gestão ou aplicação da Lei das Estatais. No encerramento, verifique pendências, entregas, registros e a transição para a operação."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "subtitle": "Separe geração de caixa, liquidez e avaliação de investimentos.",
+    "questions": [
+      {
+        "prompt": "Uma empresa vendeu a prazo e pagará os fornecedores antes de receber dos clientes. Qual instrumento mostra esse efeito por data?",
+        "options": [
+          "Organograma",
+          "Inventário patrimonial",
+          "Fluxo de caixa projetado",
+          "Mapa de competências"
+        ],
+        "answer": 2,
+        "explanation": "O fluxo projetado liga o momento do pagamento e do recebimento à necessidade de liquidez."
+      }
+    ],
+    "recap": "Para analisar uma decisão financeira, pergunte qual é o valor, quando ele entra ou sai e qual é o risco.",
+    "sources": [
+      {
+        "title": "Principles of Finance · OpenStax",
+        "url": "https://openstax.org/details/books/principles-finance"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Fluxo de caixa mostra entradas e saídas financeiras ao longo do tempo. Resultado contábil e saldo de caixa podem divergir porque o pagamento ou recebimento ocorre em um momento diferente do reconhecimento. Capital de giro apoia o ciclo operacional; o capital circulante líquido é calculado subtraindo passivo circulante do ativo circulante.",
+          "Na análise de investimentos, o valor presente líquido desconta fluxos futuros a uma taxa de referência e compara o valor presente com o desembolso inicial. O prazo de retorno mede em quanto tempo o investimento se paga nas condições estimadas, sem responder sozinho se a alternativa cria mais valor.",
+          "Exemplo: vender a prazo melhora receita, mas pode deixar caixa pressionado se fornecedores forem pagos antes do recebimento. A gestão precisa planejar o descasamento."
+        ]
+      },
+      {
+        "title": "Fluxo de caixa e capital de giro",
+        "paragraphs": [
+          "Fluxo de caixa registra ou projeta recebimentos e pagamentos por data. Receita e despesa contábeis podem ser reconhecidas em períodos que não coincidem com recebimento ou pagamento. Uma empresa pode ter resultado favorável e falta de caixa se concede prazos longos a clientes e paga fornecedores rapidamente.",
+          "Capital circulante líquido é ativo circulante menos passivo circulante. A liquidez corrente divide ativo circulante pelo passivo circulante. São medidas baseadas no balanço e não substituem o cronograma de caixa. Estoques podem levar tempo para virar dinheiro, e nem todo recebível terá a mesma data ou risco."
+        ]
+      },
+      {
+        "title": "Indicadores e decisão de investimento",
+        "paragraphs": [
+          "Exemplo resolvido: ativo circulante de 240 mil reais e passivo circulante de 160 mil dão capital circulante líquido de 80 mil e liquidez corrente de um vírgula cinco. Mesmo assim, uma concentração de compromissos nesta semana pode exigir providência. Analise prazo, qualidade dos recebíveis e necessidade do ciclo operacional.",
+          "O valor presente líquido traz os fluxos futuros para uma data comum e considera o investimento inicial. Em um exemplo com investimento de 100 reais hoje e retorno único de 121 reais em dois anos, a uma taxa de 10% ao ano, o valor presente do retorno é 100 e o VPL é zero. O payback observa o tempo de retorno; indicadores diferentes respondem a perguntas diferentes."
+        ]
+      },
+      {
+        "title": "Como interpretar a prova",
+        "paragraphs": [
+          "Se a questão pede capacidade de pagar no vencimento, identifique datas e disponibilidades. Se pede eficiência no uso de recursos, procure um indicador compatível de rentabilidade ou atividade. Se pede criação de valor do investimento à taxa indicada, procure o VPL. Confirme se taxas e períodos usam a mesma unidade."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "subtitle": "Use o orçamento para traduzir planos em números.",
+    "questions": [
+      {
+        "prompt": "Qual procedimento ajuda a avaliar custos quando o volume real ficou diferente do planejado?",
+        "options": [
+          "Ignorar o volume",
+          "Comparar apenas totais anuais",
+          "Ajustar a referência ao volume efetivo",
+          "Trocar todos os responsáveis"
+        ],
+        "answer": 2,
+        "explanation": "O ajuste ao volume ajuda a separar efeito da atividade de variações de custo ou eficiência."
+      }
+    ],
+    "recap": "Orçamento é plano em números. Analise por que aconteceu o desvio antes de decidir como corrigi-lo.",
+    "sources": [
+      {
+        "title": "Principles of Finance · OpenStax",
+        "url": "https://openstax.org/details/books/principles-finance"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "O orçamento empresarial estima receitas, custos, despesas e investimentos para um período. Relaciona a estratégia aos recursos e serve de base para acompanhamento. O orçamento de caixa merece atenção própria, pois despesas orçadas e saídas efetivas podem ocorrer em momentos diferentes.",
+          "A análise de variações compara valores orçados e realizados. Um desvio pode resultar de preço, volume ou eficiência, entre outros fatores. Orçamento flexível ajusta referências ao nível efetivo de atividade. Orçamento base zero pede justificativa das despesas em vez de partir automaticamente do histórico.",
+          "Exemplo: o custo mensal subiu porque a unidade atendeu mais pedidos. Antes de concluir que houve desperdício, compare o custo por atendimento com a referência compatível com o volume."
+        ]
+      },
+      {
+        "title": "Como o orçamento se liga ao plano",
+        "paragraphs": [
+          "O orçamento converte metas em estimativas de receitas, custos, despesas, investimentos e recursos por período. As peças precisam ser compatíveis. Uma previsão de vendas, por exemplo, ajuda a dimensionar produção, compras e pessoal; o orçamento de caixa mostra quando os recursos entram e saem.",
+          "Orçamento incremental ajusta uma base existente. Orçamento base zero exige justificar atividades e gastos. Orçamento estático mantém os parâmetros iniciais de atividade; o flexível ajusta a referência à quantidade efetivamente produzida ou atendida, preservando critérios de custo aplicáveis a essa comparação."
+        ]
+      },
+      {
+        "title": "Desvios com números",
+        "paragraphs": [
+          "Exemplo resolvido: o orçamento prevê 1.000 atendimentos a custo variável de 20 reais por atendimento e custo fixo de 5.000. O total estático é 25.000. O volume real foi 1.200 e o custo total ficou em 30.000. O orçamento flexível para o volume real é 1.200 vezes 20, mais 5.000, ou 29.000.",
+          "Comparar 30.000 com 25.000 mostra desvio total de 5.000. Desses, 4.000 são explicados pelo volume, sob as premissas do exemplo. A diferença restante é de 1.000 frente ao orçamento flexível. Investigue preço, consumo ou outras causas para entender essa diferença."
+        ]
+      },
+      {
+        "title": "Acompanhamento e revisão",
+        "paragraphs": [
+          "Orçamento e realizado precisam ser comparados com a mesma definição e competência. Um gasto menor pode significar economia ou atraso na entrega. Relacione valores a quantidades e resultados. Quando uma premissa importante muda, atualize a previsão e registre a diferença entre previsão revisada e orçamento originalmente aprovado."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "subtitle": "Avalie impactos ambientais e sociais com evidências.",
+    "questions": [
+      {
+        "prompt": "Uma fábrica divulga menor energia por unidade, mas quer avaliar se a pressão total sobre os recursos caiu. O que deve verificar também?",
+        "options": [
+          "Energia total no período",
+          "Quantidade de áreas no organograma",
+          "Somente reputação",
+          "Prazo do contrato de aluguel"
+        ],
+        "answer": 0,
+        "explanation": "A intensidade e o consumo absoluto respondem a perguntas diferentes. Para avaliar impacto total, é necessário conhecer o uso total."
+      }
+    ],
+    "recap": "Defina o impacto relevante, a linha de base e a medida que permite verificar o avanço.",
+    "sources": [
+      {
+        "title": "Licenciamento ambiental federal · Ibama",
+        "url": "https://www.gov.br/ibama/pt-br/assuntos/laf/sobre"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Sustentabilidade organizacional considera a capacidade de manter resultados ao longo do tempo e os impactos econômicos, ambientais e sociais da atividade. Responsabilidade socioambiental envolve identificar impactos, dialogar com partes interessadas, estabelecer metas e medir os resultados.",
+          "Metas exigem referência e indicador. Medir energia total informa consumo absoluto; medir energia por unidade compara intensidade. Os dois indicadores podem se mover em direções diferentes se a produção mudar. Transparência exige explicar a unidade usada e o período.",
+          "Exemplo: uma organização reduz consumo por unidade, mas dobra a produção. Para avaliar impacto total, precisa acompanhar o consumo absoluto e a intensidade, junto de mudanças no processo."
+        ]
+      },
+      {
+        "title": "Dimensões e partes interessadas",
+        "paragraphs": [
+          "Sustentabilidade reúne preocupações com continuidade econômica, efeitos ambientais e efeitos sociais. A responsabilidade socioambiental começa com impactos reais, pessoas afetadas e prioridades verificáveis. Escutar as partes interessadas ajuda a reconhecer efeitos que a empresa não detectaria apenas por indicadores internos.",
+          "Dê atenção a toda a cadeia: aquisição, uso de recursos, operação, transporte e destinação. Uma mudança que diminui o consumo em uma etapa pode deslocar o problema para outra. A escolha precisa considerar o efeito total e as obrigações aplicáveis."
+        ]
+      },
+      {
+        "title": "Indicadores e caso resolvido",
+        "paragraphs": [
+          "Escolha linha de base, unidade, escopo, período, meta e método. Consumo absoluto mede o total; intensidade relaciona consumo ao volume produzido. Exemplo: antes, uma empresa consumia 1.000 litros para produzir 100 peças, intensidade de 10 litros por peça. Depois, usa 1.200 litros para 150 peças, intensidade de oito.",
+          "A intensidade caiu 20%, mas o consumo absoluto subiu 20%. As duas afirmações são compatíveis. Se o objetivo é reduzir pressão total sobre os recursos, monitore o consumo absoluto e a origem do aumento. Se é melhorar eficiência por unidade, a intensidade é diretamente relevante."
+        ]
+      },
+      {
+        "title": "Integrar sustentabilidade à gestão",
+        "paragraphs": [
+          "No plano de ação, identifique responsável, prazo, resultado esperado e evidência. Exemplos de temas são redução de desperdício, destinação de resíduos, condições de trabalho e relação com comunidades. Conformidade ambiental e cumprimento de condicionantes, quando cabíveis, devem ser acompanhados junto dos indicadores, com a fonte oficial da obrigação registrada."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "subtitle": "Veja como conhecimento, inovação e mudança se relacionam.",
+    "questions": [
+      {
+        "prompt": "Qual ação favorece a transferência de conhecimento tácito?",
+        "options": [
+          "Restringir conversas",
+          "Arquivar resultados sem contexto",
+          "Acompanhamento prático de um colega experiente",
+          "Apenas trocar a ferramenta"
+        ],
+        "answer": 2,
+        "explanation": "A prática acompanhada ajuda a transmitir critérios que nem sempre aparecem num manual."
+      }
+    ],
+    "recap": "Registre o que pode ser escrito, compartilhe a experiência e acompanhe a adoção da mudança.",
+    "sources": [
+      {
+        "title": "Manual de Oslo · OCDE e Eurostat",
+        "url": "https://www.oecd.org/en/publications/2018/10/oslo-manual-2018_g1g9373b/full-report/component-9.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Gestão do conhecimento envolve criar, compartilhar, registrar e aplicar aprendizados. Conhecimento explícito é mais fácil de registrar. Conhecimento tácito depende da experiência e pode ser transferido com acompanhamento, prática e interação.",
+          "Inovação é a introdução de uma prática, processo, serviço ou solução nova ou significativamente melhorada no contexto em que se aplica. Uma ideia precisa ser testada e utilizada para gerar resultado. Gestão da mudança envolve participação, comunicação, capacitação e acompanhamento da adoção.",
+          "Exemplo: para reduzir perda de conhecimento de servidores experientes, documente decisões frequentes, organize acompanhamento entre colegas e use erros de transição para melhorar os materiais."
+        ]
+      },
+      {
+        "title": "Conhecimento explícito e tácito",
+        "paragraphs": [
+          "Conhecimento explícito pode ser registrado em manuais, fluxos ou bases. Conhecimento tácito é mais difícil de codificar e aparece em julgamentos práticos, como reconhecer uma exceção em um caso incomum. Documentação ajuda a preservar o explícito; prática acompanhada, pares e comunidades ajudam a transmitir experiência.",
+          "Gestão do conhecimento envolve identificar o que é crítico, criar ou capturar, compartilhar, pôr em uso e atualizar. Um documento que ninguém encontra ou que nunca é revisado tem pouco efeito. Defina responsável, data de revisão, palavras que facilitam a busca e formas de aproveitar o retorno de quem usa."
+        ]
+      },
+      {
+        "title": "Inovação e mudança",
+        "paragraphs": [
+          "Inovação envolve uma mudança significativa de produto ou processo que foi implementada ou disponibilizada para o uso previsto. Uma proposta, um protótipo e uma inovação implementada são fases distintas. Outra equipe pode adotar uma solução que já existe no mercado e ainda assim inovar no seu próprio contexto se houver mudança significativa e uso efetivo.",
+          "A mudança precisa de objetivo, pessoas responsáveis, comunicação, capacitação e acompanhamento da adoção. Identifique as causas de resistência. Dificuldade no uso pode pedir treinamento; regras contraditórias podem exigir revisão do processo. A quantidade de comunicados enviados mede atividade, enquanto a adesão e o resultado mostram efeitos mais relevantes."
+        ]
+      },
+      {
+        "title": "Caso resolvido",
+        "paragraphs": [
+          "Uma área registra as soluções de 30 incidentes frequentes e ensina novos trabalhadores a usar a base. No mês seguinte, mede a proporção de incidentes resolvidos sem escalonamento e o tempo de resolução. A base é gestão do conhecimento. Se a adoção introduzir um processo significativamente diferente, com uso real, pode ser inovação de processo. O treinamento e o acompanhamento são parte da gestão da mudança."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "subtitle": "Relacione propriedade estatal, direção e prestação de contas.",
+    "questions": [
+      {
+        "prompt": "Qual exemplo se aproxima mais de governança numa estatal?",
+        "options": [
+          "Executar o recebimento de mercadorias",
+          "Aprovar direcionamento estratégico e monitorar resultados",
+          "Lançar um documento fiscal",
+          "Comparar saldo físico do almoxarifado"
+        ],
+        "answer": 1,
+        "explanation": "Direcionar e monitorar a gestão se relaciona à governança. As outras opções descrevem execução de rotinas."
+      }
+    ],
+    "recap": "Em prova, separe quem orienta e supervisiona de quem executa.",
+    "sources": [
+      {
+        "title": "Referencial Básico de Governança · TCU",
+        "url": "https://portal.tcu.gov.br/governanca/governanca-no-tcu"
+      },
+      {
+        "title": "Lei 13.303/2016 · texto no Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Empresas estatais precisam de mecanismos de governança para compatibilizar objetivos empresariais, interesse público que fundamenta sua atuação e prestação de contas. Conselho e diretoria têm papéis diferentes. O conselho orienta e supervisiona; a gestão executa e apresenta resultados.",
+          "Transparência, controles internos, gestão de riscos e integridade ajudam a proteger a organização. Distinga o papel do Estado como controlador do papel das instâncias que governam e gerem a empresa.",
+          "Exemplo: a direção apresenta proposta de investimento e indicadores. A instância de governança examina aderência aos objetivos, exposição a riscos e resultados esperados; a execução cabe à gestão."
+        ]
+      },
+      {
+        "title": "A estatal e suas instâncias",
+        "paragraphs": [
+          "Governança de uma estatal organiza a relação entre controlador, instâncias de governo da empresa e gestão. A empresa precisa conciliar finalidade institucional, sustentabilidade e prestação de contas. O controlador exerce direitos de propriedade segundo o regime aplicável; o conselho orienta e supervisiona; a diretoria administra e executa.",
+          "Na prática, estratégia, metas, indicadores, gestão de riscos e prestação de contas precisam se conectar. O conselho pode cobrar evidências de desempenho e avaliar exposição a riscos. A gestão responde pelo plano de ação. Auditoria interna fornece avaliação independente sobre aspectos como controles e gestão de riscos."
+        ]
+      },
+      {
+        "title": "Instrumentos de supervisão",
+        "paragraphs": [
+          "Transparência torna acessíveis informações pertinentes, respeitando as restrições aplicáveis. Integridade e gestão de riscos ajudam a prevenir conflitos e desvios. Documentar decisões possibilita avaliar se estão alinhadas aos objetivos. Partes interessadas podem incluir controlador, investidores, empregados, usuários e órgãos de controle, conforme o caso.",
+          "Exemplo resolvido: a diretoria apresenta uma proposta de investimento acompanhada de estimativa de retorno, impactos esperados e riscos críticos. O conselho avalia se ela se alinha à estratégia e define quais resultados acompanhar. A gestão organiza a aquisição e o acompanhamento da entrega. A auditoria pode avaliar se a estrutura de controles funciona."
+        ]
+      },
+      {
+        "title": "Procure o verbo principal",
+        "paragraphs": [
+          "Orientar, aprovar diretrizes, avaliar e supervisionar sugerem governança. Planejar a rotina, executar uma entrega e corrigir um processo sugerem gestão. O enunciado pode mencionar várias instâncias de uma vez. Separe a decisão em análise do trabalho operacional necessário para executá-la."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "subtitle": "Organize a leitura da Lei das Estatais por blocos.",
+    "questions": [
+      {
+        "prompt": "Qual ato o edital lista para o estudo do estatuto jurídico de empresas públicas e sociedades de economia mista?",
+        "options": [
+          "Lei 13.303/2016",
+          "Código Civil como única norma",
+          "Lei 8.112/1990 como estatuto das empresas",
+          "Regimento de um município"
+        ],
+        "answer": 0,
+        "explanation": "O item 22 do edital remete à Lei 13.303/2016 e suas alterações."
+      }
+    ],
+    "recap": "Leia a fonte oficial com atenção às definições, à abrangência e às exceções antes de responder.",
+    "sources": [
+      {
+        "title": "Lei 13.303/2016 · texto no Planalto",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/lei/l13303.htm"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "A Lei 13.303/2016 trata do estatuto jurídico das empresas públicas, sociedades de economia mista e subsidiárias. Para estudar, divida a leitura em definições e abrangência, governança e controles, licitações e contratos. Use o texto consolidado indicado na fonte.",
+          "Nos artigos 3º e 4º, diferencie empresa pública e sociedade de economia mista pelas definições legais. A sociedade de economia mista adota a forma de sociedade anônima e tem maioria das ações com direito a voto sob o controle previsto pela lei. A empresa pública tem capital social integralmente público, conforme os requisitos do artigo 3º.",
+          "Para governança e controles, estude os artigos iniciais e compare transparência, gestão de riscos e controle interno. Para contratações, localize o Título II. Não aplique limites, prazos ou exceções de outra lei só porque o enunciado menciona uma entidade pública."
+        ]
+      },
+      {
+        "title": "Bloco 1. Abrangência e definições",
+        "paragraphs": [
+          "A Lei 13.303 estabelece o estatuto jurídico das empresas públicas, sociedades de economia mista e subsidiárias abrangidas. Leia o artigo 1º com seus parágrafos para entender o alcance das regras e as ressalvas. Nos artigos 3º e 4º, compare capital e forma societária. Na sociedade de economia mista, a forma é de sociedade anônima e a lei define quem deve deter a maioria das ações com direito a voto.",
+          "A expressão capital integralmente público não deve ser interpretada como se toda empresa pública pudesse ter apenas um participante. O artigo 3º disciplina as condições para participação de outras pessoas jurídicas. Em prova, observe se a pergunta fala de capital total ou de ações com direito a voto."
+        ]
+      },
+      {
+        "title": "Bloco 2. Governança, risco e transparência",
+        "paragraphs": [
+          "Nos artigos 8º e 9º, concentre-se nas exigências de transparência e nas estruturas e práticas de gestão de riscos e controle interno. A transparência permite acompanhar objetivos, resultados e compromissos. O controle depende de responsabilidades e práticas concretas, com papéis de gestão, conformidade e auditoria.",
+          "Leia também as regras específicas de governança e administração apresentadas no Título I. Organize seu resumo por assunto e artigo. Quando a questão exigir requisito, impedimento ou redação legal, volte ao texto oficial para verificar a condição completa."
+        ]
+      },
+      {
+        "title": "Bloco 3. Licitações e contratos",
+        "paragraphs": [
+          "Comece pelo artigo 28 e suas ressalvas. Compare dispensa, tratada no artigo 29, e inexigibilidade por inviabilidade de competição, tratada no artigo 30. Na dispensa, a lei prevê hipóteses que admitem contratação direta. Na inexigibilidade, observe a inviabilidade de competir e os requisitos do caso. A contratação direta exige instrução e justificativas conforme o dispositivo aplicável.",
+          "O artigo 40 trata da publicação e atualização do regulamento interno de licitações e contratos. O artigo 51 organiza as fases do procedimento e prevê hipótese de inversão. No bloco contratual, leia o artigo 69 para identificar cláusulas necessárias. Faça a associação entre assunto e dispositivo antes de memorizar detalhes."
+        ]
+      },
+      {
+        "title": "Caso resolvido",
+        "paragraphs": [
+          "Uma estatal precisa adquirir equipamento e alega que só existe fornecedor exclusivo. A primeira pergunta é se há comprovação de inviabilidade de competição nas condições legais, o que leva à análise do artigo 30. A afirmação, por si, não substitui a justificação nem a documentação. Se a questão descreve uma hipótese legal de dispensa, confira o artigo 29. Evite transferir automaticamente regras de licitações gerais para as estatais."
+        ]
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "subtitle": "Diferencie entrada, processamento, saída, armazenamento e controle.",
+    "questions": [
+      {
+        "prompt": "O sistema recusa um cadastro quando o identificador não tem o formato esperado. O que essa regra representa?",
+        "options": [
+          "Saída final",
+          "Armazenamento externo",
+          "Validação de entrada",
+          "Relatório gerencial"
+        ],
+        "answer": 2,
+        "explanation": "A regra valida o dado antes que ele avance no processamento, melhorando a qualidade do cadastro."
+      }
+    ],
+    "recap": "Leia o caso como um fluxo: entrada, processamento, saída, armazenamento e controles.",
+    "sources": [
+      {
+        "title": "Gestão de documentos · Arquivo Nacional",
+        "url": "https://www.gov.br/arquivonacional/pt-br/servicos/gestao-de-documentos"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Fundamentos",
+        "paragraphs": [
+          "Um sistema de informação reúne dados, pessoas, processos e tecnologia. Entrada é o dado recebido; processamento aplica regras ou transforma dados; saída é a informação produzida. Armazenamento mantém registros e permite recuperar o histórico. Controles protegem qualidade, acesso e continuidade.",
+          "A análise de um sistema existente descreve como ele funciona hoje, quais áreas usa e onde há falhas. A análise de um novo sistema transforma necessidades em requisitos e critérios de aceite. Pergunte quem entra com o dado, quem pode alterar e quem usa a saída.",
+          "Exemplo: num sistema de compras, o pedido é entrada, a verificação de campos e do orçamento é processamento, o relatório é saída e o registro de aprovações forma uma trilha de controle."
+        ]
+      },
+      {
+        "title": "Dados, informação e fluxo",
+        "paragraphs": [
+          "Dados são registros que ganham significado conforme contexto e processamento. Um valor isolado tem utilidade limitada. Um relatório com período, unidade, fonte e critério de cálculo oferece informação para decisão. Sistemas de informação combinam pessoas, regras, dados e tecnologia.",
+          "Entrada recebe os dados. Processamento valida, calcula ou transforma. Saída apresenta resultado ao usuário ou a outro sistema. Armazenamento preserva registros para consulta. Controle verifica a qualidade, autorização e rastreabilidade em todas essas etapas. Um mesmo dado pode ser saída de um sistema e entrada de outro."
+        ]
+      },
+      {
+        "title": "Analisar o existente e desenhar o novo",
+        "paragraphs": [
+          "Descreva o fluxo atual, usuários, entradas, saídas, volumes, exceções e limitações. Requisito funcional diz o que o sistema deve fazer, como registrar um pedido. Requisito não funcional descreve um atributo ou restrição, como tempo de resposta, acessibilidade ou disponibilidade. Critérios de aceite tornam cada necessidade verificável.",
+          "No projeto novo, valide o processo com pessoas que o executam. Automatizar uma rotina confusa pode acelerar erros. Planeje migração, integridade dos registros e possibilidade de recuperar dados. Classificação e gestão de documentos ajudam a localizar registros e tratá-los conforme sua finalidade e regras de guarda."
+        ]
+      },
+      {
+        "title": "Controle e caso resolvido",
+        "paragraphs": [
+          "Confidencialidade limita acesso indevido; integridade protege exatidão e completude; disponibilidade permite acesso quando necessário. Em um sistema de compras, permissão por função protege acesso; validação de valores protege a qualidade; cópia de segurança acompanhada de teste de restauração apoia recuperação. A trilha de auditoria registra quem fez o quê e quando. Analise o objetivo do controle antes de classificá-lo."
+        ]
+      }
+    ]
+  }
+]

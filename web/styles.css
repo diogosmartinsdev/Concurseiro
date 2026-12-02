@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light; font: 16px/1.55 system-ui, sans-serif;
+  --ink: #172821; --muted: #52635c; --accent: #14604e; --paper: #fbfaf6;
+  --line: #dce3dc; --white: #fff; --soft: #e5f1e8;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink) }
+[hidden] { display: none !important }
+.shell { width: min(1130px, calc(100% - 3rem)); margin-inline: auto }
+.top { border-bottom: 1px solid var(--line); background: var(--white) }
+.topline { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+a { color: var(--accent); text-underline-offset: 3px }
+.brand { color: var(--ink); font-size: 1.46rem; font-weight: 780; text-decoration: none; letter-spacing: -.05em }
+.brand span { display: inline-block; width: .42em; height: .42em; margin-left: .15em; border: 2px solid var(--accent); border-radius: 50% }
+main { padding-bottom: 3rem }
+.top-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .3rem 1rem }
+.suggestion { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--line);
+  border-radius: 1rem; background: var(--white); max-width: 46rem; scroll-margin-top: 1rem }
+.suggestion form { display: grid; gap: .55rem; justify-items: start }
+.suggestion textarea { width: 100%; padding: .7rem; border: 1px solid var(--line); border-radius: .55rem;
+  font: inherit; color: inherit; background: var(--white); resize: vertical }
+.suggestion form p { margin: 0 }
+.suggestion form p[data-error=true], [role="status"][data-error=true] { color: #a42119 }
+.top-button { padding: .2rem .6rem; min-height: 34px }
+.top-links { align-items: center }
+.auth-card,.legal-card { max-width: 49rem; margin: 2rem auto 0; padding: clamp(1rem, 4vw, 2.3rem);
+  border: 1px solid var(--line); border-radius: 1.25rem; background: var(--white) }
+.auth-card { max-width: 38rem }
+.auth-card h1,.legal-card h1 { font-size: clamp(2rem, 6vw, 3.7rem); margin: 0 0 1rem }
+.auth-modes,.legal-footer { display: flex; gap: .6rem; flex-wrap: wrap }
+.auth-modes [aria-pressed=true] { background: var(--soft); border-color: var(--accent) }
+.account-form { display: grid; gap: .7rem; margin-top: .9rem; justify-items: start }
+.account-form label { display: grid; gap: .25rem; width: 100% }
+.account-form input:not([type=checkbox]) { padding: .55rem .7rem; border: 1px solid var(--line);
+  border-radius: .6rem; font: inherit; color: inherit; min-width: 0 }
+.account-form .accept-field { grid-template-columns: auto 1fr; align-items: start; gap: .5rem }
+.accept-field input { margin-top: .3rem }
+.account-data { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; overflow-wrap: anywhere }
+.account-data dt { color: var(--muted) }
+.account-data dd { margin: 0 }
+.legal-footer { border-top: 1px solid var(--line); padding: 1rem 0 1.5rem }
+.legal-card h2 { margin-top: 1.35rem }
+.admin-message { white-space: pre-wrap; overflow-wrap: anywhere }
+.intro { padding: 2.6rem 0 2rem }
+.intro p { margin: 0; color: var(--muted) }
+h1 { font: 500 clamp(2.8rem, 9vw, 4.8rem)/1.05 Georgia, serif; margin: .3rem 0 .65rem; letter-spacing: -.05em }
+h2,h3 { line-height: 1.22; margin: 0 0 .7rem }
+aside h2 { font-size: 1.07rem; margin: 0 0 1rem }
+.layout { display: grid; grid-template-columns: minmax(225px, .8fr) minmax(0, 2fr); gap: 1.75rem; align-items: start }
+nav { display: grid; gap: .5rem; margin-bottom: 1rem }
+button,select,summary { font: inherit }
+button,select { border: 1px solid var(--line); border-radius: .7rem; background: var(--white); color: var(--ink); padding: .62rem .82rem; min-height: 44px }
+button,summary { cursor: pointer }
+button:hover { border-color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+button:disabled { opacity: .65; cursor: default }
+.navbtn { width: 100%; text-align: left; font-weight: 640; text-wrap: balance }
+.navbtn small { display: block; color: var(--muted); font-weight: 500 }
+.navbtn[aria-current=true] { border-color: var(--accent); background: var(--soft) }
+.source { border-top: 1px solid var(--line); padding: .85rem 0 }
+summary { color: var(--accent); font-weight: 680 }
+.source p,.source li { font-size: .9rem; overflow-wrap: anywhere }
+.source ol { padding-left: 1.4rem }
+.source li { margin-top: .5rem }
+.source ul { padding-left: 1.15rem }
+#topics li { padding-left: .15rem }
+.topic-button { display: block; text-align: left; width: 100%; min-height: 44px; border-color: transparent;
+  color: var(--accent); background: transparent; padding: .35rem .45rem; line-height: 1.35 }
+.topic-button:hover, .topic-button[aria-current=true] { border-color: var(--accent); background: var(--soft) }
+#lesson-title { scroll-margin-top: 1rem }
+#material-sources ul { padding-left: 1.2rem }
+#material-sources { overflow-wrap: anywhere }
+.material-section { margin: 1.15rem 0; padding-top: .85rem; border-top: 1px solid var(--line) }
+.material-section h3 { font-size: 1.12rem; margin-bottom: .55rem }
+.material-section p { margin: .55rem 0 }
+.mock-button { margin-bottom: 1rem }
+.quiz-groups { display: flex; gap: .45rem; flex-wrap: wrap; margin-bottom: .75rem }
+.quiz-groups [aria-pressed=true] { background: var(--soft); border-color: var(--accent) }
+.quiz-summary { background: var(--soft); border-radius: .75rem; padding: .8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem; margin: .7rem 0 }
+#quiz-score strong, #quiz-score span { display: block }
+.option:disabled { cursor: default; opacity: 1 }
+.option.is-correct { border-color: var(--accent); background: var(--soft) }
+.question .feedback a, .question .feedback button { display: inline-block; margin: .35rem .5rem .15rem 0 }
+.quiz-range { color: var(--muted); margin: .75rem 0 .3rem }
+.quiz-footer { display: flex; justify-content: flex-end; margin-top: .85rem }
+#questions-title, #quiz-score, .question { scroll-margin-top: 1rem }
+.lesson { min-width: 0; border: 1px solid var(--line); border-radius: 1.25rem; padding: clamp(1rem, 4vw, 2rem); background: var(--white) }
+.lesson h2 { font: 500 clamp(1.9rem, 4vw, 2.85rem)/1.12 Georgia, serif; letter-spacing: -.035em }
+.meta,.lesson .sub { color: var(--muted); margin: 0 0 1rem }
+.meta { font-weight: 650; font-size: .86rem }
+.player { padding: 1rem; border-radius: 1rem; background: var(--soft); margin: 1.3rem 0 }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
+.controls label { display: flex; align-items: center; gap: .45rem }
+.primary { background: var(--accent); border-color: var(--accent); color: white; font-weight: 680 }
+#notice { margin: .5rem 0 0; overflow-wrap: anywhere }
+progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color: var(--accent) }
+.questions { margin: 1.5rem 0 }
+.question { border: 1px solid var(--line); border-radius: .8rem; padding: .9rem; margin: .7rem 0 }
+.question p { margin: 0 0 .6rem }
+.options { display: grid; gap: .4rem }
+.option { text-align: left }
+.option[aria-pressed=true] { border-color: var(--accent); background: var(--soft) }
+.option.is-incorrect[aria-pressed="true"] { position: relative; padding-inline-end: 2.75rem; border-color: #b42318; background: #fef0ed }
+.option.is-incorrect[aria-pressed="true"]::after { content: "✕"; position: absolute; inset-inline-end: .8rem; inset-block-start: 50%; transform: translateY(-50%); color: #b42318; font-size: 1.2rem; font-weight: 800 }
+.feedback { margin-top: .65rem !important; color: var(--ink); padding: .5rem .65rem; background: var(--soft); border-radius: .5rem }
+.lesson-detail { border-top: 1px solid var(--line); padding-top: .85rem; margin-top: 1rem }
+.generated { white-space: pre-wrap }
+@media (max-width: 710px) {
+  .shell { width: calc(100% - 1.5rem) }
+  .intro { padding: 1.55rem 0 1.25rem }
+  .layout { grid-template-columns: 1fr; gap: .9rem }
+  nav { margin-bottom: .65rem }
+  .source { padding: .56rem 0 }
+}
