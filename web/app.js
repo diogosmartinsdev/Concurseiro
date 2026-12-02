@@ -795,8 +795,48 @@ function showImportedStudy(identifier) {
   clearTimeout(noticesTimer)
   $('study-source').href = '/api/editais/importados/' + encodeURIComponent(identifier)
   setStatus('study-audio-status')
-  setStatus('study-state', 'Verificando a preparação do material…')
+  renderStudyProgress({ state: 'loading' })
   void loadStudyState(identifier)
+}
+
+function renderStudyProgress(data) {
+  const working = data.state === 'running'
+  const total = Number(data.total) || 0
+  const done = Number(data.done) || 0
+  const summary = {
+    loading: 'Verificando a preparação do material…',
+    queued: 'Na fila de preparação',
+    running: total ? 'Gerando material · ' + done + ' de ' + total + ' aulas prontas' : 'Identificando os cargos e as disciplinas…',
+    waiting: 'Geração em espera · ' + (data.message || 'Aguardando o Ollama.'),
+    failed: data.message || 'A geração foi interrompida.',
+    review: data.message,
+    skipped: 'Este documento é uma retificação.',
+    ready: total ? 'Material pronto · ' + done + ' de ' + total + ' aulas' : 'Material gerado por IA para estudo.',
+  }
+  setStatus('study-state', summary[data.state] || 'Preparando material…', data.state === 'failed')
+  const bar = $('study-progress-bar')
+  bar.hidden = !total && !working
+  if (total) {
+    bar.max = total
+    bar.value = done
+  } else {
+    bar.removeAttribute('value')
+  }
+  const step = data.progress
+  let activity = ''
+  if (working && step?.lesson) {
+    const details = {
+      writing: 'Escrevendo a aula',
+      questions: 'Gerando questões · ' + step.questions_done + ' de ' + step.questions_total + ' prontas',
+      saving: 'Salvando a aula',
+    }
+    if (details[step.stage]) activity = step.lesson + ' — ' + details[step.stage]
+    const elapsed = Math.floor((Date.now() - Date.parse(step.updated_at)) / 1000)
+    if (activity && elapsed >= 15) {
+      activity += ' · Nesta etapa há ' + (elapsed < 60 ? elapsed + ' s' : Math.floor(elapsed / 60) + ' min')
+    }
+  }
+  setStatus('study-activity', activity)
 }
 
 async function loadStudyState(identifier) {
@@ -805,16 +845,7 @@ async function loadStudyState(identifier) {
     if (identifier !== currentStudy) return
     const changed = !studyState || studyState.done !== data.done || studyState.total !== data.total
     studyState = data
-    const phases = {
-      queued: 'O edital está na fila de preparação.',
-      running: data.total ? 'Aulas prontas: ' + data.done + ' de ' + data.total + '.' : 'Identificando os cargos e conteúdos do edital…',
-      waiting: data.message,
-      review: data.message,
-      failed: data.message,
-      skipped: 'Este documento é uma retificação.',
-      ready: 'Material gerado por IA para estudo.',
-    }
-    setStatus('study-state', phases[data.state] || 'Preparando material…', data.state === 'failed')
+    renderStudyProgress(data)
     $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'failed'].includes(data.state)
     $('study-role-controls').hidden = !data.roles.length
     if (data.roles.length && !studyRole) {
@@ -828,7 +859,11 @@ async function loadStudyState(identifier) {
       studyTimer = setTimeout(() => void loadStudyState(identifier), 5000)
     }
   } catch (error) {
-    if (identifier === currentStudy) setStatus('study-state', error.message, true)
+    if (identifier === currentStudy) {
+      setStatus('study-state', error.message, true)
+      setStatus('study-activity')
+      if (error instanceof TypeError) studyTimer = setTimeout(() => void loadStudyState(identifier), 5000)
+    }
   }
 }
 

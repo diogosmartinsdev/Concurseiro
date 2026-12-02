@@ -5,6 +5,7 @@ import json
 import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from threading import Event, Lock
 from urllib import request
 
@@ -283,9 +284,10 @@ def extract_plan(path):
     return plan or generic_plan(lines)
 
 
-def development(part, file, stop):
+def development(part, file, stop, report):
     if file.is_file():
         return
+    report("writing")
     draft = ollama(LessonDraft,
         "Crie uma aula curta e original com explicação, exemplo e síntese. Evite listas de leis sem fonte.",
         part["title"] + "\n" + part["text"])
@@ -298,6 +300,7 @@ def development(part, file, stop):
         if stop.is_set():
             return
         count = min(5, part["count"] - len(questions))
+        report("questions", len(questions))
         previous = "\n".join(item.prompt for item in questions)
         try:
             batch = ollama(QuestionBatch, (
@@ -320,6 +323,7 @@ def development(part, file, stop):
             attempts_without_progress = 0 if available else attempts_without_progress + 1
         if attempts_without_progress >= 3:
             raise GenerationError("O conjunto de questões gerado está incompleto ou repetido.")
+    report("saving", len(questions))
     write_json(file, {**draft.model_dump(), "questions": [item.model_dump() for item in questions]})
 
 
@@ -330,6 +334,7 @@ class StudyQueue:
         self.content.mkdir(parents=True, exist_ok=True)
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="concurseiro-estudo")
         self.lock = Lock()
+        self.state_lock = Lock()
         self.active = set()
         self.stop = Event()
 
@@ -342,9 +347,14 @@ class StudyQueue:
 
     def state(self, identifier):
         file = self.state_path(identifier)
-        if file.is_file():
-            return json.loads(file.read_text(encoding="utf-8"))
+        with self.state_lock:
+            if file.is_file():
+                return json.loads(file.read_text(encoding="utf-8"))
         return {"state": "queued", "done": 0, "total": 0}
+
+    def save_state(self, path, state):
+        with self.state_lock:
+            write_json(path, state)
 
     def enqueue(self, identifier, pdf, *, retry=False):
         if not pdf:
@@ -355,6 +365,10 @@ class StudyQueue:
             state = self.state(identifier)
             if state["state"] in {"ready", "review", "skipped"} or (state["state"] == "failed" and not retry):
                 return
+            if state["state"] in {"running", "failed"}:
+                state = {**state, "state": "queued", "message": None}
+                state.pop("progress", None)
+                self.save_state(self.state_path(identifier), state)
             self.active.add(identifier)
             self.executor.submit(self.generate, identifier, pdf, state)
 
@@ -362,37 +376,51 @@ class StudyQueue:
         path = self.state_path(identifier)
         try:
             if "retificação" in document_label(pdf).casefold():
-                write_json(path, {"state": "skipped", "done": 0, "total": 0})
+                self.save_state(path, {"state": "skipped", "done": 0, "total": 0})
                 return
-            write_json(path, {**state, "state": "running", "message": None})
-            plan = state.get("plan") or extract_plan(pdf)
+            state = {**state, "state": "running", "message": None}
+            state.pop("progress", None)
+
+            def report(stage, part=None, done=0):
+                previous = state.get("progress", {})
+                details = {
+                    "stage": stage, "lesson": part["title"] if part else None,
+                    "questions_done": done, "questions_total": part["count"] if part else 0,
+                }
+                if all(previous.get(key) == value for key, value in details.items()):
+                    return
+                state["progress"] = {**details, "updated_at": datetime.now(timezone.utc).isoformat()}
+                self.save_state(path, state)
+
+            plan = state.get("plan")
+            if plan is None:
+                report("reading")
+                plan = extract_plan(pdf)
             unique = {part["id"]: part for role in plan["roles"] for section in role["sections"] for part in section["parts"]}
-            state = {
-                "state": "running", "done": sum(self.material_path(part).is_file() for part in unique),
-                "total": len(unique), "plan": plan,
-            }
-            write_json(path, state)
+            state.update(done=sum(self.material_path(part).is_file() for part in unique),
+                         total=len(unique), plan=plan)
             for identifier_part, part in unique.items():
                 if self.stop.is_set():
                     return
                 target = self.material_path(identifier_part)
                 if not target.is_file():
-                    development(part, target, self.stop)
+                    development(part, target, self.stop, lambda stage, done=0: report(stage, part, done))
                     if not target.is_file():
                         return
                     state["done"] += 1
-                    write_json(path, state)
-            write_json(path, {**state, "state": "ready"})
+                    state.pop("progress", None)
+                    self.save_state(path, state)
+            self.save_state(path, {**state, "state": "ready"})
         except ForReview as exc:
-            write_json(path, {**state, "state": "review", "message": str(exc)})
+            self.save_state(path, {**state, "state": "review", "message": str(exc)})
         except OllamaUnavailable as exc:
-            write_json(path, {**state, "state": "waiting", "message": str(exc)})
+            self.save_state(path, {**state, "state": "waiting", "message": str(exc)})
         except (GenerationError, ValidationError):
-            write_json(path, {**state, "state": "failed", "message": "A geração devolveu conteúdo incompleto. Tente novamente."})
+            self.save_state(path, {**state, "state": "failed", "message": "A geração devolveu conteúdo incompleto. Tente novamente."})
             LOG.warning("Ollama retornou material inválido para %s", identifier)
         except Exception:
             LOG.exception("Falha ao processar o edital %s", identifier)
-            write_json(path, {**state, "state": "failed", "message": "Não foi possível preparar este edital."})
+            self.save_state(path, {**state, "state": "failed", "message": "Não foi possível preparar este edital."})
         finally:
             with self.lock:
                 self.active.discard(identifier)
@@ -404,7 +432,7 @@ class StudyQueue:
         state = self.state(identifier)
         plan = state.get("plan", {})
         return {
-            **{key: state[key] for key in ("state", "done", "total", "message") if key in state},
+            **{key: state[key] for key in ("state", "done", "total", "message", "progress") if key in state},
             "exam": bool(plan.get("exam")),
             "roles": [{"id": role["id"], "title": role["title"]} for role in plan.get("roles", [])],
         }

@@ -163,7 +163,11 @@
         <section id="study-edital" class="notices-panel imported-study" aria-labelledby="study-title" hidden>
           <a href="#editais">← Voltar aos concursos</a>
           <h2 id="study-title" tabindex="-1">Estudo por cargo</h2>
-          <p id="study-state" role="status"></p>
+          <div id="study-progress-panel" class="study-progress">
+            <p id="study-state" role="status"></p>
+            <progress id="study-progress-bar" aria-label="Aulas concluídas" aria-describedby="study-state" hidden></progress>
+            <p id="study-activity" class="study-activity" hidden></p>
+          </div>
           <button id="study-retry" type="button" hidden>Tentar gerar novamente</button>
           <div id="study-role-controls" class="controls" hidden>
             <label>Cargo <select id="study-cargo"></select></label>

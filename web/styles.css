@@ -200,3 +200,11 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
 .study-doc-links a { color: var(--accent); font-weight: 650; font-size: .85rem }
 #study-quiz-controls { justify-content: space-between }
 #study-lessons details { margin-top: .35rem }
+
+.study-progress {
+  padding: .85rem 1rem; margin: .8rem 0 1rem; border: 1px solid #dfe8df;
+  border-radius: .7rem; background: #f4f8f3;
+}
+.study-progress p { margin: 0; overflow-wrap: anywhere }
+#study-progress-bar { height: .65rem; margin-top: .55rem }
+.study-progress .study-activity { margin-top: .5rem; color: var(--muted); font-size: .9rem }
