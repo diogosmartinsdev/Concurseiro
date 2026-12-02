@@ -139,7 +139,7 @@
           </div>
           <button type="button" id="notice-import-direct" hidden>Importar PDF do computador</button>
         </header>
-        <div class="notices-layout">
+        <div class="notices-layout" id="notices-layout">
           <section id="notices-discovery" class="notices-panel" aria-labelledby="discovery-title" hidden>
             <header class="notices-panel-header">
               <h2 id="discovery-title">Inscrições abertas</h2>
@@ -160,6 +160,34 @@
             <ul id="notices-imported" class="notices-list"></ul>
           </section>
         </div>
+        <section id="study-edital" class="notices-panel imported-study" aria-labelledby="study-title" hidden>
+          <a href="#editais">← Voltar aos concursos</a>
+          <h2 id="study-title" tabindex="-1">Estudo por cargo</h2>
+          <p id="study-state" role="status"></p>
+          <button id="study-retry" type="button" hidden>Tentar gerar novamente</button>
+          <div id="study-role-controls" class="controls" hidden>
+            <label>Cargo <select id="study-cargo"></select></label>
+            <a id="study-source" target="_blank" rel="noopener">PDF do edital</a>
+          </div>
+          <div id="study-content" hidden>
+            <div id="study-player" class="player" hidden>
+              <div class="controls"><label>Voz <select id="study-voice"></select></label></div>
+              <p id="study-audio-status" role="status" hidden></p>
+              <audio id="study-audio" controls preload="none" hidden></audio>
+            </div>
+            <div id="study-lessons"></div>
+            <details id="study-quiz" class="source">
+              <summary>Simulado do cargo</summary>
+              <p id="study-score" role="status"></p>
+              <div id="study-question"></div>
+              <div id="study-quiz-controls" class="controls" hidden>
+                <button id="study-prev" type="button">Questão anterior</button>
+                <button id="study-next" type="button">Próxima questão</button>
+                <button id="study-reset" type="button" hidden>Recomeçar simulado</button>
+              </div>
+            </details>
+          </div>
+        </section>
       </section>
     </div>
   </main>

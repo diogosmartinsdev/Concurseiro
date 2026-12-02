@@ -191,3 +191,12 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
 .competition-card .notice-row { padding-block: .5rem; font-size: .87rem; gap: .25rem .65rem }
 .competition-card .notice-row:last-child { padding-bottom: 0 }
 .competition-card .notice-download { font-size: .8rem }
+
+.imported-study { margin-top: 1rem }
+.imported-study > h2 { margin-top: .75rem }
+.imported-study section { margin-top: 1rem }
+.imported-study .question button { text-align: left }
+.study-doc-links { display: grid; gap: .35rem; text-align: right }
+.study-doc-links a { color: var(--accent); font-weight: 650; font-size: .85rem }
+#study-quiz-controls { justify-content: space-between }
+#study-lessons details { margin-top: .35rem }

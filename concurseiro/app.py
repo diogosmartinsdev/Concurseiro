@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from concurseiro import accounts, feedback, notices
+from concurseiro import accounts, feedback, notices, study
 from concurseiro.documents import archive_documents, read_pilot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -221,7 +221,17 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
     lessons = {lesson["id"]: lesson for lesson in json.loads(CONTENT.read_text(encoding="utf-8"))}
     extra_lock = Lock()
     catalog = None
+    studies = None
     scan_task = None
+
+    def sync_studies():
+        for row in catalog.imported():
+            studies.enqueue(row["id"], catalog.pdf_path(row["id"]))
+
+    async def retry_waiting_studies():
+        while True:
+            await run_in_threadpool(sync_studies)
+            await asyncio.sleep(45)
 
     async def refresh_notices():
         while True:
@@ -239,7 +249,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        nonlocal catalog, scan_task
+        nonlocal catalog, studies, scan_task
         app.state.contest = read_pilot(edital, retificacao)
         app.state.materials = study_materials(app.state.contest["topics"])
         app.state.mock = study_mock(app.state.contest["weights"])
@@ -251,11 +261,17 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         })
         app.state.audio = queue
         catalog = notices.Notices(data_root / "editais")
+        studies = study.StudyQueue(data_root / "editais" / "estudos")
         poll = asyncio.create_task(refresh_notices())
+        study_poll = asyncio.create_task(retry_waiting_studies())
         try:
             yield
         finally:
             poll.cancel()
+            study_poll.cancel()
+            with suppress(asyncio.CancelledError):
+                await study_poll
+            studies.close()
             if scan_task is not None:
                 scan_task.cancel()
             with suppress(asyncio.CancelledError):
@@ -363,7 +379,9 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
                         raise HTTPException(413, "O PDF pode ter até 25 MB.")
                     output.write(chunk)
             try:
-                return await run_in_threadpool(catalog.archive, temporary, folder, title, code)
+                item = await run_in_threadpool(catalog.archive, temporary, folder, title, code)
+                studies.enqueue(item["id"], catalog.pdf_path(item["id"]))
+                return item
             except ValueError as exc:
                 raise HTTPException(422, str(exc)) from exc
 
@@ -374,7 +392,9 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         if contest is None:
             raise HTTPException(404, "Este concurso não consta na lista atual de inscrições abertas.")
         try:
-            return catalog.download_pdf(contest)
+            item = catalog.download_pdf(contest)
+            studies.enqueue(item["id"], catalog.pdf_path(item["id"]))
+            return item
         except (OSError, ValueError) as exc:
             raise HTTPException(502, "Não foi possível baixar o PDF oficial. Você pode selecionar o arquivo.") from exc
 
@@ -382,12 +402,53 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
     def available_contests():
         return {"contests": catalog.library()}
 
+    def study_pdf(identifier):
+        path = catalog.pdf_path(identifier)
+        if path is None:
+            raise HTTPException(404, "Edital não encontrado.")
+        return path
+
+    @app.get("/api/estudos/{identifier}")
+    def study_status(identifier: str):
+        study_pdf(identifier)
+        return {**studies.public_state(identifier), "voices": [
+            {"id": key, "name": voice.name} for key, voice in app.state.audio.voices.items() if voice.available
+        ]}
+
+    @app.post("/api/admin/estudos/{identifier}/gerar", status_code=202)
+    def retry_study(req: Request, identifier: str):
+        accounts.require_admin(req)
+        path = study_pdf(identifier)
+        studies.enqueue(identifier, path, retry=True)
+        return {"ok": True}
+
+    @app.get("/api/estudos/{identifier}/cargos/{role_id}")
+    def study_role(identifier: str, role_id: str):
+        study_pdf(identifier)
+        role = studies.public_role(identifier, role_id)
+        if role is None:
+            raise HTTPException(404, "Cargo não encontrado neste edital.")
+        return role
+
+    @app.post("/api/estudos/{identifier}/cargos/{role_id}/aulas/{part_id}/audio")
+    def study_audio(identifier: str, role_id: str, part_id: str, payload: AudioRequest):
+        study_pdf(identifier)
+        role = studies.role(identifier, role_id)
+        part = next((part for section in role["sections"] for part in section["parts"]
+                     if part["id"] == part_id), None) if role else None
+        material = studies.material(part) if part else None
+        if not material:
+            raise HTTPException(409, "A aula ainda está em preparação.")
+        return app.state.audio.enqueue(payload.voice, [
+            f"{role['title']}. {part['title']}.", *material["paragraphs"], material["recap"],
+        ])
+
     @app.get("/api/editais/importados/{identifier}")
-    def imported_notice_pdf(identifier: str):
+    def imported_notice_pdf(identifier: str, visualizar: bool = False):
         path = catalog.pdf_path(identifier)
         if path is None:
             raise HTTPException(404, "PDF não encontrado.")
-        return FileResponse(path, media_type="application/pdf", filename=identifier + ".pdf",
+        return FileResponse(path, media_type="application/pdf", filename=None if visualizar else identifier + ".pdf",
                             headers={"X-Content-Type-Options": "nosniff", "Content-Security-Policy": "sandbox"})
 
     @app.get("/api/concurso")

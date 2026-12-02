@@ -616,12 +616,16 @@ SEDUC_CODE = hashlib.sha256(SEDUC_MATERIALS.removesuffix("/ec").encode()).hexdig
 
 
 @lru_cache(maxsize=256)
-def document_label(path):
+def pdf_heading(path):
     try:
         with pymupdf.open(path, filetype="pdf") as pdf:
-            heading = simple(pdf[0].get_text()[:500])
+            return simple(pdf[0].get_text()[:500])
     except (OSError, RuntimeError):
-        return "Documento do concurso"
+        return ""
+
+
+def document_label(path):
+    heading = pdf_heading(path)
     correction = re.search(r"edital de retificacao (?:n[. ]*o?[. ]*)?(\d+)", heading)
     if correction:
         return f"{int(correction.group(1))}ª retificação"
@@ -723,8 +727,12 @@ class Notices:
                 group["materials_url"] = SEDUC_MATERIALS
             path = self.pdf_path(row["id"])
             if path:
+                label = document_label(path)
+                edition = re.search(r"edital n[. ]*o?[. ]*(\d+/\d{4})", pdf_heading(path))
                 group["documents"].append({
-                    "id": row["id"], "pages": row["pages"], "label": document_label(path),
+                    "id": row["id"], "pages": row["pages"], "label": label,
+                    "edition": edition.group(1) if edition else None,
+                    "study": "retificação" not in label.casefold(),
                 })
         for group in groups.values():
             group["documents"].sort(key=lambda doc: doc["label"] != "Edital de abertura")

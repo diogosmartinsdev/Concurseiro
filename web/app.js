@@ -594,7 +594,8 @@ const availableNotices = new Map()
 function showWorkspace(focus = false) {
   if (!account) return
   const noticesPage = $('editais')
-  const showingNotices = ['#editais', '#notices-discovery'].includes(window.location.hash)
+  const studyMatch = /^#estudo-edital\/([a-z0-9-]+)$/.exec(window.location.hash)
+  const showingNotices = Boolean(studyMatch) || ['#editais', '#notices-discovery'].includes(window.location.hash)
   const wasShowingNotices = !noticesPage.hidden
   const enteringNotices = showingNotices && !wasShowingNotices
   noticesPage.hidden = !showingNotices
@@ -603,12 +604,17 @@ function showWorkspace(focus = false) {
   $('official').hidden = showingNotices || !contest
   if (showingNotices) {
     $('notices-link').setAttribute('aria-current', 'page')
-    if (enteringNotices) {
+    const wasStudying = Boolean(currentStudy)
+    const changingStudy = studyMatch && studyMatch[1] !== currentStudy
+    showImportedStudy(studyMatch?.[1])
+    if (focus && changingStudy) $('study-title').focus()
+    if (!studyMatch && (enteringNotices || wasStudying)) {
       void loadImportedNotices()
       if (account.role === 'admin') void loadNotices()
-      if (focus) $('notices-heading').focus()
     }
+    if (focus && enteringNotices && !studyMatch) $('notices-heading').focus()
   } else {
+    showImportedStudy()
     $('notices-link').removeAttribute('aria-current')
     clearTimeout(noticesTimer)
     if (focus && wasShowingNotices) {
@@ -622,10 +628,10 @@ window.addEventListener('hashchange', () => showWorkspace(true))
 
 async function loadNotices() {
   clearTimeout(noticesTimer)
-  if (account?.role !== 'admin' || $('editais').hidden) return
+  if (account?.role !== 'admin' || $('editais').hidden || currentStudy) return
   try {
     const { sources, running, attempted_at } = await api('/editais')
-    if ($('editais').hidden) return
+    if ($('editais').hidden || currentStudy) return
     $('notices-search').disabled = running
     $('notices-sources').innerHTML = sources.map(source => {
       const state = source.error ? 'Consulta indisponível nesta atualização' :
@@ -657,9 +663,12 @@ async function loadNotices() {
 function contestDocuments(group) {
   const rows = group.documents.map(document => {
     const href = '/api/editais/importados/' + encodeURIComponent(document.id)
-    return '<li class="notice-row"><div><strong>' + esc(document.label) + '</strong><p>' +
-      document.pages + ' pág.</p></div><a class="notice-download" href="' + href +
-      '" aria-label="' + esc('Baixar ' + document.label + ' de ' + group.title) + '">Baixar PDF</a></li>'
+    const edition = document.edition ? ' · nº ' + esc(document.edition) : ''
+    const studyLink = document.study ?
+      '<a href="#estudo-edital/' + encodeURIComponent(document.id) + '">Estudar por cargo</a>' : ''
+    return '<li class="notice-row"><div><strong>' + esc(document.label) + edition + '</strong><p>' +
+      document.pages + ' pág.</p></div><div class="study-doc-links"><a class="notice-download" href="' + href +
+      '" aria-label="' + esc('Baixar ' + document.label + ' de ' + group.title) + '">Baixar PDF</a>' + studyLink + '</div></li>'
   }).join('')
   const list = '<ul class="notices-list contest-documents">' + rows + '</ul>'
   return group.documents.length === 1 ? list :
@@ -763,6 +772,221 @@ noticeForm.addEventListener('submit', async event => {
     void loadImportedNotices()
   } catch (error) { setStatus('notice-upload-status', error.message, true) }
   finally { noticeSubmit.disabled = noticeCancel.disabled = false }
+})
+
+let currentStudy, studyState, studyRole, studyTimer, studyAudioJob
+let studyAnswers = {}, studyItems = [], studyIndex = 0
+const studyLetters = 'ABCDE'
+
+function showImportedStudy(identifier) {
+  $('notices-layout').hidden = Boolean(identifier)
+  $('study-edital').hidden = !identifier
+  $('notice-import-direct').hidden = Boolean(identifier) || account?.role !== 'admin'
+  if (identifier === currentStudy) return
+  clearTimeout(studyTimer)
+  studyAudioJob?.abort()
+  $('study-audio').pause()
+  $('study-audio').hidden = true
+  currentStudy = identifier
+  studyState = studyRole = undefined
+  $('study-content').hidden = $('study-role-controls').hidden = $('study-retry').hidden = true
+  $('study-lessons').innerHTML = ''
+  if (!identifier) return
+  clearTimeout(noticesTimer)
+  $('study-source').href = '/api/editais/importados/' + encodeURIComponent(identifier)
+  setStatus('study-audio-status')
+  setStatus('study-state', 'Verificando a preparação do material…')
+  void loadStudyState(identifier)
+}
+
+async function loadStudyState(identifier) {
+  try {
+    const data = await api('/estudos/' + encodeURIComponent(identifier))
+    if (identifier !== currentStudy) return
+    const changed = !studyState || studyState.done !== data.done || studyState.total !== data.total
+    studyState = data
+    const phases = {
+      queued: 'O edital está na fila de preparação.',
+      running: data.total ? 'Aulas prontas: ' + data.done + ' de ' + data.total + '.' : 'Identificando os cargos e conteúdos do edital…',
+      waiting: data.message,
+      review: data.message,
+      failed: data.message,
+      skipped: 'Este documento é uma retificação.',
+      ready: 'Material gerado por IA para estudo.',
+    }
+    setStatus('study-state', phases[data.state] || 'Preparando material…', data.state === 'failed')
+    $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'failed'].includes(data.state)
+    $('study-role-controls').hidden = !data.roles.length
+    if (data.roles.length && !studyRole) {
+      $('study-cargo').innerHTML = data.roles.map(role =>
+        '<option value="' + esc(role.id) + '">' + esc(role.title) + '</option>').join('')
+      const selected = storage.get('edital-cargo:' + identifier)
+      $('study-cargo').value = data.roles.some(role => role.id === selected) ? selected : data.roles[0].id
+    }
+    if (data.roles.length && (changed || !studyRole)) await loadStudyRole()
+    if (currentStudy === identifier && ['queued', 'running', 'waiting'].includes(data.state)) {
+      studyTimer = setTimeout(() => void loadStudyState(identifier), 5000)
+    }
+  } catch (error) {
+    if (identifier === currentStudy) setStatus('study-state', error.message, true)
+  }
+}
+
+function studyProgressKey() {
+  return 'edital-respostas:' + currentStudy + ':' + studyRole.id
+}
+
+async function loadStudyRole() {
+  const identifier = currentStudy
+  const roleId = $('study-cargo').value
+  if (!identifier || !roleId) return
+  try {
+    const role = await api('/estudos/' + encodeURIComponent(identifier) + '/cargos/' + encodeURIComponent(roleId))
+    if (identifier !== currentStudy || roleId !== $('study-cargo').value) return
+    if (studyRole?.id !== role.id) {
+      studyIndex = 0
+      studyRole = role
+      storage.set('edital-cargo:' + identifier, roleId)
+      try { studyAnswers = JSON.parse(storage.get(studyProgressKey()) || '{}') || {} }
+      catch { studyAnswers = {} }
+      $('study-voice').innerHTML = studyState.voices.map(voice => '<option value="' + esc(voice.id) + '">' +
+        esc(voice.name) + '</option>').join('')
+      $('study-player').hidden = !studyState.voices.length
+    } else studyRole = role
+
+    $('study-content').hidden = false
+    const openParts = new Set(Array.from($('study-lessons').querySelectorAll('details[open]'), item => item.dataset.lesson))
+    studyItems = []
+    $('study-lessons').innerHTML = role.sections.map(section =>
+      '<section><h3>' + esc(section.name) + '</h3>' + section.parts.map(part => {
+        if (!part.material) return '<p>' + esc(part.title) + ' · em preparação</p>'
+        part.material.questions.forEach((question, index) =>
+          studyItems.push({ key: part.id + ':' + index, question, bucket: section.bucket }))
+        return '<details class="source" data-lesson="' + esc(part.id) + '"' + (openParts.has(part.id) ? ' open' : '') +
+          '><summary>' + esc(part.title) + '</summary>' +
+          '<p><a href="/api/editais/importados/' + encodeURIComponent(identifier) + '?visualizar=true#page=' + part.page +
+          '" target="_blank" rel="noopener">Referência no edital · p. ' + part.page + '</a></p>' +
+          part.material.paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('') +
+          '<p><strong>Para revisar</strong> ' + esc(part.material.recap) + '</p>' +
+          (studyState.voices.length ? '<button type="button" data-study-audio="' + esc(part.id) +
+            '">Ouvir aula</button>' : '') + '</details>'
+      }).join('') + '</section>').join('')
+    studyIndex = Math.max(0, Math.min(studyIndex, studyItems.length - 1))
+    renderImportedQuiz()
+  } catch (error) {
+    if (identifier === currentStudy) setStatus('study-state', error.message, true)
+  }
+}
+
+function renderImportedQuiz() {
+  const questions = $('study-question')
+  const item = studyItems[studyIndex]
+  const totals = {}
+  for (const section of studyRole.sections) {
+    const bucket = totals[section.bucket] ||= { count: 0, correct: 0, weight: section.weight }
+    bucket.count += section.count
+  }
+  let answered = 0
+  let correct = 0
+  for (const row of studyItems) {
+    const response = studyAnswers[row.key]
+    if (!Number.isInteger(response)) continue
+    answered++
+    if (response === row.question.answer) {
+      correct++
+      totals[row.bucket].correct++
+    }
+  }
+  const groups = Object.values(totals)
+  const total = groups.reduce((count, group) => count + group.count, 0)
+  const weight = groups.reduce((sum, group) => sum + group.weight, 0)
+  const score = groups.reduce((sum, group) => sum + (group.correct / group.count) * group.weight, 0) / weight * 10
+  $('study-score').textContent = (studyState.exam ? 'Simulado conforme o quadro do edital' : 'Treino por disciplina') +
+    ' · ' + answered + ' de ' + total + ' respondidas · ' + correct + ' acertos · ' +
+    (answered === total ? 'Nota final ' : 'Nota parcial ') + scoreFormatter.format(score) + ' / 10'
+  $('study-quiz-controls').hidden = !item
+  $('study-reset').hidden = !answered
+  if (!item) {
+    questions.textContent = 'As questões aparecem conforme a geração avança.'
+    return
+  }
+  const question = item.question
+  const selected = studyAnswers[item.key]
+  const isAnswered = Number.isInteger(selected)
+  questions.innerHTML = '<article class="question"><p><strong>Questão ' + (studyIndex + 1) + ' de ' + studyItems.length +
+    ' disponíveis</strong></p><p>' + esc(question.prompt) + '</p><div class="options">' +
+    question.options.map((option, index) => '<button type="button" class="option' +
+      (isAnswered && index === question.answer ? ' is-correct' : '') +
+      (isAnswered && index === selected && selected !== question.answer ? ' is-incorrect' : '') +
+      '" aria-pressed="' + (selected === index) + '" data-study-option="' + index + '"' +
+      (isAnswered ? ' disabled' : '') + '>' + studyLetters[index] + '. ' + esc(option) + '</button>').join('') +
+    '</div>' + (isAnswered ? '<p class="feedback">' + esc(question.explanation) + '</p>' : '') + '</article>'
+  $('study-prev').disabled = studyIndex === 0
+  $('study-next').disabled = studyIndex >= studyItems.length - 1
+}
+
+$('study-cargo').addEventListener('change', () => {
+  studyAudioJob?.abort()
+  $('study-audio').pause()
+  $('study-audio').hidden = true
+  setStatus('study-audio-status')
+  void loadStudyRole()
+})
+$('study-prev').addEventListener('click', () => { studyIndex--; renderImportedQuiz() })
+$('study-next').addEventListener('click', () => { studyIndex++; renderImportedQuiz() })
+$('study-reset').addEventListener('click', () => {
+  if (!studyRole || !window.confirm('Recomeçar o simulado deste cargo?')) return
+  studyAnswers = {}
+  studyIndex = 0
+  storage.set(studyProgressKey(), '{}')
+  renderImportedQuiz()
+})
+$('study-question').addEventListener('click', event => {
+  const option = event.target.closest('[data-study-option]')
+  const item = studyItems[studyIndex]
+  if (!option || !item || Number.isInteger(studyAnswers[item.key])) return
+  studyAnswers[item.key] = Number(option.dataset.studyOption)
+  storage.set(studyProgressKey(), JSON.stringify(studyAnswers))
+  renderImportedQuiz()
+})
+$('study-retry').addEventListener('click', async () => {
+  const identifier = currentStudy
+  try {
+    await api('/admin/estudos/' + encodeURIComponent(identifier) + '/gerar', {})
+    clearTimeout(studyTimer)
+    setStatus('study-state', 'Material recolocado na fila…')
+    studyTimer = setTimeout(() => void loadStudyState(identifier), 1000)
+  } catch (error) { setStatus('study-state', error.message, true) }
+})
+$('study-lessons').addEventListener('click', async event => {
+  const button = event.target.closest('[data-study-audio]')
+  if (!button || !currentStudy || !studyRole) return
+  studyAudioJob?.abort()
+  const controller = new AbortController()
+  studyAudioJob = controller
+  const player = $('study-audio')
+  player.pause()
+  player.hidden = true
+  setStatus('study-audio-status', 'Preparando áudio…')
+  $('study-player').scrollIntoView({ block: 'nearest' })
+  try {
+    const path = '/estudos/' + encodeURIComponent(currentStudy) + '/cargos/' + encodeURIComponent(studyRole.id) +
+      '/aulas/' + encodeURIComponent(button.dataset.studyAudio) + '/audio'
+    let job = await api(path, { voice: $('study-voice').value }, controller.signal)
+    while (job.state !== 'ready' && job.state !== 'failed' && !controller.signal.aborted) {
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      if (controller.signal.aborted) return
+      job = await api('/audio/' + job.key, undefined, controller.signal)
+    }
+    if (controller.signal.aborted) return
+    if (job.state !== 'ready') throw new Error(job.error || 'Não foi possível gerar o áudio.')
+    player.src = '/api/audio/' + job.key + '/arquivo'
+    player.hidden = false
+    setStatus('study-audio-status', 'Áudio pronto.')
+    void player.play().catch(() => {})
+  } catch (error) {
+    if (!controller.signal.aborted) setStatus('study-audio-status', error.message, true)
+  }
 })
 
 async function bootstrap() {
