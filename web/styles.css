@@ -122,3 +122,72 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
 #notice-dialog input { width: 100% }
 #notice-dialog p { margin: .5rem 0 }
 #notice-dialog .controls { margin-top: .25rem }
+
+.notices-page { padding-block-start: clamp(1.25rem, 4vw, 2.6rem) }
+.notices-header {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap;
+  gap: 1rem 2rem; padding: clamp(1.2rem, 4vw, 2.35rem);
+  border-radius: 1.15rem; background: #163b32; color: #fbfaf6;
+}
+.notices-header h1 { margin: .35rem 0 0; font-size: clamp(2.8rem, 7vw, 4.1rem) }
+.notices-back { color: #d4e7dc; font-size: .9rem; text-decoration-thickness: 1px }
+.notices-header button { background: #f4f8f3; color: #163b32; border-color: #f4f8f3; font-weight: 650 }
+.notices-header button:hover { background: #dbeadf }
+#notices-link[aria-current="page"] { color: var(--ink); font-weight: 750; text-decoration-thickness: 2px }
+.notices-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.15rem; align-items: start;
+  margin-top: clamp(.85rem, 3vw, 1.35rem);
+}
+.notices-layout:has(#notices-discovery:not([hidden])) { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) }
+.notices-panel {
+  min-width: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--white);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.notices-panel-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem }
+.notices-panel h2 { margin: 0; font-size: clamp(1.25rem, 3vw, 1.55rem); letter-spacing: -.025em }
+.notices-meta { margin: .65rem 0 .8rem; color: var(--muted); font-size: .88rem }
+.notices-meta p { margin: 0 0 .3rem }
+.notices-meta summary { width: fit-content; cursor: pointer; color: var(--accent) }
+.notices-meta ul { margin: .4rem 0 0; padding-inline-start: 1.2rem }
+.notices-list { list-style: none; padding: 0; margin: .7rem 0 0 }
+.notices-list:empty { margin: 0 }
+.notice-row {
+  border-top: 1px solid var(--line); padding-block: .9rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .3rem 1rem;
+}
+.notice-row:last-child { padding-bottom: .2rem }
+.notice-row h3 { font-size: 1rem; line-height: 1.4; margin: 0; overflow-wrap: anywhere }
+.notice-row h3 a { color: var(--ink); text-decoration-color: #9cbaab }
+.notice-row h3 a:hover { color: var(--accent) }
+.notice-row p { color: var(--muted); margin: .2rem 0 0; font-size: .85rem }
+.notice-row .notice-card-status { grid-column: 1 / -1 }
+.notice-row button, .notice-download { font-size: .875rem; max-width: 15rem }
+.notice-download { white-space: nowrap; font-weight: 650 }
+.notices-empty { color: var(--muted); margin: .65rem 0 0 }
+#notices-state[data-error=true], .notice-row [data-error=true] { color: #a42119 }
+@media (max-width: 820px) {
+  .notices-layout:has(#notices-discovery:not([hidden])) { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 480px) {
+  .notices-header { align-items: start }
+  .notices-header button { width: 100% }
+  #notices-results .notice-row { grid-template-columns: minmax(0, 1fr) }
+  #notices-results .notice-row button { justify-self: start; margin-top: .25rem }
+}
+
+#notices-imported { display: grid; gap: .7rem }
+.notices-layout:not(:has(#notices-discovery:not([hidden]))) #notices-imported {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: start;
+}
+.competition-card {
+  min-width: 0; padding: .95rem 1rem; border: 1px solid #dfe8df;
+  border-radius: .7rem; background: #f7faf6;
+}
+.competition-card h3 { margin: 0; font-size: 1.02rem; line-height: 1.35; overflow-wrap: anywhere }
+.competition-card > p { margin: .32rem 0 .5rem; color: var(--muted); font-size: .9rem }
+.competition-card summary { margin-top: .6rem; color: var(--accent); cursor: pointer; width: fit-content }
+.competition-card .notice-row { padding-block: .5rem; font-size: .87rem; gap: .25rem .65rem }
+.competition-card .notice-row:last-child { padding-bottom: 0 }
+.competition-card .notice-download { font-size: .8rem }

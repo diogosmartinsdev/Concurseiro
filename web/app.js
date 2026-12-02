@@ -373,8 +373,6 @@ async function init() {
     $('role').textContent = contest.role
     $('position').textContent = contest.exam
     $('official').href = contest.official
-    $('official').hidden = false
-    $('suggestion-link').hidden = false
     $('voices').innerHTML = contest.voices.map(voice => '<option value="' + esc(voice.id) + '">' + esc(voice.name) + '</option>').join('')
     $('sources').innerHTML = '<p><strong>Formação após a 1ª retificação</strong><br>' + esc(contest.requirement) +
       '</p><p>' + esc(contest.registrations) + '</p><ul>' +
@@ -390,6 +388,7 @@ async function init() {
     showLesson(storage.get('trajeto-aula'))
     $('loading').hidden = true
     $('app').hidden = false
+    showWorkspace()
   } catch (error) { $('loading').textContent = error.message }
 }
 function setStatus(id, message = '', failed = false) {
@@ -438,10 +437,10 @@ async function showAccount(person) {
   const admin = person.role === 'admin'
   $('profile-role').textContent = admin ? 'Administrador' : 'Aluno'
   $('profile-link').hidden = $('logout').hidden = false
-  $('admin-link').hidden = $('administracao').hidden = $('notices-discovery').hidden = !admin
+  $('admin-link').hidden = $('administracao').hidden = $('notices-discovery').hidden =
+    $('notice-import-direct').hidden = !admin
   $('notices-link').hidden = false
-  void loadImportedNotices()
-  if (admin) void loadNotices()
+  showWorkspace()
   $('delete-account-panel').hidden = admin
   $('import-progress').hidden = !legacyProgress().length
   await init()
@@ -589,14 +588,44 @@ $('admin-suggestions').addEventListener('click', async event => {
 })
 
 const noticeDates = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
-let noticesTimer, selectedNotice
+let noticesTimer, selectedNotice, renderedNotices
 const availableNotices = new Map()
+
+function showWorkspace(focus = false) {
+  if (!account) return
+  const noticesPage = $('editais')
+  const showingNotices = ['#editais', '#notices-discovery'].includes(window.location.hash)
+  const wasShowingNotices = !noticesPage.hidden
+  const enteringNotices = showingNotices && !wasShowingNotices
+  noticesPage.hidden = !showingNotices
+  $('estudo').hidden = showingNotices
+  $('suggestion-link').hidden = showingNotices || !contest
+  $('official').hidden = showingNotices || !contest
+  if (showingNotices) {
+    $('notices-link').setAttribute('aria-current', 'page')
+    if (enteringNotices) {
+      void loadImportedNotices()
+      if (account.role === 'admin') void loadNotices()
+      if (focus) $('notices-heading').focus()
+    }
+  } else {
+    $('notices-link').removeAttribute('aria-current')
+    clearTimeout(noticesTimer)
+    if (focus && wasShowingNotices) {
+      const destination = ['#perfil', '#administracao', '#sugestao'].includes(window.location.hash) ?
+        window.location.hash.slice(1) : 'estudo'
+      $(destination).scrollIntoView()
+    }
+  }
+}
+window.addEventListener('hashchange', () => showWorkspace(true))
 
 async function loadNotices() {
   clearTimeout(noticesTimer)
-  if (account?.role !== 'admin') return
+  if (account?.role !== 'admin' || $('editais').hidden) return
   try {
     const { sources, running, attempted_at } = await api('/editais')
+    if ($('editais').hidden) return
     $('notices-search').disabled = running
     $('notices-sources').innerHTML = sources.map(source => {
       const state = source.error ? 'Consulta indisponível nesta atualização' :
@@ -604,15 +633,17 @@ async function loadNotices() {
       return '<li>' + url(source.url, source.label) + ' · ' + esc(state) + '</li>'
     }).join('')
     availableNotices.clear()
-    $('notices-results').innerHTML = sources.flatMap(source =>
-      source.results.map(item => {
-        availableNotices.set(item.code, item)
-        return '<article class="question"><h3>' + url(item.url, item.title) + '</h3><p>' +
-          esc(item.source + ' · ' + item.status) + '</p><button type="button" data-notice="' +
-          esc(item.code) + '">' + (item.has_official_pdf ? 'Importar e publicar PDF oficial' : 'Selecionar PDF do computador') +
-          '</button><p class="notice-card-status" role="status" hidden></p></article>'
-      })
-    ).join('')
+    const rows = sources.flatMap(source => source.results.map(item => {
+      availableNotices.set(item.code, item)
+      return '<li class="notice-row"><div><h3>' + url(item.url, item.title) + '</h3><p>' + esc(item.source) +
+        '</p></div><button type="button" data-notice="' + esc(item.code) + '">' +
+        (item.has_official_pdf ? 'Publicar PDF oficial' : 'Selecionar PDF') +
+        '</button><p class="notice-card-status" role="status" hidden></p></li>'
+    })).join('')
+    if (rows !== renderedNotices) {
+      $('notices-results').innerHTML = rows
+      renderedNotices = rows
+    }
     setStatus('notices-state', running ? 'Buscando publicações nas fontes…' : attempted_at ?
       (availableNotices.size ? 'Última busca em ' : 'Nenhum concurso com inscrições abertas confirmadas. Última busca em ') +
         noticeDates.format(new Date(attempted_at)) : 'Aguardando a primeira busca.')
@@ -623,20 +654,31 @@ async function loadNotices() {
   }
 }
 
+function contestDocuments(group) {
+  const rows = group.documents.map(document => {
+    const href = '/api/editais/importados/' + encodeURIComponent(document.id)
+    return '<li class="notice-row"><div><strong>' + esc(document.label) + '</strong><p>' +
+      document.pages + ' pág.</p></div><a class="notice-download" href="' + href +
+      '" aria-label="' + esc('Baixar ' + document.label + ' de ' + group.title) + '">Baixar PDF</a></li>'
+  }).join('')
+  const list = '<ul class="notices-list contest-documents">' + rows + '</ul>'
+  return group.documents.length === 1 ? list :
+    '<details><summary>' + group.documents.length + ' documentos</summary>' + list + '</details>'
+}
+
 async function loadImportedNotices() {
   if (!account) return
   try {
-    const { items } = await api('/editais/importados')
-    $('notices-imported').innerHTML = items.map(item => '<li><a href="/api/editais/importados/' +
-      esc(item.id) + '">' + esc(item.title) + '</a> · ' + item.pages + ' pág.</li>').join('')
-    setStatus('notices-library-status', items.length ? '' : 'Nenhum edital publicado.')
+    const { contests } = await api('/concursos/disponiveis')
+    $('notices-imported').innerHTML = '<li class="competition-card"><h3>INB · Edital 01/2026</h3>' +
+      '<p>Administrador</p><a href="#estudo">Abrir estudo e simulado</a></li>' +
+      contests.map(group => '<li class="competition-card"><h3>' + esc(group.title) + '</h3>' +
+        (group.materials_url ? '<p>' + url(group.materials_url, 'Material oficial da prova prática') + '</p>' : '') +
+        contestDocuments(group) + '</li>').join('')
+    setStatus('notices-library-status')
   } catch (error) { setStatus('notices-library-status', error.message, true) }
 }
 
-$('notices-link').addEventListener('click', () => {
-  void loadImportedNotices()
-  if (account?.role === 'admin') void loadNotices()
-})
 $('notices-search').addEventListener('click', async () => {
   $('notices-search').disabled = true
   try {

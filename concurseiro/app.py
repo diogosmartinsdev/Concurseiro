@@ -378,6 +378,10 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         except (OSError, ValueError) as exc:
             raise HTTPException(502, "Não foi possível baixar o PDF oficial. Você pode selecionar o arquivo.") from exc
 
+    @app.get("/api/concursos/disponiveis")
+    def available_contests():
+        return {"contests": catalog.library()}
+
     @app.get("/api/editais/importados/{identifier}")
     def imported_notice_pdf(identifier: str):
         path = catalog.pdf_path(identifier)

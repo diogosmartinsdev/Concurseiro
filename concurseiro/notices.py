@@ -8,6 +8,7 @@ import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -418,6 +419,27 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+SEDUC_MATERIALS = "https://conhecimento.fgv.br/concursos/concursoseducsp27/ec"
+SEDUC_CODE = hashlib.sha256(SEDUC_MATERIALS.removesuffix("/ec").encode()).hexdigest()[:16]
+
+
+@lru_cache(maxsize=256)
+def document_label(path):
+    try:
+        with pymupdf.open(path, filetype="pdf") as pdf:
+            heading = simple(pdf[0].get_text()[:500])
+    except (OSError, RuntimeError):
+        return "Documento do concurso"
+    correction = re.search(r"edital de retificacao (?:n[. ]*o?[. ]*)?(\d+)", heading)
+    if correction:
+        return f"{int(correction.group(1))}ª retificação"
+    if "edital de retificacao" in heading:
+        return "Retificação do edital"
+    if "edital de abertura" in heading:
+        return "Edital de abertura"
+    return "Documento do concurso"
+
+
 class Notices:
     def __init__(self, root):
         self.root = root
@@ -489,6 +511,23 @@ class Notices:
         records = [json.loads(path.read_text(encoding="utf-8"))
                    for path in self.imports.glob("*/edital.json") if FILE_ID.fullmatch(path.parent.name)]
         return sorted(records, key=lambda row: row["imported_at"], reverse=True)
+
+    def library(self):
+        groups = {}
+        for row in self.imported():
+            code = row.get("code")
+            key = code or "manual:" + simple(row["title"])
+            group = groups.setdefault(key, {"title": row["title"], "documents": []})
+            if code == SEDUC_CODE:
+                group["materials_url"] = SEDUC_MATERIALS
+            path = self.pdf_path(row["id"])
+            if path:
+                group["documents"].append({
+                    "id": row["id"], "pages": row["pages"], "label": document_label(path),
+                })
+        for group in groups.values():
+            group["documents"].sort(key=lambda doc: doc["label"] != "Edital de abertura")
+        return [group for group in groups.values() if group["documents"]]
 
     def archive(self, temporary_pdf, temporary_dir, title, code):
         with temporary_pdf.open("rb") as stream:

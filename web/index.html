@@ -10,7 +10,7 @@
 <body>
   <header class="top"><div class="shell topline"><a class="brand" href="/">Concurseiro<span></span></a><div class="top-links">
       <a id="profile-link" href="#perfil" hidden>Meu perfil</a>
-      <a id="notices-link" href="#editais" hidden>Editais</a>
+      <a id="notices-link" href="#editais" hidden>Concursos</a>
       <a id="admin-link" href="#administracao" hidden>Administração</a>
       <button type="button" id="logout" class="top-button" hidden>Sair</button>
       <a id="suggestion-link" href="#sugestao" hidden>Enviar sugestão</a>
@@ -38,113 +38,128 @@
       </form>
     </section>
     <div id="app" hidden>
-      <header class="intro">
-        <p id="contest"></p>
-        <h1 id="role"></h1>
-        <p id="position"></p>
-      </header>
-      <div class="layout">
-        <aside aria-label="Sessões de estudo">
-          <h2>Sessões de estudo</h2>
-          <nav id="lessons"></nav>
-          <button class="navbtn mock-button" type="button" id="open-mock" aria-current="false">Simulado INB <small>60 questões · 150 pontos</small></button>
-          <details class="source"><summary>Edital e retificações</summary><div id="sources"></div></details>
-          <details id="topic-list-panel" class="source"><summary>Conteúdo programático</summary><ol id="topics"></ol></details>
-          <details class="source"><summary>Provas anteriores</summary><div id="previous"></div></details>
-        </aside>
-        <section class="lesson" aria-labelledby="lesson-title">
-          <div id="lesson"></div>
-          <section id="player-panel" class="player" aria-label="Player de estudo">
-            <div class="controls">
-              <label>Voz <select id="voices"></select></label>
-              <button class="primary" id="generate" type="button">Preparar áudio</button>
-              <a id="download" hidden>Baixar WAV</a>
-            </div>
-            <progress id="progress" aria-label="Progresso do áudio" hidden></progress>
-            <p id="notice" role="status" hidden></p>
-            <audio id="audio" controls preload="metadata" hidden></audio>
-          </section>
-          <details id="transcript-panel" class="lesson-detail"><summary id="transcript-label">Ler o roteiro</summary><div id="transcript"></div><div id="material-sources"></div></details>
-          <section class="questions" aria-labelledby="questions-title">
-            <h3 id="questions-title" tabindex="-1">Questões inéditas comentadas</h3>
-            <div id="quiz-groups" class="quiz-groups" aria-label="Disciplinas do simulado" hidden></div>
-            <div class="quiz-summary">
-              <div id="quiz-score" tabindex="-1" role="status" aria-live="polite"></div>
+      <div id="estudo">
+        <header class="intro">
+          <p id="contest"></p>
+          <h1 id="role"></h1>
+          <p id="position"></p>
+        </header>
+        <div class="layout">
+          <aside aria-label="Sessões de estudo">
+            <h2>Sessões de estudo</h2>
+            <nav id="lessons"></nav>
+            <button class="navbtn mock-button" type="button" id="open-mock" aria-current="false">Simulado INB <small>60 questões · 150 pontos</small></button>
+            <details class="source"><summary>Edital e retificações</summary><div id="sources"></div></details>
+            <details id="topic-list-panel" class="source"><summary>Conteúdo programático</summary><ol id="topics"></ol></details>
+            <details class="source"><summary>Provas anteriores</summary><div id="previous"></div></details>
+          </aside>
+          <section class="lesson" aria-labelledby="lesson-title">
+            <div id="lesson"></div>
+            <section id="player-panel" class="player" aria-label="Player de estudo">
               <div class="controls">
-                <button id="reset-quiz" type="button" hidden>Recomeçar tentativa</button>
+                <label>Voz <select id="voices"></select></label>
+                <button class="primary" id="generate" type="button">Preparar áudio</button>
+                <a id="download" hidden>Baixar WAV</a>
               </div>
-            </div>
-            <p id="quiz-range" class="quiz-range" hidden></p>
-            <div id="questions"></div>
-            <div class="quiz-footer">
-              <button id="quiz-open-full" type="button" class="primary">Abrir simulado completo</button>
-              <button type="button" id="quiz-next" class="primary" hidden></button>
-            </div>
+              <progress id="progress" aria-label="Progresso do áudio" hidden></progress>
+              <p id="notice" role="status" hidden></p>
+              <audio id="audio" controls preload="metadata" hidden></audio>
+            </section>
+            <details id="transcript-panel" class="lesson-detail"><summary id="transcript-label">Ler o roteiro</summary><div id="transcript"></div><div id="material-sources"></div></details>
+            <section class="questions" aria-labelledby="questions-title">
+              <h3 id="questions-title" tabindex="-1">Questões inéditas comentadas</h3>
+              <div id="quiz-groups" class="quiz-groups" aria-label="Disciplinas do simulado" hidden></div>
+              <div class="quiz-summary">
+                <div id="quiz-score" tabindex="-1" role="status" aria-live="polite"></div>
+                <div class="controls">
+                  <button id="reset-quiz" type="button" hidden>Recomeçar tentativa</button>
+                </div>
+              </div>
+              <p id="quiz-range" class="quiz-range" hidden></p>
+              <div id="questions"></div>
+              <div class="quiz-footer">
+                <button id="quiz-open-full" type="button" class="primary">Abrir simulado completo</button>
+                <button type="button" id="quiz-next" class="primary" hidden></button>
+              </div>
+            </section>
+            <details id="reinforcement-panel" class="lesson-detail">
+              <summary>Gerar uma revisão extra com o Ollama</summary>
+              <p>Reforço gerado a partir desta sessão, com um exemplo novo.</p>
+              <div class="controls">
+                <button id="extra" type="button">Gerar reforço</button>
+                <button id="extra-audio" type="button" hidden>Preparar áudio do reforço</button>
+              </div>
+              <p id="extra-text" class="generated" aria-live="polite"></p>
+            </details>
           </section>
-          <details id="reinforcement-panel" class="lesson-detail">
-            <summary>Gerar uma revisão extra com o Ollama</summary>
-            <p>Reforço gerado a partir desta sessão, com um exemplo novo.</p>
-            <div class="controls">
-              <button id="extra" type="button">Gerar reforço</button>
-              <button id="extra-audio" type="button" hidden>Preparar áudio do reforço</button>
-            </div>
-            <p id="extra-text" class="generated" aria-live="polite"></p>
+        </div>
+        <section class="suggestion" id="sugestao" aria-labelledby="suggestion-title">
+          <h2 id="suggestion-title">Enviar sugestão</h2>
+          <form id="suggestion-form">
+            <label for="suggestion-message">O que podemos melhorar?</label>
+            <textarea id="suggestion-message" rows="4" minlength="5" maxlength="2000" aria-describedby="suggestion-privacy" required></textarea>
+            <p id="suggestion-privacy" class="meta">Evite incluir dados pessoais ou sensíveis.</p>
+            <button id="suggestion-submit" type="submit" class="primary">Enviar</button>
+            <p id="suggestion-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+        <section id="perfil" class="suggestion" aria-labelledby="profile-title">
+          <h2 id="profile-title">Meu perfil</h2>
+          <dl class="account-data">
+            <div><dt>Nome</dt><dd id="profile-name"></dd></div>
+            <div><dt>E-mail</dt><dd id="profile-email"></dd></div>
+            <div><dt>Perfil</dt><dd id="profile-role"></dd></div>
+          </dl>
+          <div class="controls">
+            <button id="export-account" type="button">Baixar meus dados</button>
+            <button id="import-progress" type="button" hidden>Importar progresso anterior deste navegador</button>
+          </div>
+          <p id="profile-status" role="status" hidden></p>
+          <details id="delete-account-panel" class="lesson-detail" hidden>
+            <summary>Excluir minha conta</summary>
+            <form id="delete-account-form" class="account-form">
+              <label>Confirme sua senha <input id="delete-password" type="password" autocomplete="current-password" maxlength="128" required></label>
+              <button type="submit" id="delete-account-button">Excluir conta</button>
+            </form>
           </details>
         </section>
+        <section id="administracao" class="suggestion" aria-labelledby="admin-title" hidden>
+          <h2 id="admin-title">Administração</h2>
+          <p><a href="#editais">Procurar editais nas fontes</a></p>
+          <div class="controls"><h3>Sugestões dos alunos</h3><button type="button" id="admin-refresh">Atualizar lista</button></div>
+          <p id="admin-status" role="status" hidden></p>
+          <div id="admin-suggestions"></div>
+        </section>
       </div>
-      <section class="suggestion" id="sugestao" aria-labelledby="suggestion-title">
-        <h2 id="suggestion-title">Enviar sugestão</h2>
-        <form id="suggestion-form">
-          <label for="suggestion-message">O que podemos melhorar?</label>
-          <textarea id="suggestion-message" rows="4" minlength="5" maxlength="2000" aria-describedby="suggestion-privacy" required></textarea>
-          <p id="suggestion-privacy" class="meta">Evite incluir dados pessoais ou sensíveis.</p>
-          <button id="suggestion-submit" type="submit" class="primary">Enviar</button>
-          <p id="suggestion-status" role="status" aria-live="polite" hidden></p>
-        </form>
-      </section>
-      <section id="perfil" class="suggestion" aria-labelledby="profile-title">
-        <h2 id="profile-title">Meu perfil</h2>
-        <dl class="account-data">
-          <div><dt>Nome</dt><dd id="profile-name"></dd></div>
-          <div><dt>E-mail</dt><dd id="profile-email"></dd></div>
-          <div><dt>Perfil</dt><dd id="profile-role"></dd></div>
-        </dl>
-        <div class="controls">
-          <button id="export-account" type="button">Baixar meus dados</button>
-          <button id="import-progress" type="button" hidden>Importar progresso anterior deste navegador</button>
-        </div>
-        <p id="profile-status" role="status" hidden></p>
-        <details id="delete-account-panel" class="lesson-detail" hidden>
-          <summary>Excluir minha conta</summary>
-          <form id="delete-account-form" class="account-form">
-            <label>Confirme sua senha <input id="delete-password" type="password" autocomplete="current-password" maxlength="128" required></label>
-            <button type="submit" id="delete-account-button">Excluir conta</button>
-          </form>
-        </details>
-      </section>
-      <section id="editais" class="suggestion" aria-labelledby="notices-heading">
-        <h2 id="notices-heading">Editais de concursos</h2>
-        <div id="notices-library-status" role="status" hidden></div>
-        <ul id="notices-imported"></ul>
-        <div id="notices-discovery" hidden>
-          <div class="controls"><h3>Buscar nas fontes</h3>
-            <button type="button" id="notices-search">Buscar editais agora</button>
-            <button type="button" id="notice-import-direct">Importar PDF do computador</button>
+      <section id="editais" class="notices-page" aria-labelledby="notices-heading" hidden>
+        <header class="notices-header">
+          <div>
+            <a class="notices-back" href="#estudo">← Voltar aos estudos</a>
+            <h1 id="notices-heading" tabindex="-1">Concursos</h1>
           </div>
-        <p id="notices-state" role="status">Carregando fontes…</p>
-        <details>
-          <summary>Fontes consultadas</summary>
-          <ul id="notices-sources"></ul>
-        </details>
-          <div id="notices-results"></div>
+          <button type="button" id="notice-import-direct" hidden>Importar PDF do computador</button>
+        </header>
+        <div class="notices-layout">
+          <section id="notices-discovery" class="notices-panel" aria-labelledby="discovery-title" hidden>
+            <header class="notices-panel-header">
+              <h2 id="discovery-title">Inscrições abertas</h2>
+              <button class="primary" type="button" id="notices-search">Buscar agora</button>
+            </header>
+            <div class="notices-meta">
+              <p id="notices-state" role="status">Carregando fontes…</p>
+              <details>
+                <summary>Fontes consultadas</summary>
+                <ul id="notices-sources"></ul>
+              </details>
+            </div>
+            <ul id="notices-results" class="notices-list"></ul>
+          </section>
+          <section class="notices-panel notices-library" aria-labelledby="library-title">
+            <header class="notices-panel-header"><h2 id="library-title">Concursos disponíveis</h2></header>
+            <p id="notices-library-status" class="notices-empty" role="status" hidden></p>
+            <ul id="notices-imported" class="notices-list"></ul>
+          </section>
         </div>
-      </section>
-      <section id="administracao" class="suggestion" aria-labelledby="admin-title" hidden>
-        <h2 id="admin-title">Administração</h2>
-        <p><a href="#notices-discovery">Procurar editais nas fontes</a></p>
-        <div class="controls"><h3>Sugestões dos alunos</h3><button type="button" id="admin-refresh">Atualizar lista</button></div>
-        <p id="admin-status" role="status" hidden></p>
-        <div id="admin-suggestions"></div>
       </section>
     </div>
   </main>
