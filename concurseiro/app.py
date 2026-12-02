@@ -325,7 +325,8 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
     @app.get("/api/editais")
     def list_notices(req: Request):
         accounts.require_admin(req)
-        return {**catalog.search_state(), "running": catalog.search_lock.locked() or (
+        return {"attempted_at": catalog.search_state()["attempted_at"], "sources": catalog.open_sources(),
+                "running": catalog.search_lock.locked() or (
             scan_task is not None and not scan_task.done()
         )}
 
@@ -348,8 +349,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         title = " ".join(title.split())
         if len(title) < 2 or not title.isprintable():
             raise HTTPException(422, "Informe o nome do concurso.")
-        if code and not any(row["code"] == code for source in catalog.search_state()["sources"]
-                            for row in source["results"]):
+        if code and catalog.open_contest(code) is None:
             raise HTTPException(404, "Atualize a lista ou importe o PDF sem vincular uma descoberta.")
         if req.headers.get("content-type") != "application/pdf":
             raise HTTPException(415, "Envie um arquivo PDF.")
@@ -366,6 +366,17 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
                 return await run_in_threadpool(catalog.archive, temporary, folder, title, code)
             except ValueError as exc:
                 raise HTTPException(422, str(exc)) from exc
+
+    @app.post("/api/admin/editais/{code}/importar-pdf", status_code=201)
+    def download_notice(req: Request, code: str):
+        accounts.require_admin(req)
+        contest = catalog.open_contest(code)
+        if contest is None:
+            raise HTTPException(404, "Este concurso não consta na lista atual de inscrições abertas.")
+        try:
+            return catalog.download_pdf(contest)
+        except (OSError, ValueError) as exc:
+            raise HTTPException(502, "Não foi possível baixar o PDF oficial. Você pode selecionar o arquivo.") from exc
 
     @app.get("/api/editais/importados/{identifier}")
     def imported_notice_pdf(identifier: str):

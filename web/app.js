@@ -608,12 +608,13 @@ async function loadNotices() {
       source.results.map(item => {
         availableNotices.set(item.code, item)
         return '<article class="question"><h3>' + url(item.url, item.title) + '</h3><p>' +
-          esc(item.source + ' · ' + item.status + (source.error ? ' · resultado da última consulta bem-sucedida' : '')) +
-          '</p><button type="button" data-notice="' + esc(item.code) + '">Importar PDF</button></article>'
+          esc(item.source + ' · ' + item.status) + '</p><button type="button" data-notice="' +
+          esc(item.code) + '">' + (item.has_official_pdf ? 'Importar e publicar PDF oficial' : 'Selecionar PDF do computador') +
+          '</button><p class="notice-card-status" role="status" hidden></p></article>'
       })
     ).join('')
     setStatus('notices-state', running ? 'Buscando publicações nas fontes…' : attempted_at ?
-      (availableNotices.size ? 'Última busca em ' : 'Nenhum resultado nas fontes que responderam. Última busca em ') +
+      (availableNotices.size ? 'Última busca em ' : 'Nenhum concurso com inscrições abertas confirmadas. Última busca em ') +
         noticeDates.format(new Date(attempted_at)) : 'Aguardando a primeira busca.')
     noticesTimer = setTimeout(loadNotices, running || !attempted_at ? 2000 : 60000)
   } catch (error) {
@@ -666,10 +667,27 @@ function openNoticeImport(item) {
 }
 
 $('notice-import-direct').addEventListener('click', () => openNoticeImport())
-$('notices-results').addEventListener('click', event => {
+$('notices-results').addEventListener('click', async event => {
   const button = event.target.closest('[data-notice]')
   const item = button && availableNotices.get(button.dataset.notice)
-  if (item) openNoticeImport(item)
+  if (!item || account?.role !== 'admin') return
+  if (!item.has_official_pdf) {
+    openNoticeImport(item)
+    return
+  }
+  const status = button.parentElement.querySelector('.notice-card-status')
+  status.hidden = false
+  status.textContent = 'Baixando e publicando o PDF oficial…'
+  button.disabled = true
+  try {
+    const { already_imported } = await api('/admin/editais/' + encodeURIComponent(item.code) + '/importar-pdf', {})
+    status.textContent = already_imported ? 'Este PDF já está disponível aos alunos.' : 'Edital publicado para os alunos.'
+    await loadImportedNotices()
+  } catch (error) {
+    status.textContent = error.message
+    openNoticeImport(item)
+    setStatus('notice-upload-status', error.message, true)
+  } finally { button.disabled = false }
 })
 noticeCancel.addEventListener('click', () => noticeDialog.close())
 $('notice-confirm').addEventListener('click', () => noticeDialog.close())
