@@ -213,6 +213,21 @@ class Question(BaseModel):
 class QuestionBatch(BaseModel):
     questions: list[Question] = Field(min_length=1, max_length=6)
 
+    @classmethod
+    def from_reply(cls, content):
+        payload = json.loads(content)
+        items = payload.get("questions") if isinstance(payload, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("Lista de questões ausente")
+        valid = []
+        for item in items[:6]:
+            try:
+                valid.append(Question.model_validate(item))
+            except ValidationError as exc:
+                LOG.info("Questão descartada pelo formato: %s",
+                         ", ".join(error["type"] for error in exc.errors()))
+        return cls(questions=valid)
+
 
 def ollama_http_error(status, detail):
     reason = simple(detail) if isinstance(detail, str) else ""
@@ -252,7 +267,7 @@ def ollama(schema, instructions, data):
             {"role": "user", "content": instructions + "\n\nReferência delimitada:\n" + data},
         ],
         "options": {"temperature": 0.15, "num_ctx": 8192,
-                    "num_predict": 1300 if schema is QuestionBatch else 2500},
+                    "num_predict": 1850 if schema is QuestionBatch else 2500},
     }).encode()
     req = request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
@@ -274,8 +289,13 @@ def ollama(schema, instructions, data):
     if isinstance(reply, dict) and reply.get("error"):
         raise ollama_http_error(500, reply["error"])
     try:
-        return schema.model_validate_json(reply["message"]["content"])
-    except (ValidationError, KeyError, TypeError) as exc:
+        content = reply["message"]["content"]
+        if schema is QuestionBatch:
+            return QuestionBatch.from_reply(content)
+        return schema.model_validate_json(content)
+    except (ValueError, KeyError, TypeError) as exc:
+        if isinstance(reply, dict) and reply.get("done_reason") == "length":
+            raise GenerationError("A resposta do Ollama foi cortada no limite de geração.") from exc
         raise GenerationError("O Ollama devolveu material incompleto.") from exc
 
 
@@ -341,7 +361,7 @@ def development(part, file, stop, report):
             "Crie uma aula curta e original com explicação, exemplo e síntese. Evite listas de leis sem fonte.",
             part["title"] + "\n" + part["text"])
         if any(not 15 <= len(paragraph.strip()) <= 1600 for paragraph in draft.paragraphs):
-            raise GenerationError("A explicação gerada está incompleta.")
+            raise GenerationError(f"{part['title']}: a explicação gerada está incompleta. Tente gerar novamente.")
         questions = []
 
     def save_checkpoint():
@@ -352,20 +372,28 @@ def development(part, file, stop, report):
     if not checkpoint.is_file():
         save_checkpoint()
     used = {simple(question.prompt) for question in questions}
+    topics = [topic.strip() for topic in re.split(r"(?<=[.;])\s+", part["text"]) if topic.strip()]
+    topics = topics or [part["title"]]
     attempts_without_progress = 0
     while len(questions) < part["count"]:
         if stop.is_set():
             return
-        count = min(2, part["count"] - len(questions))
+        count = min(1 if attempts_without_progress else 2, part["count"] - len(questions))
         report("questions", len(questions))
-        previous = "\n".join(item.prompt for item in questions)
+        first = len(questions) * len(topics) // part["count"] + attempts_without_progress
+        focus = "\n".join(f"- {topics[(first + i) % len(topics)]}" for i in range(min(count, len(topics))))
+        previous = "\n".join(item.prompt for item in questions[-4:])
         try:
             batch = ollama(QuestionBatch, (
-                f"Crie exatamente {count} questões inéditas sobre a referência com cinco alternativas "
-                "plausíveis, apenas uma correta, índices de 0 a 4 e uma explicação da resposta. "
-                "Varie a posição da alternativa correta. Não repita estas perguntas já geradas:\n" + previous
-            ), part["title"] + "\n" + part["text"])
-        except GenerationError:
+                f"Crie exatamente {count} questões inéditas sobre os tópicos destacados. "
+                "Use enunciado claro, cinco alternativas curtas e diferentes e uma única correta. "
+                "Em answer, use 0 para a primeira alternativa e 4 para a última. "
+                "Explique em uma ou duas frases por que a resposta é correta. "
+                "Varie a situação e a posição da correta. Evite reformular estas questões anteriores:\n"
+                + previous
+            ), f"{part['title']}\nTópicos para este lote:\n{focus}\n\nPrograma da aula:\n{part['text']}")
+        except GenerationError as exc:
+            LOG.info("Lote de questões precisa ser refeito: %s", exc)
             attempts_without_progress += 1
         else:
             available = []
@@ -380,8 +408,12 @@ def development(part, file, stop, report):
             if available:
                 save_checkpoint()
             attempts_without_progress = 0 if available else attempts_without_progress + 1
-        if attempts_without_progress >= 3:
-            raise GenerationError("O conjunto de questões gerado está incompleto ou repetido.")
+        if attempts_without_progress >= 4:
+            raise GenerationError(
+                f"{part['title']}: o Ollama não completou as questões após as tentativas automáticas. "
+                f"{len(questions)} de {part['count']} questões salvas. "
+                "O administrador pode retomar deste ponto em «Tentar gerar novamente»."
+            )
     report("saving", len(questions))
     write_json(file, {**draft.model_dump(), "questions": [item.model_dump() for item in questions]})
     checkpoint.unlink(missing_ok=True)
@@ -477,9 +509,13 @@ class StudyQueue:
             self.save_state(path, {**state, "state": "blocked", "message": str(exc)})
         except OllamaUnavailable as exc:
             self.save_state(path, {**state, "state": "waiting", "message": str(exc)})
-        except (GenerationError, ValidationError):
-            self.save_state(path, {**state, "state": "failed", "message": "A geração devolveu conteúdo incompleto. Tente novamente."})
-            LOG.warning("Ollama retornou material inválido para %s", identifier)
+        except GenerationError as exc:
+            self.save_state(path, {**state, "state": "failed", "message": str(exc)})
+            LOG.warning("Falha de geração no edital %s: %s", identifier, exc)
+        except ValidationError:
+            self.save_state(path, {**state, "state": "failed",
+                                   "message": "O rascunho salvo tem um formato inválido. A geração foi interrompida."})
+            LOG.warning("Rascunho inválido para o edital %s", identifier)
         except Exception:
             LOG.exception("Falha ao processar o edital %s", identifier)
             self.save_state(path, {**state, "state": "failed", "message": "Não foi possível preparar este edital."})
