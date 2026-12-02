@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from threading import Event, Lock
 from urllib import request
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 
 import pymupdf
 from pydantic import BaseModel, Field, ValidationError, model_validator
@@ -30,6 +30,10 @@ class ForReview(Exception):
 
 
 class OllamaUnavailable(Exception):
+    pass
+
+
+class OllamaActionRequired(OllamaUnavailable):
     pass
 
 
@@ -210,6 +214,30 @@ class QuestionBatch(BaseModel):
     questions: list[Question] = Field(min_length=1, max_length=6)
 
 
+def ollama_http_error(status, detail):
+    reason = simple(detail) if isinstance(detail, str) else ""
+    if status == 402 or any(marker in reason for marker in (
+        "insufficient credits", "out of credits", "credit balance is zero", "quota exceeded",
+        "usage limit reached", "usage limit exceeded", "reached your usage limit",
+        "insufficient_quota", "monthly limit", "weekly limit", "session limit",
+    )):
+        return OllamaActionRequired(
+            "Ollama Cloud atingiu o limite de uso ou está sem créditos. "
+            "Confira a conta do Ollama. Depois de liberar o acesso, o administrador pode retomar a geração."
+        )
+    if status in {401, 403}:
+        return OllamaActionRequired(
+            "O Ollama recusou o acesso. Confira a autenticação do serviço e tente gerar novamente."
+        )
+    if status == 429:
+        return OllamaUnavailable("O Ollama limitou temporariamente os pedidos. A fila tentará novamente.")
+    if status == 404:
+        return OllamaUnavailable(f"O Ollama está aberto, mas o modelo {MODEL} não foi encontrado.")
+    if status in {502, 503, 504}:
+        return OllamaUnavailable("O Ollama está ocupado ou indisponível no momento. A fila tentará novamente.")
+    return OllamaUnavailable("O Ollama retornou um erro durante esta etapa. A fila tentará novamente com o progresso salvo.")
+
+
 def ollama(schema, instructions, data):
     body = json.dumps({
         "model": MODEL, "stream": False, "format": schema.model_json_schema(),
@@ -229,14 +257,25 @@ def ollama(schema, instructions, data):
     req = request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
         with request.build_opener(request.ProxyHandler({})).open(req, timeout=180) as response:
-            message = json.load(response)["message"]["content"]
-    except (OSError, KeyError, ValueError) as exc:
+            reply = json.load(response)
+    except HTTPError as exc:
+        with exc:
+            try:
+                details = json.loads(exc.read(8192))
+            except (ValueError, OSError):
+                details = {}
+        raise ollama_http_error(exc.code, details.get("error") if isinstance(details, dict) else None) from exc
+    except (OSError, ValueError) as exc:
         if isinstance(exc, TimeoutError) or isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError):
             raise OllamaUnavailable("O Ollama levou mais de três minutos nesta etapa. A fila tentará novamente com o progresso salvo.") from exc
-        raise OllamaUnavailable("Confirme se o Ollama está aberto e se o modelo qwen3:4b-instruct foi instalado.") from exc
+        if isinstance(exc, OSError):
+            raise OllamaUnavailable("O Concurseiro não conseguiu conectar ao Ollama. Abra o Ollama no computador que roda o Concurseiro.") from exc
+        raise GenerationError("O Ollama retornou uma resposta que não pôde ser lida.") from exc
+    if isinstance(reply, dict) and reply.get("error"):
+        raise ollama_http_error(500, reply["error"])
     try:
-        return schema.model_validate_json(message)
-    except ValidationError as exc:
+        return schema.model_validate_json(reply["message"]["content"])
+    except (ValidationError, KeyError, TypeError) as exc:
         raise GenerationError("O Ollama devolveu material incompleto.") from exc
 
 
@@ -384,9 +423,9 @@ class StudyQueue:
             if self.stop.is_set() or identifier in self.active:
                 return
             state = self.state(identifier)
-            if state["state"] in {"ready", "review", "skipped"} or (state["state"] == "failed" and not retry):
+            if state["state"] in {"ready", "review", "skipped"} or (state["state"] in {"failed", "blocked"} and not retry):
                 return
-            if state["state"] in {"running", "failed"}:
+            if state["state"] in {"running", "failed", "blocked"}:
                 state = {**state, "state": "queued", "message": None}
                 state.pop("progress", None)
                 self.save_state(self.state_path(identifier), state)
@@ -434,6 +473,8 @@ class StudyQueue:
             self.save_state(path, {**state, "state": "ready"})
         except ForReview as exc:
             self.save_state(path, {**state, "state": "review", "message": str(exc)})
+        except OllamaActionRequired as exc:
+            self.save_state(path, {**state, "state": "blocked", "message": str(exc)})
         except OllamaUnavailable as exc:
             self.save_state(path, {**state, "state": "waiting", "message": str(exc)})
         except (GenerationError, ValidationError):

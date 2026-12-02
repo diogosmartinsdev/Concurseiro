@@ -808,12 +808,13 @@ function renderStudyProgress(data) {
     queued: 'Na fila de preparação',
     running: total ? 'Gerando material · ' + done + ' de ' + total + ' aulas prontas' : 'Identificando os cargos e as disciplinas…',
     waiting: 'Geração em espera · ' + (data.message || 'Aguardando o Ollama.'),
+    blocked: 'Geração pausada · ' + (data.message || 'Confira o acesso ao Ollama.'),
     failed: data.message || 'A geração foi interrompida.',
     review: data.message,
     skipped: 'Este documento é uma retificação.',
     ready: total ? 'Material pronto · ' + done + ' de ' + total + ' aulas' : 'Material gerado por IA para estudo.',
   }
-  setStatus('study-state', summary[data.state] || 'Preparando material…', data.state === 'failed')
+  setStatus('study-state', summary[data.state] || 'Preparando material…', ['blocked', 'failed'].includes(data.state))
   const bar = $('study-progress-bar')
   bar.hidden = !total && !working
   if (total) {
@@ -846,7 +847,7 @@ async function loadStudyState(identifier) {
     const changed = !studyState || studyState.done !== data.done || studyState.total !== data.total
     studyState = data
     renderStudyProgress(data)
-    $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'failed'].includes(data.state)
+    $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'blocked', 'failed'].includes(data.state)
     $('study-role-controls').hidden = !data.roles.length
     if (data.roles.length && !studyRole) {
       $('study-cargo').innerHTML = data.roles.map(role =>
@@ -855,7 +856,7 @@ async function loadStudyState(identifier) {
       $('study-cargo').value = data.roles.some(role => role.id === selected) ? selected : data.roles[0].id
     }
     if (data.roles.length && (changed || !studyRole)) await loadStudyRole()
-    if (currentStudy === identifier && ['queued', 'running', 'waiting'].includes(data.state)) {
+    if (currentStudy === identifier && ['queued', 'running', 'waiting', 'blocked'].includes(data.state)) {
       studyTimer = setTimeout(() => void loadStudyState(identifier), 5000)
     }
   } catch (error) {
