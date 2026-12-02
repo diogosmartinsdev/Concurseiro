@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from threading import Event, Lock
 from urllib import request
+from urllib.error import URLError
 
 import pymupdf
 from pydantic import BaseModel, Field, ValidationError, model_validator
@@ -222,13 +223,16 @@ def ollama(schema, instructions, data):
             )},
             {"role": "user", "content": instructions + "\n\nReferência delimitada:\n" + data},
         ],
-        "options": {"temperature": 0.15, "num_ctx": 8192, "num_predict": 2500},
+        "options": {"temperature": 0.15, "num_ctx": 8192,
+                    "num_predict": 1300 if schema is QuestionBatch else 2500},
     }).encode()
     req = request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
-        with request.build_opener(request.ProxyHandler({})).open(req, timeout=110) as response:
+        with request.build_opener(request.ProxyHandler({})).open(req, timeout=180) as response:
             message = json.load(response)["message"]["content"]
     except (OSError, KeyError, ValueError) as exc:
+        if isinstance(exc, TimeoutError) or isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError):
+            raise OllamaUnavailable("O Ollama levou mais de três minutos nesta etapa. A fila tentará novamente com o progresso salvo.") from exc
         raise OllamaUnavailable("Confirme se o Ollama está aberto e se o modelo qwen3:4b-instruct foi instalado.") from exc
     try:
         return schema.model_validate_json(message)
@@ -287,19 +291,33 @@ def extract_plan(path):
 def development(part, file, stop, report):
     if file.is_file():
         return
-    report("writing")
-    draft = ollama(LessonDraft,
-        "Crie uma aula curta e original com explicação, exemplo e síntese. Evite listas de leis sem fonte.",
-        part["title"] + "\n" + part["text"])
-    if any(not 15 <= len(paragraph.strip()) <= 1600 for paragraph in draft.paragraphs):
-        raise GenerationError("A explicação gerada está incompleta.")
-    questions = []
-    used = set()
+    checkpoint = file.with_suffix(".rascunho.json")
+    if checkpoint.is_file():
+        partial = json.loads(checkpoint.read_text(encoding="utf-8"))
+        draft = LessonDraft.model_validate(partial["draft"])
+        questions = [Question.model_validate(question) for question in partial["questions"]]
+    else:
+        report("writing")
+        draft = ollama(LessonDraft,
+            "Crie uma aula curta e original com explicação, exemplo e síntese. Evite listas de leis sem fonte.",
+            part["title"] + "\n" + part["text"])
+        if any(not 15 <= len(paragraph.strip()) <= 1600 for paragraph in draft.paragraphs):
+            raise GenerationError("A explicação gerada está incompleta.")
+        questions = []
+
+    def save_checkpoint():
+        write_json(checkpoint, {
+            "draft": draft.model_dump(), "questions": [item.model_dump() for item in questions],
+        })
+
+    if not checkpoint.is_file():
+        save_checkpoint()
+    used = {simple(question.prompt) for question in questions}
     attempts_without_progress = 0
     while len(questions) < part["count"]:
         if stop.is_set():
             return
-        count = min(5, part["count"] - len(questions))
+        count = min(2, part["count"] - len(questions))
         report("questions", len(questions))
         previous = "\n".join(item.prompt for item in questions)
         try:
@@ -320,11 +338,14 @@ def development(part, file, stop, report):
                 if len(available) == count:
                     break
             questions.extend(available)
+            if available:
+                save_checkpoint()
             attempts_without_progress = 0 if available else attempts_without_progress + 1
         if attempts_without_progress >= 3:
             raise GenerationError("O conjunto de questões gerado está incompleto ou repetido.")
     report("saving", len(questions))
     write_json(file, {**draft.model_dump(), "questions": [item.model_dump() for item in questions]})
+    checkpoint.unlink(missing_ok=True)
 
 
 class StudyQueue:
