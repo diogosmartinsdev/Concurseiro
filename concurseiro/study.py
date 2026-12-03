@@ -210,6 +210,30 @@ class Question(BaseModel):
         return self
 
 
+# Exercício original vinculado à seção de Informática do edital Banescor.
+# O ID deriva do texto da seção, da quantidade e da versão do gerador.
+REVIEWED_QUESTIONS = {
+    "99ab7646af9bd0d421fa564f": Question(
+        prompt=(
+            "Uma seguradora quer que uma compra, depois de recebida no estoque, fique disponível "
+            "ao setor financeiro sem recadastro manual. Qual característica de um ERP atende a esse objetivo?"
+        ),
+        options=[
+            "Manter planilhas independentes para cada departamento",
+            "Limitar o sistema ao cadastro de clientes",
+            "Integrar processos e dados de compras, estoque e financeiro",
+            "Substituir todos os controles por mensagens de e-mail",
+            "Armazenar documentos sem relacioná-los às transações",
+        ],
+        answer=2,
+        explanation=(
+            "O ERP integra processos e dados de áreas diferentes. Assim, o registro do recebimento "
+            "pode alimentar o fluxo financeiro e reduzir retrabalho, conforme a configuração do sistema."
+        ),
+    ),
+}
+
+
 class QuestionBatch(BaseModel):
     questions: list[Question] = Field(min_length=1, max_length=6)
 
@@ -382,8 +406,14 @@ def development(part, file, stop, report):
     while len(questions) < part["count"]:
         if stop.is_set():
             return
-        count = min(1 if attempts_without_progress else 2, part["count"] - len(questions))
+        remaining = part["count"] - len(questions)
         report("questions", len(questions))
+        reviewed = REVIEWED_QUESTIONS.get(part["id"])
+        if remaining == 1 and reviewed and simple(reviewed.prompt) not in used:
+            questions.append(reviewed)
+            save_checkpoint()
+            break
+        count = min(1 if attempts_without_progress else 2, remaining)
         first = len(questions) * len(topics) // part["count"] + attempts_without_progress
         focus = "\n".join(f"- {topics[(first + i) % len(topics)]}" for i in range(min(count, len(topics))))
         previous = "\n".join(item.prompt for item in questions[-4:])
@@ -495,18 +525,30 @@ class StudyQueue:
             unique = {part["id"]: part for role in plan["roles"] for section in role["sections"] for part in section["parts"]}
             state.update(done=sum(self.material_path(part).is_file() for part in unique),
                          total=len(unique), plan=plan)
+            pending = []
             for identifier_part, part in unique.items():
                 if self.stop.is_set():
                     return
                 target = self.material_path(identifier_part)
                 if not target.is_file():
-                    development(part, target, self.stop, lambda stage, done=0: report(stage, part, done))
+                    try:
+                        development(part, target, self.stop, lambda stage, done=0: report(stage, part, done))
+                    except GenerationError as exc:
+                        pending.append(str(exc))
+                        LOG.warning("Aula pendente no edital %s: %s", identifier, exc)
+                        continue
                     if not target.is_file():
                         return
                     state["done"] += 1
                     state.pop("progress", None)
                     self.save_state(path, state)
-            self.save_state(path, {**state, "state": "ready"})
+            if pending:
+                count = len(pending)
+                message = pending[0] if count == 1 else f"{count} aulas pendentes. {pending[0]}"
+                state.pop("progress", None)
+                self.save_state(path, {**state, "state": "failed", "message": message})
+            else:
+                self.save_state(path, {**state, "state": "ready"})
         except ForReview as exc:
             self.save_state(path, {**state, "state": "review", "message": str(exc)})
         except OllamaActionRequired as exc:
