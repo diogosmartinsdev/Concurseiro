@@ -1,0 +1,108 @@
+{
+  "98eae4c40aaf889fe0b74aa0": {
+    "paragraphs": [
+      "Atender bem começa por entender a necessidade do cliente e confirmar o problema em linguagem clara. Perguntas abertas revelam prioridades. Perguntas de confirmação verificam dados e evitam interpretações erradas. No atendimento presencial ou digital, registre o que foi combinado e informe o canal e o prazo de acompanhamento.",
+      "Em uma venda consultiva, o diagnóstico antecede a oferta. Compare finalidade, custos, condições, riscos e acesso ao produto com as necessidades informadas. Por exemplo, se uma cliente precisa pagar uma despesa na próxima semana, explique quando o recurso estará disponível antes de discutir uma alternativa de prazo longo. Use exemplos simples de educação financeira para que a cliente possa comparar opções.",
+      "A negociação envolve preparação, troca de informações, propostas e fechamento. Defina o objetivo, identifique interesses das partes e verifique quais condições podem ser ajustadas. Se o cliente pede desconto, esclareça se o problema é o custo total ou o desembolso mensal. Confirme por escrito os compromissos assumidos e faça o pós-venda para verificar se a solução funcionou.",
+      "Em uma reclamação, acolha o relato, registre protocolo e fatos, encaminhe ao responsável e acompanhe a solução. Inclusão envolve oferecer formas acessíveis de comunicação e atendimento. Se o canal digital não atende à necessidade de uma pessoa, informe uma alternativa adequada e trate os dados do atendimento com cuidado.",
+      "O CRM organiza histórico, oportunidades e interações. Use os registros para manter continuidade entre canais, acompanhar pendências e identificar melhorias. Prospecção busca novos clientes. Fidelização e retenção dependem da experiência ao longo do relacionamento. No marketing digital, alinhe as mensagens ao que será entregue e avalie satisfação e resolução, além de conversões."
+    ],
+    "recap": "Para a prova, organize o atendimento em diagnóstico, proposta clara, registro do acordo e acompanhamento. Adequação ao perfil, transparência e acessibilidade orientam cada etapa.",
+    "questions": [
+      {
+        "prompt": "Uma cliente quer guardar dinheiro para uma despesa daqui a dez dias. O atendente tem cinco opções de investimento. Qual deve ser o primeiro passo?",
+        "options": [
+          "Oferecer o produto com maior remuneração comercial",
+          "Confirmar a finalidade e verificar quando o dinheiro precisa estar disponível",
+          "Priorizar o investimento com a maior taxa anunciada",
+          "Escolher o produto com prazo mais longo",
+          "Pedir a assinatura e depois explicar o resgate"
+        ],
+        "answer": 1,
+        "explanation": "A data da despesa define a necessidade de acesso ao dinheiro. O diagnóstico orienta a análise de liquidez e a escolha de produtos compatíveis."
+      },
+      {
+        "prompt": "Em uma negociação, o cliente pede redução da tarifa. Antes de fazer uma contraproposta, qual atitude ajuda a identificar o interesse que motivou o pedido?",
+        "options": [
+          "Repetir a tabela de preços sem fazer perguntas",
+          "Prometer desconto antes de avaliar a política",
+          "Encerrar o atendimento e aguardar nova solicitação",
+          "Perguntar quais serviços usa e se a preocupação é a tarifa mensal ou o custo total",
+          "Oferecer serviços adicionais sem falar em valores"
+        ],
+        "answer": 3,
+        "explanation": "A pergunta separa a posição apresentada do interesse que motivou o pedido. Isso permite formular opções adequadas ao uso e ao orçamento."
+      },
+      {
+        "prompt": "Uma reclamação de cobrança é recebida no chat, mas depende de análise de outro setor. Qual procedimento preserva a qualidade do atendimento?",
+        "options": [
+          "Registrar o caso, informar o protocolo e combinar o retorno",
+          "Pedir que o cliente volte a explicar tudo em outro canal",
+          "Encerrar o caso como resolvido após encaminhá-lo",
+          "Prometer estorno antes da análise",
+          "Guardar só o nome da pessoa e descartar os fatos"
+        ],
+        "answer": 0,
+        "explanation": "O registro e o retorno dão rastreabilidade à reclamação e permitem acompanhar a solução entre equipes."
+      },
+      {
+        "prompt": "Um cliente começou o atendimento na agência e continua pelo telefone. Qual uso do CRM ajuda a evitar retrabalho?",
+        "options": [
+          "Criar cadastros independentes a cada contato",
+          "Registrar somente o valor de vendas concluídas",
+          "Recuperar o histórico autorizado e dar continuidade às pendências registradas",
+          "Apagar os registros depois de cada ligação",
+          "Usar o histórico para dispensar a confirmação de dados do atendimento"
+        ],
+        "answer": 2,
+        "explanation": "O CRM permite continuidade entre canais e acompanha pendências. O acesso aos registros obedece às regras de proteção dos dados e verificação do cliente."
+      },
+      {
+        "prompt": "O banco lançou uma campanha digital e quer verificar se a experiência após a contratação melhorou. Qual indicador é mais diretamente ligado ao objetivo?",
+        "options": [
+          "Quantidade de anúncios publicados",
+          "Número de impressões da campanha",
+          "Total de cliques nas imagens",
+          "Tamanho da base de contatos",
+          "Satisfação com o pós-venda e resolução das solicitações"
+        ],
+        "answer": 4,
+        "explanation": "Satisfação e resolução observam o que aconteceu depois da contratação. Alcance e cliques medem etapas diferentes da experiência."
+      }
+    ]
+  },
+  "b073efac3ee3d474aa554a66": {
+    "paragraphs": [
+      "A Circular Susep nº 638/2021, indicada no edital, disciplina requisitos de segurança cibernética para seguradoras, entidades abertas de previdência complementar, sociedades de capitalização e resseguradores locais. O objetivo é reduzir riscos e preparar a organização para responder a incidentes compatíveis com a natureza e a complexidade de suas operações.",
+      "A política de segurança cibernética estabelece diretrizes para proteger os dados e os sistemas. Relacione cada propriedade a um efeito: confidencialidade protege contra acesso indevido, integridade protege contra alteração indevida e disponibilidade mantém a informação acessível quando necessária. Um controle pode apoiar mais de uma propriedade.",
+      "O plano de ação e de resposta a incidentes transforma a política em procedimentos e responsabilidades. Considere a interrupção de um sistema que recebe solicitações de segurados. A equipe precisa registrar o incidente, avaliar o impacto, acionar os responsáveis, recuperar o serviço e comunicar as partes afetadas quando cabível. Exercícios e testes permitem verificar se esses procedimentos funcionam e identificar melhorias."
+    ],
+    "recap": "Revise o alcance da Circular, a diferença entre política e plano de resposta e o papel do registro, dos testes, da recuperação e da comunicação. Fonte de estudo: Circular Susep nº 638/2021, publicada no Diário Oficial da União de 3 de agosto de 2021.",
+    "questions": [
+      {
+        "prompt": "Qual alternativa reúne entidades abrangidas pela Circular Susep nº 638/2021 conforme o edital?",
+        "options": [
+          "Apenas bancos comerciais e cooperativas de crédito",
+          "Apenas operadoras de planos de saúde",
+          "Seguradoras, entidades abertas de previdência complementar, sociedades de capitalização e resseguradores locais",
+          "Somente entidades fechadas de previdência complementar",
+          "Somente corretoras de valores mobiliários"
+        ],
+        "answer": 2,
+        "explanation": "A Circular define os requisitos para as quatro categorias indicadas. O escopo é uma distinção importante em questões de prova."
+      },
+      {
+        "prompt": "Uma seguradora quer verificar se o plano de resposta funciona quando um sistema fica indisponível. Qual medida atende diretamente ao objetivo?",
+        "options": [
+          "Simular um cenário previsto, verificar responsabilidades e recuperação e registrar o resultado",
+          "Arquivar o plano após sua aprovação",
+          "Usar a quantidade de computadores como medida de prontidão",
+          "Delegar todos os casos ao atendimento comercial",
+          "Substituir a simulação pela leitura de uma ata"
+        ],
+        "answer": 0,
+        "explanation": "Testar os cenários do plano permite avaliar a sequência de resposta e registrar o que precisa ser aprimorado."
+      }
+    ]
+  }
+}

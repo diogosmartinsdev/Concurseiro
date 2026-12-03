@@ -6,6 +6,7 @@ import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from pathlib import Path
 from threading import Event, Lock
 from urllib import request
 from urllib.error import HTTPError, URLError
@@ -19,6 +20,7 @@ MODEL = "qwen3:4b-instruct"
 VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
+REVIEWED_LESSONS = json.loads(Path(__file__).with_name("banescor-aulas.json").read_text(encoding="utf-8"))
 ROLE_LINE = re.compile(r"^(\d{1,3})\s*[-–—]\s*(\D.{4,})$")
 SUBJECT = re.compile(r"^([A-ZÀ-Ü][A-ZÀ-Ü0-9 ,/().–-]{4,85}):\s*(.*)$")
 TABLE_LINE = re.compile(r"(?:^|\s)-\s+([^()]+?)\s*\((\d{1,3})\)")
@@ -375,9 +377,30 @@ def extract_plan(path):
     return plan or generic_plan(lines)
 
 
+def generate_lesson(part):
+    guidance = (
+        "Crie uma aula curta e original com explicação, exemplo e síntese. "
+        "Em paragraphs, escreva de 2 a 5 parágrafos de prosa, com 2 a 4 frases cada e sem títulos isolados. "
+        "Use recap para uma síntese em frases completas. Evite listas de leis sem fonte."
+    )
+    for instruction in (guidance, guidance + " Use três parágrafos curtos: conceito, aplicação e revisão."):
+        try:
+            draft = ollama(LessonDraft, instruction, part["title"] + "\n" + part["text"])
+            paragraphs = [paragraph.strip() for paragraph in draft.paragraphs if paragraph.strip()]
+            if len(paragraphs) >= 2 and all(15 <= len(paragraph) <= 1600 for paragraph in paragraphs):
+                return draft.model_copy(update={"paragraphs": paragraphs})
+        except GenerationError as exc:
+            LOG.info("Explicação precisa ser refeita em %s: %s", part["id"], exc)
+    raise GenerationError(
+        f"{part['title']}: o Ollama não completou a explicação após duas tentativas. "
+        "O administrador pode retomar em «Tentar gerar novamente»."
+    )
+
+
 def development(part, file, stop, report):
     if file.is_file():
         return
+    reviewed_lesson = REVIEWED_LESSONS.get(part["id"])
     checkpoint = file.with_suffix(".rascunho.json")
     if checkpoint.is_file():
         partial = json.loads(checkpoint.read_text(encoding="utf-8"))
@@ -385,11 +408,7 @@ def development(part, file, stop, report):
         questions = [Question.model_validate(question) for question in partial["questions"]]
     else:
         report("writing")
-        draft = ollama(LessonDraft,
-            "Crie uma aula curta e original com explicação, exemplo e síntese. Evite listas de leis sem fonte.",
-            part["title"] + "\n" + part["text"])
-        if any(not 15 <= len(paragraph.strip()) <= 1600 for paragraph in draft.paragraphs):
-            raise GenerationError(f"{part['title']}: a explicação gerada está incompleta. Tente gerar novamente.")
+        draft = LessonDraft.model_validate(reviewed_lesson) if reviewed_lesson else generate_lesson(part)
         questions = []
 
     def save_checkpoint():
@@ -400,6 +419,16 @@ def development(part, file, stop, report):
     if not checkpoint.is_file():
         save_checkpoint()
     used = {simple(question.prompt) for question in questions}
+    if reviewed_lesson:
+        for item in reviewed_lesson["questions"]:
+            if len(questions) == part["count"]:
+                break
+            key = simple(item["prompt"])
+            if key not in used:
+                questions.append(Question.model_validate(item))
+                used.add(key)
+        save_checkpoint()
+
     topics = [topic.strip() for topic in re.split(r"(?<=[.;])\s+", part["text"]) if topic.strip()]
     topics = topics or [part["title"]]
     attempts_without_progress = 0
