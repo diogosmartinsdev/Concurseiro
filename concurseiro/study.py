@@ -266,8 +266,12 @@ def ollama(schema, instructions, data):
             )},
             {"role": "user", "content": instructions + "\n\nReferência delimitada:\n" + data},
         ],
-        "options": {"temperature": 0.15, "num_ctx": 8192,
-                    "num_predict": 1850 if schema is QuestionBatch else 2500},
+        "options": {
+            "temperature": 0.15,
+            # A extração usa um trecho maior do edital. Aulas e questões usam uma seção curta.
+            "num_ctx": 8192 if schema is ExtractedPlan else 4096,
+            "num_predict": 1850 if schema is QuestionBatch else 2500,
+        },
     }).encode()
     req = request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
