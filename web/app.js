@@ -858,7 +858,7 @@ async function loadStudyState(identifier) {
     const changed = !studyState || studyState.done !== data.done || studyState.total !== data.total
     studyState = data
     renderStudyProgress(data)
-    $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'blocked', 'failed'].includes(data.state)
+    $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'blocked', 'failed', 'review'].includes(data.state)
     $('study-role-controls').hidden = !data.roles.length
     if (data.roles.length && !studyRole) {
       $('study-cargo').innerHTML = data.roles.map(role =>

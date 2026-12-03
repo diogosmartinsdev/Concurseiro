@@ -21,7 +21,10 @@ VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
 REVIEWED_LESSONS = json.loads(Path(__file__).with_name("banescor-aulas.json").read_text(encoding="utf-8"))
-ROLE_LINE = re.compile(r"^(\d{1,3})\s*[-–—]\s*(\D.{4,})$")
+ROLE_CODE = r"(?:\d{1,3}|[A-Z]{2,4}\d{0,3})"
+ROLE_LINE = re.compile(rf"^({ROLE_CODE})\s*[-–—]\s*(\D.{{4,}})$")
+GENERAL_ROLE = re.compile(rf"^conhecimentos gerais apenas para o cargo ({ROLE_CODE.lower()})\b")
+NUMBERED_SUBJECT = re.compile(r"^\d+\.\s+([^(:]+?)(?:\s*\(.*\))?$")
 SUBJECT = re.compile(r"^([A-ZÀ-Ü][A-ZÀ-Ü0-9 ,/().–-]{4,85}):\s*(.*)$")
 TABLE_LINE = re.compile(r"(?:^|\s)-\s+([^()]+?)\s*\((\d{1,3})\)")
 WEIGHTS = re.compile(r"\b(\d{1,3})\s+(\d{1,3})\s+(\d{1,2})\s+(\d{1,2})\s+Habilitat", re.I)
@@ -125,6 +128,31 @@ def distribute_subjects(blocks, counts, weight, bucket, total):
     return [make_section(name, blocks, total, weight, bucket)]
 
 
+def fcc_role_table(table):
+    starts = []
+    for index, (_, line) in enumerate(table[:-1]):
+        role = ROLE_LINE.fullmatch(line)
+        numeric = re.fullmatch(r"\d{2}", line) and not re.fullmatch(r"\d{1,3}", table[index + 1][1])
+        if (role or numeric) and any(text == "OBJETIVA:" for _, text in table[index + 1:index + 6]):
+            starts.append((index, role[1] if role else line))
+    rows = {}
+    for (start, code), (end, _) in zip(starts, starts[1:] + [(len(table), "")]):
+        objective = next(i for i in range(start + 1, end) if table[i][1] == "OBJETIVA:")
+        title = " ".join(text for _, text in table[start:objective]).split(" - ", 1)[-1]
+        rows[code] = (title, " ".join(text for _, text in table[objective:end]))
+    return rows
+
+
+def fcc_general_by_role(lines):
+    starts = [(i, match[1].upper()) for i, (_, text) in enumerate(lines)
+              if (match := GENERAL_ROLE.match(simple(text)))]
+    end_common = starts[0][0] if starts else len(lines)
+    common = syllabus_blocks(lines[:end_common])
+    extras = {code: syllabus_blocks(lines[start + 1:end])
+              for (start, code), (end, _) in zip(starts, starts[1:] + [(len(lines), "")])}
+    return common, extras
+
+
 def fcc_plan(lines):
     plain = [simple(text) for _, text in lines]
     try:
@@ -139,20 +167,22 @@ def fcc_plan(lines):
     role_starts = [i for i in range(specific + 1, end) if ROLE_LINE.fullmatch(lines[i][1])]
     if not role_starts:
         return None
-    commons = syllabus_blocks(lines[general + 1:specific])
-    table = lines[exam_start:exam_end]
-    table_starts = [
-        i for i, (_, value) in enumerate(table[:-1])
-        if re.fullmatch(r"\d{2}", value) and not re.fullmatch(r"\d{1,3}", table[i + 1][1])
-        and any(row[1] == "OBJETIVA:" for row in table[i + 1:i + 6])
-    ]
-    table_rows = {}
-    for a, b in zip(table_starts, table_starts[1:] + [len(table)]):
-        table_rows[table[a][1]] = " ".join(value for _, value in table[a + 1:b])
+    commons, extras = fcc_general_by_role(lines[general + 1:specific])
+    table_rows = fcc_role_table(lines[exam_start:exam_end])
     roles = []
+    used_rows = set()
     for a, b in zip(role_starts, role_starts[1:] + [end]):
         code, title = ROLE_LINE.fullmatch(lines[a][1]).groups()
-        row = table_rows.get(code, "")
+        table_code = code
+        if table_code not in table_rows:
+            # O quadro de provas pode abreviar o código que aparece no anexo.
+            short_code = re.sub(r"\d+$", "", code)
+            if short_code and short_code in table_rows and simple(title) == simple(table_rows[short_code][0]):
+                table_code = short_code
+        if table_code in used_rows:
+            return None
+        used_rows.add(table_code)
+        _, row = table_rows.get(table_code, ("", ""))
         if "Conhecimentos Específicos" not in row:
             return None
         general_row, specific_row = row.split("Conhecimentos Específicos", 1)
@@ -166,13 +196,32 @@ def fcc_plan(lines):
                 return None
             general_count, general_weight = map(int, totals.groups())
             specific_count, specific_weight = map(int, split.groups())
-        special = syllabus_blocks(lines[a + 1:b], default="Conhecimentos específicos")
         general_counts = [(name.strip(), int(count)) for name, count in TABLE_LINE.findall(general_row)]
         special_counts = [(name.strip(), int(count)) for name, count in TABLE_LINE.findall(specific_row)]
-        sections = distribute_subjects(commons, general_counts, general_weight, "gerais", general_count)
+        role_common = commons
+        if extras:
+            indexed = {subject_key(block[0]): block for block in commons + extras.get(code, extras.get(table_code, []))}
+            keys = [subject_key(name) for name, _ in general_counts]
+            if not keys or not all(key in indexed for key in keys):
+                return None
+            role_common = [indexed[key] for key in keys]
+        specific_lines = lines[a + 1:b]
+        if extras:
+            labels = {subject_key(name): name for name, _ in special_counts}
+            specific_lines = []
+            for page, text in lines[a + 1:b]:
+                heading = NUMBERED_SUBJECT.fullmatch(text)
+                key = subject_key(heading[1] if heading else text.partition(":")[0])
+                if key == "conhecimentosbancariosecuritarios" and "conhecimentosbancarios" in labels:
+                    key = "conhecimentosbancarios"
+                if (heading or ":" in text) and key in labels:
+                    text = labels[key].upper() + ":" + (text.partition(":")[2] if not heading else "")
+                specific_lines.append((page, text))
+        special = syllabus_blocks(specific_lines, default="Conhecimentos específicos")
+        sections = distribute_subjects(role_common, general_counts, general_weight, "gerais", general_count)
         sections += distribute_subjects(special, special_counts, specific_weight, "especificos", specific_count)
         roles.append({"id": code, "title": title, "sections": sections})
-    if {role["id"] for role in roles} != set(table_rows):
+    if used_rows != set(table_rows):
         return None
     return {"exam": True, "roles": roles}
 
@@ -518,9 +567,9 @@ class StudyQueue:
             if self.stop.is_set() or identifier in self.active:
                 return
             state = self.state(identifier)
-            if state["state"] in {"ready", "review", "skipped"} or (state["state"] in {"failed", "blocked"} and not retry):
+            if state["state"] in {"ready", "skipped"} or (state["state"] in {"review", "failed", "blocked"} and not retry):
                 return
-            if state["state"] in {"running", "failed", "blocked"}:
+            if state["state"] in {"running", "review", "failed", "blocked"}:
                 state = {**state, "state": "queued", "message": None}
                 state.pop("progress", None)
                 self.save_state(self.state_path(identifier), state)
