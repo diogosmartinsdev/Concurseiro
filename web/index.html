@@ -5,22 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Concurseiro · Estudo para concursos</title>
   <link rel="stylesheet" href="/styles.css">
+  <script>try{if(localStorage.getItem("tema")==="escuro"||(!localStorage.getItem("tema")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="escuro"}catch(e){}</script>
   <script defer src="/app.js"></script>
+  <script defer src="/layout.js"></script>
 </head>
 <body>
   <header class="top"><div class="shell topline"><a class="brand" href="/">Concurseiro<span></span></a><div class="top-links">
-      <a id="profile-link" href="#perfil" hidden>Meu perfil</a>
       <a id="notices-link" href="#editais" hidden>Concursos</a>
       <a id="certifications-link" href="#certificacoes" hidden>Certificações</a>
-      <a id="admin-link" href="#administracao" hidden>Administração</a>
-      <button type="button" id="logout" class="top-button" hidden>Sair</button>
-      <a id="suggestion-link" href="#sugestao" hidden>Enviar sugestão</a>
       <a id="official" target="_blank" rel="noopener" hidden>Página da banca ↗</a>
+      <button type="button" id="theme-toggle" class="top-button" aria-label="Alternar modo escuro">🌙</button>
+      <details class="user-menu" id="user-menu">
+        <summary class="top-button">Minha conta ▾</summary>
+        <div class="user-menu-list">
+          <a id="profile-link" href="#perfil" hidden>Meu perfil</a>
+          <a id="suggestion-link" href="#sugestao" hidden>Enviar sugestão</a>
+          <a id="admin-link" href="#administracao" hidden>Administração</a>
+          <button type="button" id="logout" hidden>Sair</button>
+        </div>
+      </details>
     </div></div></header>
   <main class="shell">
     <div id="loading" role="status">Carregando concurso…</div>
     <section class="auth-card" id="auth-panel" aria-labelledby="auth-title" hidden>
-      <h1 id="auth-title">Entre no Concurseiro</h1>
+      <div class="auth-pitch"><p class="auth-kicker">Concurseiro</p><p class="auth-slogan">Estude ouvindo, onde estiver.</p><p>Aulas em áudio, questões comentadas e simulados no formato da banca.</p></div>
+      <div class="auth-main"><h1 id="auth-title">Entre no Concurseiro</h1>
       <div class="auth-modes">
         <button type="button" data-auth-mode="login" aria-pressed="true">Entrar</button>
         <button type="button" data-auth-mode="register" aria-pressed="false">Criar conta de aluno</button>
@@ -37,6 +46,7 @@
         <button id="auth-submit" class="primary" type="submit">Entrar</button>
         <p id="auth-status" role="status" hidden></p>
       </form>
+      </div>
     </section>
     <div id="app" hidden>
       <div id="estudo">
