@@ -237,3 +237,73 @@ progress, audio { display: block; width: 100%; margin: .65rem 0 0; accent-color:
 @media (max-width: 700px) {
   .certification-content { grid-template-columns: 1fr; gap: .2rem }
 }
+
+/* ===== Novo layout (prévia aprovada) ===== */
+:root { --amber: #b46d08; --card: var(--white) }
+:root[data-theme="escuro"] {
+  color-scheme: dark; --ink: #e6efe9; --muted: #9fb2a9; --accent: #6cc7a3; --paper: #0f1a16;
+  --line: #2a3b34; --white: #15241e; --soft: #1d3329; --amber: #f0b24a;
+}
+:root[data-theme="escuro"] .primary { color: #0f1a16 }
+:root[data-theme="escuro"] .option.is-incorrect[aria-pressed="true"] { background: #3a1c18 }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem) }
+.top { position: sticky; top: 0; z-index: 20 }
+.brand span { border-color: var(--accent) }
+
+/* Menu da conta */
+.user-menu { position: relative }
+.user-menu summary { list-style: none; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: .35rem .9rem; color: var(--ink) }
+.user-menu summary::-webkit-details-marker { display: none }
+.user-menu-list { position: absolute; right: 0; top: calc(100% + .4rem); min-width: 13rem; display: grid; padding: .3rem;
+  background: var(--white); border: 1px solid var(--line); border-radius: .9rem; box-shadow: 0 12px 30px rgb(0 0 0 / 12%) }
+.user-menu-list a, .user-menu-list button { display: block; text-align: left; padding: .6rem .75rem; border: 0; border-radius: .6rem; background: none; color: var(--ink); text-decoration: none; min-height: 0 }
+.user-menu-list a:hover, .user-menu-list button:hover { background: var(--soft) }
+
+/* Login dividido */
+.auth-card:has(.auth-pitch) { max-width: 60rem; display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; padding: 0; overflow: hidden }
+.auth-pitch { background: #14604e; color: #fff; padding: 2.3rem; display: flex; flex-direction: column; justify-content: center }
+.auth-pitch p { margin: 0 0 .8rem }
+.auth-kicker { font-weight: 780; letter-spacing: -.03em; font-size: 1.2rem }
+.auth-slogan { font: 500 clamp(1.8rem, 4vw, 2.6rem)/1.1 Georgia, serif }
+.auth-main { padding: 2.3rem 2.3rem 2.3rem 0 }
+.auth-card h1 { font-size: clamp(1.7rem, 4vw, 2.3rem) }
+
+/* Barra lateral */
+aside h2::before { content: "🎧 " }
+.source summary::before { margin-right: .35rem }
+.source:nth-of-type(1) summary::before { content: "📄" }
+#topic-list-panel summary::before { content: "📚" }
+.source:last-of-type summary::before { content: "📝" }
+.navbtn[aria-current=true]::before { content: "▶ "; color: var(--accent) }
+
+/* Abas da sessão */
+.lesson-tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--line); margin: 1.2rem 0 0; overflow-x: auto }
+.lesson-tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); font-weight: 680; padding: .6rem 1rem }
+.lesson-tabs button[aria-selected=true] { color: var(--accent); border-bottom-color: var(--accent) }
+.lesson[data-tab]:not(:has(#player-panel[hidden])) :is(#player-panel, #transcript-panel, .questions, #reinforcement-panel) { display: none }
+.lesson[data-tab="ouvir"] #player-panel, .lesson[data-tab="ler"] #transcript-panel,
+.lesson[data-tab="questoes"] .questions, .lesson[data-tab="reforco"] #reinforcement-panel { display: block !important }
+.lesson:has(#player-panel[hidden]) .lesson-tabs { display: none }
+.lesson-tabs ~ .lesson-detail { border-top: 0 }
+
+/* Player em destaque */
+#player-panel { padding: 1.4rem; border: 1px solid var(--line); text-align: center }
+#player-panel .controls { justify-content: center }
+#generate { font-size: 1.05rem; padding: .8rem 1.6rem; border-radius: 999px }
+@media (max-width: 710px) {
+  .lesson[data-tab="ouvir"] #player-panel { position: sticky; bottom: .5rem; z-index: 5; box-shadow: 0 8px 24px rgb(0 0 0 / 15%) }
+  .auth-card:has(.auth-pitch) { grid-template-columns: 1fr; gap: 0 }
+  .auth-pitch { padding: 1.4rem }
+  .auth-main { padding: 1.4rem }
+  .top-links > a:not([hidden]) { font-size: .9rem }
+}
+
+/* Simulado com cara de prova */
+.quiz-summary { position: sticky; top: 70px; z-index: 4; box-shadow: 0 4px 14px rgb(0 0 0 / 6%) }
+#quiz-score strong { color: var(--amber) }
+.quiz-groups button[aria-pressed=true] { background: var(--accent); color: var(--paper); border-color: var(--accent) }
+.options { counter-reset: alt }
+.option { counter-increment: alt; display: flex; align-items: center; gap: .7rem; border-width: 2px; border-radius: .8rem; padding: .7rem .85rem }
+.option::before { content: counter(alt, upper-alpha); flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 750; font-size: .9rem }
+.option.is-correct { border-color: #2f9e6a }
+.option.is-correct::before { background: #2f9e6a; color: #fff; content: "✓" }
