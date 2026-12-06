@@ -12,10 +12,12 @@
   syncTheme();
 
   const menu = document.getElementById("user-menu");
+  const menuList = menu.querySelector(".user-menu-list");
   const syncMenu = () => {
-    menu.hidden = ![...menu.querySelectorAll(".user-menu-list > *")].some((el) => !el.hidden);
+    const hide = ![...menuList.children].some((el) => !el.hidden);
+    if (menu.hidden !== hide) menu.hidden = hide;
   };
-  new MutationObserver(syncMenu).observe(menu, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  new MutationObserver(syncMenu).observe(menuList, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
   syncMenu();
   document.addEventListener("click", (e) => {
     if (!menu.contains(e.target) || e.target.closest(".user-menu-list a, .user-menu-list button")) menu.open = false;
