@@ -38,6 +38,10 @@ class OllamaUnavailable(Exception):
     pass
 
 
+class OllamaTimeout(OllamaUnavailable):
+    pass
+
+
 class OllamaActionRequired(OllamaUnavailable):
     pass
 
@@ -328,7 +332,11 @@ def ollama_http_error(status, detail):
     return OllamaUnavailable("O Ollama retornou um erro durante esta etapa. A fila tentará novamente com o progresso salvo.")
 
 
-def ollama(schema, instructions, data):
+def ollama(schema, instructions, data, *, compact=False):
+    if schema is QuestionBatch:
+        token_limit = 700 if compact else 1150
+    else:
+        token_limit = 1400 if schema is LessonDraft else 2500
     body = json.dumps({
         "model": MODEL, "stream": False, "format": schema.model_json_schema(),
         "messages": [
@@ -345,7 +353,7 @@ def ollama(schema, instructions, data):
             "temperature": 0.15,
             # A extração usa um trecho maior do edital. Aulas e questões usam uma seção curta.
             "num_ctx": 8192 if schema is ExtractedPlan else 4096,
-            "num_predict": 1850 if schema is QuestionBatch else 2500,
+            "num_predict": token_limit,
         },
     }).encode()
     req = request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
@@ -361,7 +369,7 @@ def ollama(schema, instructions, data):
         raise ollama_http_error(exc.code, details.get("error") if isinstance(details, dict) else None) from exc
     except (OSError, ValueError) as exc:
         if isinstance(exc, TimeoutError) or isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError):
-            raise OllamaUnavailable("O Ollama levou mais de três minutos nesta etapa. A fila tentará novamente com o progresso salvo.") from exc
+            raise OllamaTimeout("O Ollama atingiu o limite de três minutos nesta etapa.") from exc
         if isinstance(exc, OSError):
             raise OllamaUnavailable("O Concurseiro não conseguiu conectar ao Ollama. Abra o Ollama no computador que roda o Concurseiro.") from exc
         raise GenerationError("O Ollama retornou uma resposta que não pôde ser lida.") from exc
@@ -428,7 +436,7 @@ def extract_plan(path):
 
 def generate_lesson(part):
     guidance = (
-        "Crie uma aula curta e original com explicação, exemplo e síntese. "
+        "Crie uma aula curta e original com explicação e exemplo. Use até 300 palavras no total. "
         "Em paragraphs, escreva de 2 a 5 parágrafos de prosa, com 2 a 4 frases cada e sem títulos isolados. "
         "Use recap para uma síntese em frases completas. Evite listas de leis sem fonte."
     )
@@ -438,7 +446,7 @@ def generate_lesson(part):
             paragraphs = [paragraph.strip() for paragraph in draft.paragraphs if paragraph.strip()]
             if len(paragraphs) >= 2 and all(15 <= len(paragraph) <= 1600 for paragraph in paragraphs):
                 return draft.model_copy(update={"paragraphs": paragraphs})
-        except GenerationError as exc:
+        except (GenerationError, OllamaTimeout) as exc:
             LOG.info("Explicação precisa ser refeita em %s: %s", part["id"], exc)
     raise GenerationError(
         f"{part['title']}: o Ollama não completou a explicação após duas tentativas. "
@@ -481,29 +489,44 @@ def development(part, file, stop, report):
     topics = [topic.strip() for topic in re.split(r"(?<=[.;])\s+", part["text"]) if topic.strip()]
     topics = topics or [part["title"]]
     attempts_without_progress = 0
+    timeouts = 0
+    single_question = False
     while len(questions) < part["count"]:
         if stop.is_set():
             return
         remaining = part["count"] - len(questions)
-        report("questions", len(questions))
+        report("short_questions" if single_question else "questions", len(questions))
         reviewed = REVIEWED_QUESTIONS.get(part["id"])
         if remaining == 1 and reviewed and simple(reviewed.prompt) not in used:
             questions.append(reviewed)
             save_checkpoint()
             break
-        count = min(1 if attempts_without_progress else 2, remaining)
+        count = min(1 if single_question or attempts_without_progress else 2, remaining)
         first = len(questions) * len(topics) // part["count"] + attempts_without_progress
         focus = "\n".join(f"- {topics[(first + i) % len(topics)]}" for i in range(min(count, len(topics))))
-        previous = "\n".join(item.prompt for item in questions[-4:])
+        previous = "\n".join(item.prompt[:220] for item in questions[-4:])
+        reference = f"{part['title']}\nTópicos para este lote:\n{focus}"
+        if not single_question:
+            reference += f"\n\nPrograma da aula:\n{part['text']}"
         try:
             batch = ollama(QuestionBatch, (
                 f"Crie exatamente {count} questões inéditas sobre os tópicos destacados. "
-                "Use enunciado claro, cinco alternativas curtas e diferentes e uma única correta. "
+                "Use enunciado de até 45 palavras, cinco alternativas curtas e diferentes e uma única correta. "
                 "Em answer, use 0 para a primeira alternativa e 4 para a última. "
                 "Explique em uma ou duas frases por que a resposta é correta. "
                 "Varie a situação e a posição da correta. Evite reformular estas questões anteriores:\n"
                 + previous
-            ), f"{part['title']}\nTópicos para este lote:\n{focus}\n\nPrograma da aula:\n{part['text']}")
+            ), reference, compact=single_question)
+        except OllamaTimeout:
+            timeouts += 1
+            single_question = True
+            attempts_without_progress += 1
+            if timeouts >= 2:
+                raise GenerationError(
+                    f"{part['title']}: o Ollama excedeu o tempo duas vezes. "
+                    f"{len(questions)} de {part['count']} questões salvas. "
+                    "O administrador pode retomar em «Tentar gerar novamente»."
+                ) from None
         except GenerationError as exc:
             LOG.info("Lote de questões precisa ser refeito: %s", exc)
             attempts_without_progress += 1
@@ -518,6 +541,7 @@ def development(part, file, stop, report):
                     break
             questions.extend(available)
             if available:
+                timeouts = 0
                 save_checkpoint()
             attempts_without_progress = 0 if available else attempts_without_progress + 1
         if attempts_without_progress >= 4:

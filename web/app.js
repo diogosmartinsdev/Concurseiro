@@ -839,6 +839,7 @@ function renderStudyProgress(data) {
   if (working && step?.lesson) {
     const details = {
       writing: 'Escrevendo a aula',
+      short_questions: 'Gerando uma questão por vez após demora do Ollama · ' + step.questions_done + ' de ' + step.questions_total + ' prontas',
       questions: 'Gerando questões · ' + step.questions_done + ' de ' + step.questions_total + ' prontas',
       saving: 'Salvando a aula',
     }
