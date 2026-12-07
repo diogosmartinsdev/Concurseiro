@@ -21,13 +21,15 @@ VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
 REVIEWED_LESSONS = json.loads(Path(__file__).with_name("banescor-aulas.json").read_text(encoding="utf-8"))
-ROLE_CODE = r"(?:\d{1,3}|[A-Z]{2,4}\d{0,3})"
+ROLE_CODE = r"(?:\d{1,3}|[A-Z]\d{2}|[A-Z]{2,4}\d{0,3})"
+TABLE_CODE = re.compile(r"(?:\d{2}|[A-Z]\d{2})")
+OBJECTIVE_LABELS = {"objetiva", "prova objetiva"}
 ROLE_LINE = re.compile(rf"^({ROLE_CODE})\s*[-–—]\s*(\D.{{4,}})$")
 GENERAL_ROLE = re.compile(rf"^conhecimentos gerais apenas para o cargo ({ROLE_CODE.lower()})\b")
 NUMBERED_SUBJECT = re.compile(r"^\d+\.\s+([^(:]+?)(?:\s*\(.*\))?$")
 SUBJECT = re.compile(r"^([A-ZÀ-Ü][A-ZÀ-Ü0-9 ,/().–-]{4,85}):\s*(.*)$")
 TABLE_LINE = re.compile(r"(?:^|\s)-\s+([^()]+?)\s*\((\d{1,3})\)")
-WEIGHTS = re.compile(r"\b(\d{1,3})\s+(\d{1,3})\s+(\d{1,2})\s+(\d{1,2})\s+Habilitat", re.I)
+WEIGHTS = re.compile(r"\b(\d{1,3})\s+(\d{1,3})\s+(\d{1,2})\s+(\d{1,2})\s+(?:Habilitat|Eliminat)", re.I)
 
 
 class ForReview(Exception):
@@ -136,12 +138,16 @@ def fcc_role_table(table):
     starts = []
     for index, (_, line) in enumerate(table[:-1]):
         role = ROLE_LINE.fullmatch(line)
-        numeric = re.fullmatch(r"\d{2}", line) and not re.fullmatch(r"\d{1,3}", table[index + 1][1])
-        if (role or numeric) and any(text == "OBJETIVA:" for _, text in table[index + 1:index + 6]):
-            starts.append((index, role[1] if role else line))
+        standalone = TABLE_CODE.fullmatch(line) and not table[index + 1][1].isdigit()
+        if role or standalone:
+            objective = next((i for i in range(index + 1, min(index + 9, len(table)))
+                              if simple(table[i][1]).rstrip(":") in OBJECTIVE_LABELS), None)
+            if objective is not None:
+                starts.append((index, role[1] if role else line, objective))
     rows = {}
-    for (start, code), (end, _) in zip(starts, starts[1:] + [(len(table), "")]):
-        objective = next(i for i in range(start + 1, end) if table[i][1] == "OBJETIVA:")
+    for (start, code, objective), (end, _, _) in zip(starts, starts[1:] + [(len(table), "", 0)]):
+        if objective >= end or code in rows:
+            return {}
         title = " ".join(text for _, text in table[start:objective]).split(" - ", 1)[-1]
         rows[code] = (title, " ".join(text for _, text in table[objective:end]))
     return rows
