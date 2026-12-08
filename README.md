@@ -63,6 +63,8 @@ Ao importar um edital de abertura, o servidor enfileira a geração de aulas e q
 
 Os editais BANESTES nº 01/2027 e BANESCOR nº 02/2027 foram conferidos com oito e um cargos, respectivamente. Os simulados usam as quantidades e os pesos do quadro de provas. Para outros formatos, o sistema tenta extrair cargos e disciplinas com trechos verificáveis no PDF e gera treino por disciplina. PDFs digitalizados sem texto selecionável e anexos que o aplicativo não consegue interpretar aparecem para conferência. Retificações são arquivadas e precisam ser conferidas ao atualizar o conteúdo.
 
+Para usar o modo rápido em máquinas com pouca memória de vídeo, baixe o modelo uma vez com `ollama pull qwen2.5:1.5b` e inicie com `.\start.ps1 -Rapido`. A fila usa o modelo menor para aulas e questões dos editais importados e reaproveita rascunhos e aulas concluídas. O modelo padrão continua disponível ao iniciar sem `-Rapido`.
+
 O conteúdo gerado fica em `data/editais/estudos`. As questões são inéditas e o estudo gerado por IA deve ser conferido com o edital. Se o Ollama estiver desligado, a fila aguarda e tenta novamente.
 
 ### Certificações

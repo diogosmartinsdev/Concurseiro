@@ -3,6 +3,7 @@
 import hashlib
 import json
 import logging
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -17,6 +18,7 @@ from pydantic import BaseModel, Field, ValidationError, model_validator
 from concurseiro.notices import document_label, simple, write_json
 
 MODEL = "qwen3:4b-instruct"
+FAST_MODEL = "qwen2.5:1.5b"
 VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
@@ -318,7 +320,7 @@ class QuestionBatch(BaseModel):
         return cls(questions=valid)
 
 
-def ollama_http_error(status, detail):
+def ollama_http_error(status, detail, model=MODEL):
     reason = simple(detail) if isinstance(detail, str) else ""
     if status == 402 or any(marker in reason for marker in (
         "insufficient credits", "out of credits", "credit balance is zero", "quota exceeded",
@@ -336,19 +338,27 @@ def ollama_http_error(status, detail):
     if status == 429:
         return OllamaUnavailable("O Ollama limitou temporariamente os pedidos. A fila tentará novamente.")
     if status == 404:
-        return OllamaUnavailable(f"O Ollama está aberto, mas o modelo {MODEL} não foi encontrado.")
+        if model == FAST_MODEL:
+            return OllamaActionRequired(
+                f"Modelo do modo rápido ausente. Execute ollama pull {model} no computador do servidor. "
+                "Depois, use «Tentar gerar novamente»."
+            )
+        return OllamaUnavailable(f"O Ollama está aberto, mas o modelo {model} não foi encontrado.")
     if status in {502, 503, 504}:
         return OllamaUnavailable("O Ollama está ocupado ou indisponível no momento. A fila tentará novamente.")
     return OllamaUnavailable("O Ollama retornou um erro durante esta etapa. A fila tentará novamente com o progresso salvo.")
 
 
 def ollama(schema, instructions, data, *, compact=False):
+    fast = schema is not ExtractedPlan and os.getenv("CONCURSEIRO_ESTUDO_RAPIDO") == "1"
+    model = FAST_MODEL if fast else MODEL
+    context_size = 8192 if schema is ExtractedPlan else (3072 if fast else 4096)
     if schema is QuestionBatch:
         token_limit = 700 if compact else 1150
     else:
         token_limit = 1400 if schema is LessonDraft else 2500
     body = json.dumps({
-        "model": MODEL, "stream": False, "format": schema.model_json_schema(),
+        "model": model, "stream": False, "format": schema.model_json_schema(),
         "messages": [
             {"role": "system", "content": (
                 "Você prepara material introdutório de estudo em português brasileiro. "
@@ -362,7 +372,7 @@ def ollama(schema, instructions, data, *, compact=False):
         "options": {
             "temperature": 0.15,
             # A extração usa um trecho maior do edital. Aulas e questões usam uma seção curta.
-            "num_ctx": 8192 if schema is ExtractedPlan else 4096,
+            "num_ctx": context_size,
             "num_predict": token_limit,
         },
     }).encode()
@@ -376,7 +386,7 @@ def ollama(schema, instructions, data, *, compact=False):
                 details = json.loads(exc.read(8192))
             except (ValueError, OSError):
                 details = {}
-        raise ollama_http_error(exc.code, details.get("error") if isinstance(details, dict) else None) from exc
+        raise ollama_http_error(exc.code, details.get("error") if isinstance(details, dict) else None, model) from exc
     except (OSError, ValueError) as exc:
         if isinstance(exc, TimeoutError) or isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError):
             raise OllamaTimeout("O Ollama atingiu o limite de três minutos nesta etapa.") from exc
@@ -384,7 +394,7 @@ def ollama(schema, instructions, data, *, compact=False):
             raise OllamaUnavailable("O Concurseiro não conseguiu conectar ao Ollama. Abra o Ollama no computador que roda o Concurseiro.") from exc
         raise GenerationError("O Ollama retornou uma resposta que não pôde ser lida.") from exc
     if isinstance(reply, dict) and reply.get("error"):
-        raise ollama_http_error(500, reply["error"])
+        raise ollama_http_error(500, reply["error"], model)
     try:
         content = reply["message"]["content"]
         if schema is QuestionBatch:

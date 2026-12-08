@@ -3,6 +3,7 @@ param(
     [string]$Edital = 'C:\Concursos - Editais\Edital-INB-2026.pdf',
     [string]$Retificacao = 'C:\Concursos - Editais\concurso-inb-retificacao-do-edital.pdf',
     [ValidateRange(1024,65535)][int]$Port = 8090,
+    [switch]$Rapido,
     [switch]$Lan,
     [string]$Ip
 )
@@ -32,11 +33,15 @@ if ($Lan) {
     Write-Host ('No celular, na mesma rede: http://{0}:{1} (usuario concurseiro)' -f $address,$Port)
 }
 Push-Location $PSScriptRoot
+$previousFastMode = $env:CONCURSEIRO_ESTUDO_RAPIDO
 try {
+    $env:CONCURSEIRO_ESTUDO_RAPIDO = if ($Rapido) { '1' } else { '0' }
+    if ($Rapido) { Write-Host 'Modo rapido do Ollama para aulas e questoes: qwen2.5:1.5b' }
     Write-Host "No PC: http://localhost:$Port"
     & $python -B -m uvicorn concurseiro.app:app --host $bind --port $Port
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 } finally {
+    $env:CONCURSEIRO_ESTUDO_RAPIDO = $previousFastMode
     Pop-Location
     Remove-Item Env:CONCURSEIRO_AUTH -ErrorAction SilentlyContinue
 }
