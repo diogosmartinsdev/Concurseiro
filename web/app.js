@@ -3,7 +3,7 @@ const esc = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char])
 const url = (href, label) => '<a target="_blank" rel="noopener" href="' + esc(href) + '">' + esc(label) + '</a>'
-let account, legalVersion, authMode = 'login'
+let account, legalVersion, authMode = 'login', reauthPending = false
 const scopedKey = key => 'concurseiro-conta-' + account.id + ':' + key
 const storage = {
   get(key) { try { return account ? localStorage.getItem(scopedKey(key)) : null } catch { return null } },
@@ -14,13 +14,26 @@ const scoreFormatter = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2
 const extra = new Map()
 const audio = $('audio')
 
+function isConnectionError(error) {
+  return error instanceof TypeError || error.name === 'TimeoutError' || [502, 503, 504].includes(error.status)
+}
+
 async function api(path, data, signal) {
+  if (data === undefined && !signal) signal = AbortSignal.timeout(15000)
   const response = await fetch('/api' + path, data === undefined ? { signal } : {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal,
   })
   if (!response.ok) {
+    if (response.status === 401 && account &&
+        !['/auth/login', '/auth/register', '/auth/session'].includes(path) && !reauthPending) {
+      reauthPending = true
+      pausePendingWork()
+      window.location.reload()
+    }
     const issue = await response.json().catch(() => null)
-    throw new Error(typeof issue?.detail === 'string' ? issue.detail : 'Erro ao acessar o servidor.')
+    const error = new Error(typeof issue?.detail === 'string' ? issue.detail : 'Erro ao acessar o servidor.')
+    error.status = response.status
+    throw error
   }
   return response.json()
 }
@@ -389,7 +402,13 @@ async function init() {
     $('loading').hidden = true
     $('app').hidden = false
     showWorkspace()
-  } catch (error) { $('loading').textContent = error.message }
+  } catch (error) {
+    if (isConnectionError(error) && account) {
+      const pendingAccount = account
+      $('loading').textContent = 'Conexão interrompida. Reconectando automaticamente…'
+      setTimeout(() => { if (account === pendingAccount) void init() }, 5000)
+    } else $('loading').textContent = error.message
+  }
 }
 function setStatus(id, message = '', failed = false) {
   const status = $(id)
@@ -856,7 +875,8 @@ async function loadStudyState(identifier) {
   try {
     const data = await api('/estudos/' + encodeURIComponent(identifier))
     if (identifier !== currentStudy) return
-    const changed = !studyState || studyState.done !== data.done || studyState.total !== data.total
+    const changed = !studyState || studyState.done !== data.done || studyState.total !== data.total ||
+      studyState.state !== data.state || studyState.progress?.updated_at !== data.progress?.updated_at
     studyState = data
     renderStudyProgress(data)
     $('study-retry').hidden = account?.role !== 'admin' || !['waiting', 'blocked', 'failed', 'review'].includes(data.state)
@@ -873,9 +893,11 @@ async function loadStudyState(identifier) {
     }
   } catch (error) {
     if (identifier === currentStudy) {
-      setStatus('study-state', error.message, true)
       setStatus('study-activity')
-      if (error instanceof TypeError) studyTimer = setTimeout(() => void loadStudyState(identifier), 5000)
+      if (isConnectionError(error)) {
+        setStatus('study-state', 'Conexão interrompida. Reconectando automaticamente…')
+        studyTimer = setTimeout(() => void loadStudyState(identifier), 5000)
+      } else setStatus('study-state', error.message, true)
     }
   }
 }
@@ -911,7 +933,9 @@ async function loadStudyRole() {
         part.material.questions.forEach((question, index) =>
           studyItems.push({ key: part.id + ':' + index, question, bucket: section.bucket }))
         return '<details class="source" data-lesson="' + esc(part.id) + '"' + (openParts.has(part.id) ? ' open' : '') +
-          '><summary>' + esc(part.title) + '</summary>' +
+          '><summary>' + esc(part.title) + (part.material.partial ? ' · material parcial' : '') + '</summary>' +
+          (part.material.partial ? '<p class="meta">' + part.material.questions.length + ' de ' + part.count +
+            ' questões prontas nesta aula.</p>' : '') +
           '<p><a href="/api/editais/importados/' + encodeURIComponent(identifier) + '?visualizar=true#page=' + part.page +
           '" target="_blank" rel="noopener">Referência no edital · p. ' + part.page + '</a></p>' +
           part.material.paragraphs.map(paragraph => '<p>' + esc(paragraph) + '</p>').join('') +
@@ -1163,7 +1187,12 @@ async function bootstrap() {
       $('auth-panel').hidden = false
       $('auth-email').focus()
     }
-  } catch (error) { $('loading').textContent = error.message }
+  } catch (error) {
+    if (isConnectionError(error)) {
+      $('loading').textContent = 'Conexão interrompida. Reconectando automaticamente…'
+      setTimeout(() => void bootstrap(), 5000)
+    } else $('loading').textContent = error.message
+  }
 }
 
 void bootstrap()

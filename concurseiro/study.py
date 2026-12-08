@@ -5,7 +5,7 @@ import json
 import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from threading import Event, Lock
 from urllib import request
@@ -49,6 +49,10 @@ class OllamaActionRequired(OllamaUnavailable):
 
 
 class GenerationError(Exception):
+    pass
+
+
+class LessonTimeout(GenerationError):
     pass
 
 
@@ -446,6 +450,7 @@ def generate_lesson(part):
         "Em paragraphs, escreva de 2 a 5 parágrafos de prosa, com 2 a 4 frases cada e sem títulos isolados. "
         "Use recap para uma síntese em frases completas. Evite listas de leis sem fonte."
     )
+    timed_out = False
     for instruction in (guidance, guidance + " Use três parágrafos curtos: conceito, aplicação e revisão."):
         try:
             draft = ollama(LessonDraft, instruction, part["title"] + "\n" + part["text"])
@@ -453,8 +458,10 @@ def generate_lesson(part):
             if len(paragraphs) >= 2 and all(15 <= len(paragraph) <= 1600 for paragraph in paragraphs):
                 return draft.model_copy(update={"paragraphs": paragraphs})
         except (GenerationError, OllamaTimeout) as exc:
+            timed_out = timed_out or isinstance(exc, OllamaTimeout)
             LOG.info("Explicação precisa ser refeita em %s: %s", part["id"], exc)
-    raise GenerationError(
+    error = LessonTimeout if timed_out else GenerationError
+    raise error(
         f"{part['title']}: o Ollama não completou a explicação após duas tentativas. "
         "O administrador pode retomar em «Tentar gerar novamente»."
     )
@@ -528,7 +535,7 @@ def development(part, file, stop, report):
             single_question = True
             attempts_without_progress += 1
             if timeouts >= 2:
-                raise GenerationError(
+                raise LessonTimeout(
                     f"{part['title']}: o Ollama excedeu o tempo duas vezes. "
                     f"{len(questions)} de {part['count']} questões salvas. "
                     "O administrador pode retomar em «Tentar gerar novamente»."
@@ -599,7 +606,10 @@ class StudyQueue:
             state = self.state(identifier)
             if state["state"] in {"ready", "skipped"} or (state["state"] in {"review", "failed", "blocked"} and not retry):
                 return
-            if state["state"] in {"running", "review", "failed", "blocked"}:
+            if not retry and state.get("retry_at", "") > datetime.now(timezone.utc).isoformat():
+                return
+            state.pop("retry_at", None)
+            if state["state"] in {"running", "review", "failed", "blocked", "waiting"}:
                 state = {**state, "state": "queued", "message": None}
                 state.pop("progress", None)
                 self.save_state(self.state_path(identifier), state)
@@ -642,7 +652,7 @@ class StudyQueue:
                     try:
                         development(part, target, self.stop, lambda stage, done=0: report(stage, part, done))
                     except GenerationError as exc:
-                        pending.append(str(exc))
+                        pending.append(exc)
                         LOG.warning("Aula pendente no edital %s: %s", identifier, exc)
                         continue
                     if not target.is_file():
@@ -652,9 +662,14 @@ class StudyQueue:
                     self.save_state(path, state)
             if pending:
                 count = len(pending)
-                message = pending[0] if count == 1 else f"{count} aulas pendentes. {pending[0]}"
                 state.pop("progress", None)
-                self.save_state(path, {**state, "state": "failed", "message": message})
+                if any(isinstance(error, LessonTimeout) for error in pending):
+                    retry_at = datetime.now(timezone.utc) + timedelta(minutes=2)
+                    message = f"Aulas pendentes: {count}. A fila retomará automaticamente após a espera do Ollama."
+                    self.save_state(path, {**state, "state": "waiting", "message": message, "retry_at": retry_at.isoformat()})
+                else:
+                    message = str(pending[0]) if count == 1 else f"{count} aulas pendentes. {pending[0]}"
+                    self.save_state(path, {**state, "state": "failed", "message": message})
             else:
                 self.save_state(path, {**state, "state": "ready"})
         except ForReview as exc:
@@ -695,8 +710,19 @@ class StudyQueue:
 
     def material(self, part):
         file = self.material_path(part["id"])
-        if file.is_file():
+        try:
             return json.loads(file.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            pass
+        try:
+            checkpoint = json.loads(file.with_suffix(".rascunho.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            # A geração pode ter concluído a aula entre as duas leituras.
+            try:
+                return json.loads(file.read_text(encoding="utf-8"))
+            except FileNotFoundError:
+                return None
+        return {**checkpoint["draft"], "questions": checkpoint["questions"], "partial": True}
 
     def public_role(self, identifier, role_id):
         role = self.role(identifier, role_id)
