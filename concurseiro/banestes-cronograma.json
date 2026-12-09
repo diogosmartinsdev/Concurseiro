@@ -13,6 +13,16 @@
         "title": "Conhecimentos Gerais e prática",
         "count": 2,
         "topic": "Português: ortografia e acentuação + questões FCC do tema e registro de erros."
+      },
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "CMMI-DEV v2.0 (níveis e áreas de prática) e MR-MPS-SW 2023 (níveis G a A)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: ortografia e acentuação + questões FCC do tema e registro de erros."
       }
     ],
     "questions": [
@@ -75,6 +85,66 @@
         ],
         "answer": 2,
         "explanation": "Pôde, com circunflexo diferencial, indica o pretérito perfeito. Pode, sem acento, indica presente."
+      },
+      {
+        "prompt": "No modelo CMMI-DEV v2.0, qual nível de maturidade se caracteriza pela adoção de um conjunto padrão de processos na organização, adaptado (tailored) para cada projeto conforme suas necessidades e contexto?",
+        "options": [
+          "Nível 1 (Initial)",
+          "Nível 2 (Managed)",
+          "Nível 3 (Defined)",
+          "Nível 4 (Quantitatively Managed)",
+          "Nível 5 (Optimizing)"
+        ],
+        "answer": 2,
+        "explanation": "O Nível 3 (Defined) estabelece um conjunto padrão de processos organizacionais e sua adaptação (tailoring) para cada projeto, enquanto o Nível 2 foca no gerenciamento no âmbito do projeto."
+      },
+      {
+        "prompt": "Segundo o Guia Geral MPS de Software:2023, quais processos de projeto são exigidos no primeiro nível de maturidade (Nível G) do MR-MPS-SW?",
+        "options": [
+          "Verificação e Validação (VV) e Integração do Produto (ITP)",
+          "Gerência de Projetos (GPR) e Engenharia de Requisitos (REQ)",
+          "Projeto e Construção do Produto (PCP) e Integração do Produto (ITP)",
+          "Gerência de Decisões (GDE) e Gerência de Configuração (GCO)",
+          "Gerência de Configuração (GCO) e Gerência de Projetos (GPR)"
+        ],
+        "answer": 1,
+        "explanation": "Na edição de 2023, a Tabela 1 do guia lista Gerência de Projetos (GPR) e Engenharia de Requisitos (REQ) no nível G, Parcialmente Gerenciado. O nome Gerência de Requisitos (GRE) aparece em edições anteriores."
+      },
+      {
+        "prompt": "No modelo CMMI-DEV v2.0, o controle estatístico e quantitativo de subprocessos críticos para alcançar objetivos mensuráveis de qualidade e desempenho de processo corresponde a qual nível de maturidade?",
+        "options": [
+          "Nível 1 (Initial)",
+          "Nível 2 (Managed)",
+          "Nível 3 (Defined)",
+          "Nível 4 (Quantitatively Managed)",
+          "Nível 5 (Optimizing)"
+        ],
+        "answer": 3,
+        "explanation": "O Nível 4 (Quantitatively Managed) aplica técnicas estatísticas e quantitativas a subprocessos selecionados que impactam a qualidade e o desempenho. O Nível 5 (Optimizing) foca na melhoria contínua proativa e análise causal."
+      },
+      {
+        "prompt": "Assinale a alternativa em que todas as palavras estão grafadas corretamente segundo a ortografia oficial e as regras de hifenização vigentes:",
+        "options": [
+          "micro-ondas, anti-inflamatório, autorregular",
+          "microondas, antiinflamatório, auto-regular",
+          "micro-ondas, antiinflamatório, auto-regular",
+          "microondas, anti-inflamatório, autorregular",
+          "micro-ondas, anti-inflamatório, auto-regular"
+        ],
+        "answer": 0,
+        "explanation": "Usa-se hífen quando o prefixo termina na mesma vogal em que começa o segundo elemento (micro-ondas, anti-inflamatório). Já quando o prefixo termina em vogal e o segundo elemento começa por r, dobra-se o r sem hífen (autorregular)."
+      },
+      {
+        "prompt": "De acordo com as regras vigentes de acentuação gráfica da Língua Portuguesa, assinale a alternativa em que todas as palavras estão grafadas corretamente.",
+        "options": [
+          "idéia, assembleia, herói, baú",
+          "chapéu, tórax, saúde, parabéns",
+          "heróico, jiboia, pôde, feiura",
+          "vôo, êxito, órgão, nível",
+          "paranóia, saída, país, tríplex"
+        ],
+        "answer": 1,
+        "explanation": "Na alternativa B, chapéu tem ditongo aberto em oxítona, tórax é paroxítona terminada em x, saúde tem u tônico em hiato e parabéns é oxítona terminada em ens. As outras alternativas trazem as grafias desatualizadas idéia, heróico, vôo e paranóia, hoje escritas ideia, heroico, voo e paranoia."
       }
     ]
   },
