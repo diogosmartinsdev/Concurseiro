@@ -1,0 +1,245 @@
+{
+  "3cec3976e399447ffa974680": {
+    "paragraphs": [
+      "Requisitos funcionais descrevem o comportamento esperado, como registrar a solicitação de um cliente. Atributos de qualidade descrevem como o sistema deve funcionar, por exemplo, responder dentro de um tempo medido sob certa carga. Um requisito claro tem critério de aceitação e vínculo com o teste que demonstra seu atendimento.",
+      "Use BPMN para representar o fluxo de trabalho, com participantes, atividades e decisões. Use UML para modelar aspectos do sistema, por exemplo a estrutura de classes ou a troca de mensagens numa sequência. Um dicionário de dados esclarece o significado, o formato e as restrições de cada campo. A rastreabilidade liga esses elementos ao requisito que motivou seu uso.",
+      "No Scrum, Sprint Review reúne participantes para inspecionar o resultado e discutir adaptações. Na retrospectiva, a equipe reflete sobre como melhorar seu trabalho. Kanban ajuda a visualizar o fluxo e limitar trabalho em andamento. Em XP, testes e integração frequente encurtam o retorno sobre cada mudança.",
+      "Teste unitário examina uma pequena unidade. Teste de integração verifica a colaboração entre componentes. Teste de aceitação verifica as condições acordadas com o negócio. Teste de carga observa o comportamento sob demanda especificada e teste de estresse ultrapassa condições normais para estudar limites. Versionamento semântico distingue quebra de compatibilidade, funcionalidade compatível e correção compatível."
+    ],
+    "recap": "Em questões de prova, identifique se o enunciado fala de processo, requisito, representação do sistema ou tipo de teste.",
+    "questions": [
+      {
+        "prompt": "Uma equipe quer verificar se seu serviço de cadastro conversa corretamente com o banco de dados. Qual teste atende diretamente ao objetivo?",
+        "options": [
+          "Teste unitário de um formatador",
+          "Teste de integração entre o serviço e o banco",
+          "Teste de usabilidade com usuários",
+          "Teste de estresse acima da carga prevista",
+          "Revisão visual do diagrama BPMN"
+        ],
+        "answer": 1,
+        "explanation": "O teste de integração verifica a interação entre duas partes reais do sistema."
+      },
+      {
+        "prompt": "Que artefato ajuda a identificar quais testes precisarão ser revistos quando um requisito mudar?",
+        "options": [
+          "Ata de retrospectiva",
+          "Inventário de computadores",
+          "Plano de comunicação externo",
+          "Matriz de rastreabilidade",
+          "Gráfico de uso de CPU"
+        ],
+        "answer": 3,
+        "explanation": "A matriz vincula requisitos a artefatos como testes e itens de implementação, ajudando a identificar impactos."
+      }
+    ]
+  },
+  "424b0fffdbf6468958f532e0": {
+    "paragraphs": [
+      "Governança orienta prioridades, responsabilidades e controle de resultados. A gestão organiza a execução. Compare o objetivo do negócio com indicadores de serviço, risco e custo. Um SLA descreve um compromisso de serviço com quem o utiliza, enquanto um OLA pode definir compromissos internos que sustentam esse SLA. TCO inclui custos ao longo da vida da solução, inclusive operação e manutenção.",
+      "Encapsulamento protege a representação interna de um objeto por meio de operações controladas. Uma interface estabelece o contrato que o código cliente espera. Polimorfismo permite trocar implementações compatíveis com esse contrato. Sobrescrita redefine o comportamento herdado, enquanto sobrecarga permite variações de assinatura quando a linguagem oferece esse recurso.",
+      "Pelo princípio de inversão de dependência, a lógica de negócio pode depender de uma abstração de repositório, cuja implementação concreta é injetada. Isso permite testar a regra com um repositório substituto e integrar a persistência em outro teste. TDD usa um ciclo de teste que falha, implementação mínima e melhoria de estrutura. BDD descreve comportamentos esperados em exemplos do negócio."
+    ],
+    "recap": "Compare responsabilidades, indicadores e contratos. Ao revisar código, verifique se a mudança preserva regras de negócio e comportamento testável.",
+    "questions": [
+      {
+        "prompt": "Qual indicador inclui aquisição, operação, manutenção e descarte para comparar duas soluções?",
+        "options": [
+          "TCO",
+          "SLA",
+          "OLA",
+          "Tempo de atividade",
+          "Prazo de entrega"
+        ],
+        "answer": 0,
+        "explanation": "O custo total de propriedade considera custos em todo o ciclo de vida."
+      },
+      {
+        "prompt": "Uma regra de negócio depende da interface Repositório e recebe uma implementação por configuração. Qual princípio SOLID aparece mais diretamente?",
+        "options": [
+          "Responsabilidade única",
+          "Segregação de interfaces",
+          "Substituição de Liskov",
+          "Aberto para extensão e fechado para modificação",
+          "Inversão de dependência"
+        ],
+        "answer": 4,
+        "explanation": "A regra de negócio depende de uma abstração, e a implementação concreta se adapta a esse contrato."
+      }
+    ]
+  },
+  "1643394e0df78c69edfac93d": {
+    "paragraphs": [
+      "Na modelagem relacional, chaves primárias identificam linhas e chaves estrangeiras representam vínculos. A normalização reduz redundâncias e anomalias de atualização. Uma transação reúne mudanças que devem ter resultado coerente. Em uma transferência contábil, por exemplo, a escrita do débito e a do crédito precisam ser tratadas como uma unidade.",
+      "Uma CTE nomeia uma consulta auxiliar. Uma função de janela pode numerar ou agregar linhas por grupo mantendo a granularidade do resultado. Por exemplo, ROW_NUMBER com PARTITION BY agência permite ordenar operações dentro de cada agência sem condensar o conjunto como faria um GROUP BY.",
+      "Na modelagem dimensional, uma tabela de fatos registra eventos e medidas em determinada granularidade. As dimensões fornecem contexto, como tempo, produto e agência. Defina primeiro o que uma linha do fato representa. O esquema estrela usa ligações diretas do fato às dimensões.",
+      "Uma API deve ter contrato claro sobre métodos, parâmetros, códigos de resposta e paginação. A idempotência depende do efeito pretendido de repetir a operação. Em interfaces web, dê nomes acessíveis a campos, mantenha o foco visível e confira a navegação por teclado. No mobile-first, priorize conteúdo e ações nas telas menores."
+    ],
+    "recap": "Revise chaves, transações, granularidade, janelas SQL e contratos de API.",
+    "questions": [
+      {
+        "prompt": "Qual recurso SQL permite numerar cada operação por valor dentro de sua agência e manter todas as linhas?",
+        "options": [
+          "GROUP BY sem agregação",
+          "Função de janela com partição por agência",
+          "Comando GRANT",
+          "Restrição de chave estrangeira",
+          "CREATE VIEW sem lógica de ordenação"
+        ],
+        "answer": 1,
+        "explanation": "A janela trabalha sobre as linhas relacionadas a cada linha de saída, preservando os detalhes."
+      },
+      {
+        "prompt": "Qual é a primeira decisão ao modelar uma tabela de fatos de vendas?",
+        "options": [
+          "Qual navegador será usado",
+          "Qual será a ordem dos nomes das colunas",
+          "O que cada linha do fato representa",
+          "Qual conta será administradora",
+          "Qual cor aparecerá no painel"
+        ],
+        "answer": 2,
+        "explanation": "A granularidade orienta quais medidas e dimensões podem ser interpretadas corretamente."
+      }
+    ]
+  },
+  "f4d959bd530b60bee2e12af1": {
+    "paragraphs": [
+      "Separe a lógica de negócio das decisões de interface e infraestrutura. Em uma arquitetura hexagonal, portas descrevem como o núcleo conversa com o exterior, e adaptadores implementam detalhes como HTTP ou armazenamento. Em mensageria, um consumidor pode receber o mesmo evento mais de uma vez e deve evitar repetir efeitos indevidos.",
+      "Timeout limita a espera. Retry repete uma tentativa sob critérios, com intervalo e número máximo. Circuit breaker interrompe temporariamente chamadas para uma dependência que está falhando. Logs registram eventos, métricas descrevem medidas ao longo do tempo e traces ajudam a seguir uma solicitação através de componentes.",
+      "CI integra alterações e executa verificações frequentes. Entrega contínua mantém o software em condições de publicação. Canary disponibiliza a mudança inicialmente a uma parcela do público e observa indicadores antes de ampliar. Blue/green mantém ambientes separados e permite alternar o tráfego entre eles.",
+      "Thread é uma unidade de execução dentro de um processo. Threads do mesmo processo costumam compartilhar memória. Deadlock pode ocorrer quando operações ficam bloqueadas esperando recursos mantidos umas pelas outras. Starvation ocorre quando uma operação é repetidamente preterida e não consegue avançar."
+    ],
+    "recap": "Para cada falha de exemplo, identifique se ela pede limite de espera, proteção contra repetição de efeitos, isolamento ou estratégia de implantação.",
+    "questions": [
+      {
+        "prompt": "Qual mecanismo evita continuar chamando por algum tempo uma dependência que vem falhando?",
+        "options": [
+          "Versionamento semântico",
+          "Cache de navegador",
+          "Circuit breaker",
+          "Diagrama de classes",
+          "Particionamento horizontal"
+        ],
+        "answer": 2,
+        "explanation": "O circuit breaker interrompe temporariamente as chamadas após falhas, dando tempo para recuperar a dependência."
+      },
+      {
+        "prompt": "Uma versão foi liberada primeiro para 5% dos usuários, com métricas observadas antes da expansão. Qual é a estratégia?",
+        "options": [
+          "Canary",
+          "Rollback imediato",
+          "Teste unitário",
+          "Commit squash",
+          "Replicação síncrona"
+        ],
+        "answer": 0,
+        "explanation": "Uma liberação canary expõe a nova versão a uma fatia pequena para observar seu comportamento real."
+      }
+    ]
+  },
+  "f224a82332db084183e9a375": {
+    "paragraphs": [
+      "Em TCP/IP, diferencie endereço de rede, transporte e protocolo de aplicação. IP encaminha pacotes. O TCP fornece fluxo confiável e ordenado. UDP envia datagramas sem as garantias de ordem ou retransmissão do TCP. DNS resolve nomes e outros registros, enquanto DHCP fornece parâmetros de configuração de rede.",
+      "Uma VLAN separa domínios de camada 2 em uma infraestrutura compartilhada. OSPF é usado para roteamento dentro de um domínio administrativo. BGP é importante nas trocas entre sistemas autônomos e na aplicação de políticas de roteamento. Fibra e cobre têm características diferentes, e o alcance depende do padrão e do meio utilizados.",
+      "Observe latência, variação da latência, perda e vazão. A voz em tempo real é sensível a atrasos e à variação dos tempos de chegada. QoS pode priorizar tráfego quando há disputa por recursos. Em SNMP, um gerente consulta informações disponibilizadas por agentes, organizadas por objetos descritos em MIBs.",
+      "Para diagnóstico operacional, combine observação de métricas com eventos dos serviços. Separe a resolução de nomes, a conexão de transporte e a resposta da aplicação. Em administração de servidores, revise a função de serviços web, de aplicação, de correio e de acesso remoto seguro."
+    ],
+    "recap": "Associe cada protocolo ao problema que resolve. Em desempenho, diferencie latência, perda, jitter e vazão.",
+    "questions": [
+      {
+        "prompt": "Qual serviço normalmente entrega endereço, máscara e outras opções de rede aos clientes automaticamente?",
+        "options": [
+          "DNS",
+          "SMTP",
+          "DHCP",
+          "IMAP",
+          "SNMP"
+        ],
+        "answer": 2,
+        "explanation": "O DHCP distribui parâmetros de rede aos clientes. O DNS atende consultas sobre nomes e registros."
+      },
+      {
+        "prompt": "Chamadas de voz têm atrasos irregulares apesar de a taxa média de transmissão estar adequada. Que medida descreve a irregularidade?",
+        "options": [
+          "Jitter",
+          "Tamanho do domínio",
+          "Contagem de permissões",
+          "Número de interfaces",
+          "Quantidade de registros DNS"
+        ],
+        "answer": 0,
+        "explanation": "Jitter mede a variação do atraso entre pacotes e afeta a reprodução de voz em tempo real."
+      }
+    ]
+  },
+  "de9ba3ef3d5ffc81a3e4a286": {
+    "paragraphs": [
+      "Segurança da informação exige controles combinados. Autenticação verifica identidade, autorização verifica permissão e auditoria registra ações para responsabilização. MFA combina fatores distintos. RBAC associa permissões a funções. Em Zero Trust, uma posição na rede, por si só, não justifica confiança implícita.",
+      "Criptografia trata da proteção do conteúdo conforme seu mecanismo. Um hash fornece um resumo que pode apoiar verificações de integridade. Uma assinatura digital pode apoiar verificação de origem e integridade. Um certificado associa uma chave pública a uma identidade sob um sistema de confiança.",
+      "Na defesa em profundidade, combine controles de rede, identidade, aplicação e dispositivo. SIEM organiza e correlaciona eventos de fontes diferentes. EDR concentra a atenção na detecção e resposta em dispositivos finais. A gestão de incidentes inclui preparo, análise, resposta, recuperação e revisão de oportunidades de melhoria.",
+      "OAuth 2.0 trata de autorização delegada. OpenID Connect acrescenta uma camada de identidade. Em nuvem, IaaS, PaaS e SaaS alteram o que o provedor opera e o que o cliente precisa gerir. Alta disponibilidade, backup e recuperação são objetivos diferentes e devem ser testados de acordo com os riscos do serviço."
+    ],
+    "recap": "Compare identidade, permissão, auditoria, integridade e disponibilidade. Na proteção de dados, revise as definições do edital e use a norma como referência.",
+    "questions": [
+      {
+        "prompt": "Uma pessoa autenticada tenta acessar um relatório reservado ao perfil de auditoria. Qual verificação decide se o acesso pode ser concedido?",
+        "options": [
+          "Disponibilidade",
+          "Replicação",
+          "Autorização",
+          "Anonimização",
+          "Versionamento"
+        ],
+        "answer": 2,
+        "explanation": "Autenticação verifica identidade. Autorização decide se essa identidade possui permissão sobre o recurso."
+      },
+      {
+        "prompt": "Qual ferramenta é voltada a reunir e correlacionar registros de segurança de várias fontes?",
+        "options": [
+          "Editor de código",
+          "SIEM",
+          "Balanceador de carga",
+          "Gerenciador de pacotes",
+          "Conversor HTML"
+        ],
+        "answer": 1,
+        "explanation": "Um SIEM consolida e correlaciona eventos para apoiar análise e resposta de segurança."
+      }
+    ]
+  },
+  "f61887490dc7df34cdf859a0": {
+    "paragraphs": [
+      "Git registra o histórico do código. Use alterações pequenas, commits com contexto e revisão antes de integrar. Em um fluxo colaborativo, uma pull request permite revisar a implementação junto com critérios de aceitação, testes e efeitos em documentação e dados.",
+      "No Kubernetes, um Deployment declara um estado desejado para réplicas e atualizações de aplicações compatíveis com esse controlador. Um Service fornece um ponto estável de acesso a um conjunto de Pods. Rancher pode centralizar a gestão de ambientes Kubernetes. Diferencie a ferramenta de gestão do controlador que executa a reconciliação.",
+      "Em uma implantação, acompanhe se as instâncias estão aptas a receber tráfego, se a nova versão mantém os indicadores e como desfazer a publicação se ela falhar. Documente requisitos e expectativas de operação. Na leitura de inglês técnico, identifique o verbo e o objeto da frase, especialmente termos como desired state, rolling update e readiness."
+    ],
+    "recap": "Relacione requisito, revisão, automação e verificação após a implantação.",
+    "questions": [
+      {
+        "prompt": "Qual objeto do Kubernetes descreve a quantidade desejada de réplicas de uma aplicação e como atualizá-las?",
+        "options": [
+          "Service",
+          "Deployment",
+          "Namespace",
+          "ConfigMap",
+          "Secret"
+        ],
+        "answer": 1,
+        "explanation": "O Deployment gerencia réplicas da aplicação e sua atualização declarativa."
+      },
+      {
+        "prompt": "Em um pipeline, o que significa verificar readiness antes de encaminhar tráfego a uma instância?",
+        "options": [
+          "Checar se a instância está apta a receber solicitações",
+          "Descartar o histórico dos commits",
+          "Aumentar o número de contas administrativas",
+          "Reiniciar a estação do desenvolvedor",
+          "Desativar a integração contínua"
+        ],
+        "answer": 0,
+        "explanation": "Readiness verifica se a instância está pronta para receber tráfego, mesmo que o processo já tenha iniciado."
+      }
+    ]
+  }
+}

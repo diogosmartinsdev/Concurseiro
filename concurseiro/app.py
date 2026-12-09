@@ -226,7 +226,8 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
     scan_task = None
 
     def sync_studies():
-        for row in catalog.imported():
+        rows = sorted(catalog.imported(), key=lambda row: row["id"] != studies.priority_document)
+        for row in rows:
             studies.enqueue(row["id"], catalog.pdf_path(row["id"]))
 
     async def retry_waiting_studies():

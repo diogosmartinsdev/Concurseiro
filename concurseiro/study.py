@@ -22,7 +22,9 @@ FAST_MODEL = "qwen2.5:1.5b"
 VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
-REVIEWED_LESSONS = json.loads(Path(__file__).with_name("banescor-aulas.json").read_text(encoding="utf-8"))
+REVIEWED_LESSONS = {}
+for filename in ("banescor-aulas.json", "banestes-ti-aulas.json"):
+    REVIEWED_LESSONS.update(json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8")))
 ROLE_CODE = r"(?:\d{1,3}|[A-Z]\d{2}|[A-Z]{2,4}\d{0,3})"
 TABLE_CODE = re.compile(r"(?:\d{2}|[A-Z]\d{2})")
 OBJECTIVE_LABELS = {"objetiva", "prova objetiva"}
@@ -581,6 +583,7 @@ def development(part, file, stop, report):
 class StudyQueue:
     def __init__(self, root):
         self.root = root
+        self.priority_document, _, self.priority_role = os.getenv("CONCURSEIRO_PRIORIDADE_ESTUDO", "").partition(":")
         self.content = root / "aulas"
         self.content.mkdir(parents=True, exist_ok=True)
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="concurseiro-estudo")
@@ -650,7 +653,16 @@ class StudyQueue:
             if plan is None:
                 report("reading")
                 plan = extract_plan(pdf)
-            unique = {part["id"]: part for role in plan["roles"] for section in role["sections"] for part in section["parts"]}
+            unique = {}
+            if identifier == self.priority_document:
+                role = next((item for item in plan["roles"] if item["id"] == self.priority_role), None)
+                if role:
+                    sections = sorted(role["sections"], key=lambda section: section["bucket"] != "especificos")
+                    unique.update((part["id"], part) for section in sections for part in section["parts"])
+            for role in plan["roles"]:
+                for section in role["sections"]:
+                    for part in section["parts"]:
+                        unique.setdefault(part["id"], part)
             state.update(done=sum(self.material_path(part).is_file() for part in unique),
                          total=len(unique), plan=plan)
             pending = []
@@ -731,7 +743,8 @@ class StudyQueue:
             try:
                 return json.loads(file.read_text(encoding="utf-8"))
             except FileNotFoundError:
-                return None
+                reviewed = REVIEWED_LESSONS.get(part["id"])
+                return {**reviewed, "partial": True} if reviewed else None
         return {**checkpoint["draft"], "questions": checkpoint["questions"], "partial": True}
 
     def public_role(self, identifier, role_id):

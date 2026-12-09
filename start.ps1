@@ -4,6 +4,7 @@ param(
     [string]$Retificacao = 'C:\Concursos - Editais\concurso-inb-retificacao-do-edital.pdf',
     [ValidateRange(1024,65535)][int]$Port = 8090,
     [switch]$Rapido,
+    [ValidatePattern('^[a-z0-9-]+:[A-Z0-9]+$')][string]$PrioridadeEstudo,
     [switch]$Lan,
     [string]$Ip
 )
@@ -34,7 +35,9 @@ if ($Lan) {
 }
 Push-Location $PSScriptRoot
 $previousFastMode = $env:CONCURSEIRO_ESTUDO_RAPIDO
+$previousPriority = $env:CONCURSEIRO_PRIORIDADE_ESTUDO
 try {
+    $env:CONCURSEIRO_PRIORIDADE_ESTUDO = $PrioridadeEstudo
     $env:CONCURSEIRO_ESTUDO_RAPIDO = if ($Rapido) { '1' } else { '0' }
     if ($Rapido) { Write-Host 'Modo rapido do Ollama para aulas e questoes: qwen2.5:1.5b' }
     Write-Host "No PC: http://localhost:$Port"
@@ -42,6 +45,7 @@ try {
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 } finally {
     $env:CONCURSEIRO_ESTUDO_RAPIDO = $previousFastMode
+    $env:CONCURSEIRO_PRIORIDADE_ESTUDO = $previousPriority
     Pop-Location
     Remove-Item Env:CONCURSEIRO_AUTH -ErrorAction SilentlyContinue
 }
