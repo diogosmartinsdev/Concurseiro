@@ -31,6 +31,42 @@
         ],
         "answer": 3,
         "explanation": "A matriz vincula requisitos a artefatos como testes e itens de implementação, ajudando a identificar impactos."
+      },
+      {
+        "prompt": "A equipe pretende reorganizar o fluxo de análise de crédito. Considere:\nI. Um gateway exclusivo pode encaminhar o fluxo para uma de várias saídas.\nII. Um diagrama de sequência UML mostra mensagens na ordem em que ocorrem.\nIII. Um teste de aceitação verifica apenas a implementação interna de uma classe.\nEstão corretas apenas as afirmativas",
+        "options": [
+          "I.",
+          "II.",
+          "I e II.",
+          "I e III.",
+          "II e III."
+        ],
+        "answer": 2,
+        "explanation": "I e II descrevem BPMN e UML. A aceitação verifica os critérios acordados para o produto, além da implementação de uma unidade."
+      },
+      {
+        "prompt": "A versão pública 2.6.4 de uma API ganhará um filtro opcional que preserva os contratos existentes. Pelo versionamento semântico, a próxima versão adequada é",
+        "options": [
+          "2.6.5.",
+          "2.7.0.",
+          "3.0.0.",
+          "2.6.0.",
+          "1.7.0."
+        ],
+        "answer": 1,
+        "explanation": "A inclusão de funcionalidade compatível incrementa a versão menor e zera a correção."
+      },
+      {
+        "prompt": "Durante a Sprint Review, usuários demonstram que uma etapa do fluxo planejado cria retrabalho. A atividade compatível com esse evento é",
+        "options": [
+          "Alterar a meta da Sprint já encerrada.",
+          "Usar o encontro para distribuir as tarefas individuais da próxima Sprint.",
+          "Auditar apenas a aderência às cerimônias do Scrum.",
+          "Aprovar a implementação sem examinar o incremento.",
+          "Inspecionar o resultado com os interessados e discutir adaptações do Product Backlog."
+        ],
+        "answer": 4,
+        "explanation": "A Review inspeciona o resultado e orienta adaptações. A retrospectiva tem foco no modo de trabalho da equipe."
       }
     ]
   },
@@ -65,6 +101,42 @@
         ],
         "answer": 4,
         "explanation": "A regra de negócio depende de uma abstração, e a implementação concreta se adapta a esse contrato."
+      },
+      {
+        "prompt": "Um SLA prevê atendimento em até duas horas. Para sustentar esse prazo, duas áreas internas concordam que a triagem deverá responder em até vinte minutos. Esse segundo acordo é um",
+        "options": [
+          "indicador de ROI.",
+          "plano diretor de TIC.",
+          "SLA com o cliente.",
+          "OLA entre equipes internas.",
+          "orçamento de CAPEX."
+        ],
+        "answer": 3,
+        "explanation": "O OLA é um acordo operacional interno que pode apoiar o cumprimento do SLA."
+      },
+      {
+        "prompt": "Considere o trecho Python 3:\nvalores = [2, 5, 8, 11]\nsoma = 0\nfor n in valores:\n    if n % 2 == 0:\n        soma += n // 2\n    else:\n        soma -= 1\nO valor de soma após o laço é",
+        "options": [
+          "3.",
+          "4.",
+          "5.",
+          "7.",
+          "8."
+        ],
+        "answer": 0,
+        "explanation": "As contribuições são +1, −1, +4 e −1, resultando em 3."
+      },
+      {
+        "prompt": "Em Java, uma subclasse implementa novamente um método de instância herdado, com a mesma assinatura e tipo de retorno compatível. Uma referência do tipo da superclasse aponta para a instância da subclasse. Ao chamar o método, ocorre",
+        "options": [
+          "Sobrecarga e seleção da implementação pela assinatura do construtor.",
+          "Sobrescrita, com despacho para a implementação da subclasse.",
+          "Encapsulamento, com seleção obrigatória do método da superclasse.",
+          "Sobrecarga, desde que o retorno continue compatível.",
+          "Sobrescrita, mas a escolha depende apenas do tipo declarado da referência."
+        ],
+        "answer": 1,
+        "explanation": "Há sobrescrita de método de instância. O despacho dinâmico usa o tipo do objeto em execução."
       }
     ]
   },
@@ -100,6 +172,42 @@
         ],
         "answer": 2,
         "explanation": "A granularidade orienta quais medidas e dimensões podem ser interpretadas corretamente."
+      },
+      {
+        "prompt": "Uma tabela lancamento possui id único, conta e valor. Considere:\nSELECT id, ROW_NUMBER() OVER (PARTITION BY conta ORDER BY valor DESC, id) AS posicao\nFROM lancamento;\nCom esse comando, posicao",
+        "options": [
+          "é única entre todas as contas.",
+          "é reiniciada a cada valor distinto.",
+          "repete para as linhas com o mesmo valor.",
+          "reduz cada conta a uma linha.",
+          "é reiniciada a cada conta e identifica a ordem indicada em seu grupo."
+        ],
+        "answer": 4,
+        "explanation": "PARTITION BY separa as contas e ROW_NUMBER numera cada linha dentro da partição. id desfaz empates de valor."
+      },
+      {
+        "prompt": "Em PostgreSQL, uma transação atualiza o saldo e depois insere o lançamento. A atualização foi executada, mas a inserção falhou. Não há savepoints. Para encerrar a transação sem persistir a atualização, o comando é",
+        "options": [
+          "COMMIT.",
+          "GRANT.",
+          "ROLLBACK.",
+          "SAVEPOINT.",
+          "RELEASE SAVEPOINT."
+        ],
+        "answer": 2,
+        "explanation": "ROLLBACK desfaz as alterações ainda não confirmadas e encerra a transação."
+      },
+      {
+        "prompt": "Uma API REST recebe o mesmo PUT duas vezes para substituir a configuração de um recurso pela mesma representação. À luz da idempotência HTTP, é correto afirmar que",
+        "options": [
+          "O servidor deve retornar o mesmo código HTTP nas duas tentativas.",
+          "O efeito pretendido sobre o recurso é o mesmo que o de uma única requisição.",
+          "Nenhum registro adicional pode ser produzido no log.",
+          "A requisição precisa ser somente de leitura.",
+          "O cliente deve enviar um novo identificador de recurso a cada tentativa."
+        ],
+        "answer": 1,
+        "explanation": "A idempotência se refere ao efeito pretendido da requisição. Status e registros auxiliares podem variar."
       }
     ]
   },
@@ -135,6 +243,42 @@
         ],
         "answer": 0,
         "explanation": "Uma liberação canary expõe a nova versão a uma fatia pequena para observar seu comportamento real."
+      },
+      {
+        "prompt": "Um consumidor de fila grava uma cobrança e perde a conexão antes de confirmar o recebimento. A mensagem pode ser reenviada. Para evitar um segundo lançamento da mesma cobrança, o consumidor deve",
+        "options": [
+          "Aumentar indefinidamente o tempo de espera da fila.",
+          "Desativar todas as confirmações.",
+          "Usar o horário do reenvio como identificador de negócio.",
+          "Registrar um identificador estável do evento e verificar a unicidade junto à gravação da cobrança.",
+          "Registrar a confirmação antes de persistir qualquer alteração."
+        ],
+        "answer": 3,
+        "explanation": "A gravação atômica do evento junto ao efeito de negócio permite reconhecer a repetição sem criar uma nova cobrança."
+      },
+      {
+        "prompt": "Sobre observabilidade, considere:\nI. Métricas podem mostrar a evolução da latência de uma API.\nII. Traces ajudam a relacionar operações de uma mesma requisição entre serviços.\nIII. Logs substituem obrigatoriamente métricas e traces.\nEstão corretas apenas",
+        "options": [
+          "I e III.",
+          "I e II.",
+          "II e III.",
+          "III.",
+          "II."
+        ],
+        "answer": 1,
+        "explanation": "Métricas resumem medições e traces acompanham o percurso da requisição. Logs complementam essas duas fontes."
+      },
+      {
+        "prompt": "A tarefa T1 mantém o recurso A e espera B. A tarefa T2 mantém B e espera A. Ambas ficam bloqueadas indefinidamente nessas condições. O caso caracteriza",
+        "options": [
+          "Starvation por alocação de CPU.",
+          "Paginação por demanda.",
+          "Troca de contexto.",
+          "Escalonamento por prioridade.",
+          "Deadlock por espera circular."
+        ],
+        "answer": 4,
+        "explanation": "Cada tarefa aguarda um recurso retido pela outra, formando um ciclo de espera."
       }
     ]
   },
@@ -170,6 +314,42 @@
         ],
         "answer": 0,
         "explanation": "Jitter mede a variação do atraso entre pacotes e afeta a reprodução de voz em tempo real."
+      },
+      {
+        "prompt": "Um cliente precisa receber parâmetros de rede, resolver o nome de um serviço e, em seguida, abrir uma conexão confiável. Os mecanismos associados a essas três etapas são, respectivamente,",
+        "options": [
+          "DNS, SMTP e UDP.",
+          "ARP, DHCP e UDP.",
+          "DHCP, DNS e TCP.",
+          "DNS, DHCP e TCP.",
+          "SNMP, DNS e ICMP."
+        ],
+        "answer": 2,
+        "explanation": "DHCP distribui parâmetros, DNS resolve nomes e TCP oferece transporte confiável e ordenado."
+      },
+      {
+        "prompt": "Sobre roteamento, considere:\nI. OSPF é um protocolo de estado de enlace usado dentro de um domínio administrativo.\nII. BGP permite trocar rotas entre sistemas autônomos.\nIII. DHCP escolhe rotas interdomínios com base em políticas.\nEstão corretas apenas",
+        "options": [
+          "I e III.",
+          "II e III.",
+          "II.",
+          "I e II.",
+          "III."
+        ],
+        "answer": 3,
+        "explanation": "OSPF atende ao roteamento interno e BGP à troca de rotas entre domínios. DHCP distribui parâmetros de rede."
+      },
+      {
+        "prompt": "A equipe precisa acompanhar contadores de tráfego expostos pelos equipamentos de rede. No arranjo SNMP, é correto afirmar que",
+        "options": [
+          "O gerente consulta objetos disponibilizados pelos agentes, descritos por MIBs.",
+          "O agente consulta exclusivamente uma MIB armazenada no navegador.",
+          "O gerente traduz nomes de domínio para endereços IP.",
+          "Os objetos são definidos apenas pelo servidor DHCP.",
+          "A consulta depende de estabelecer uma sessão de correio eletrônico."
+        ],
+        "answer": 0,
+        "explanation": "Agentes disponibilizam objetos de monitoramento. Gerentes consultam esses objetos, definidos em MIBs."
       }
     ]
   },
@@ -205,6 +385,42 @@
         ],
         "answer": 1,
         "explanation": "Um SIEM consolida e correlaciona eventos para apoiar análise e resposta de segurança."
+      },
+      {
+        "prompt": "Uma aplicação deseja delegar acesso limitado a uma API e também obter informações padronizadas sobre a identidade do usuário. Os mecanismos associados são, respectivamente,",
+        "options": [
+          "OpenID Connect e DHCP.",
+          "OAuth 2.0 e OpenID Connect.",
+          "TLS e DNS.",
+          "RBAC e OAuth 2.0.",
+          "LDAP e SMTP."
+        ],
+        "answer": 1,
+        "explanation": "OAuth 2.0 fornece um quadro de autorização delegada. OpenID Connect acrescenta uma camada de identidade."
+      },
+      {
+        "prompt": "Considere:\nI. Uma assinatura digital pode verificar a integridade e a origem de uma mensagem sob condições adequadas.\nII. Um certificado digital pode vincular uma chave pública a uma identidade.\nIII. Um hash criptográfico, sozinho, permite recuperar a mensagem original.\nEstão corretas apenas",
+        "options": [
+          "I e III.",
+          "I.",
+          "II e III.",
+          "III.",
+          "I e II."
+        ],
+        "answer": 4,
+        "explanation": "Assinaturas e certificados apoiam integridade e identidade. Um hash não é um mecanismo reversível para recuperar o conteúdo."
+      },
+      {
+        "prompt": "Um banco usa um serviço gerenciado em que o provedor opera a plataforma de aplicação e a equipe cliente mantém código e configuração da aplicação. O modelo descrito é",
+        "options": [
+          "IaaS, porque a equipe administra todo o sistema operacional.",
+          "SaaS, pois o aplicativo já é fornecido pronto.",
+          "PaaS, porque a plataforma é operada pelo provedor e o cliente implanta sua aplicação.",
+          "Nuvem privada, porque o cliente mantém o código.",
+          "Multicloud, porque o provedor gerencia o ambiente."
+        ],
+        "answer": 2,
+        "explanation": "PaaS fornece uma plataforma administrada na qual o cliente implanta e opera a lógica da sua aplicação."
       }
     ]
   },
@@ -239,6 +455,42 @@
         ],
         "answer": 0,
         "explanation": "Readiness verifica se a instância está pronta para receber tráfego, mesmo que o processo já tenha iniciado."
+      },
+      {
+        "prompt": "Em um serviço Kubernetes, o processo de uma instância permanece ativo, mas o carregamento inicial dos dados ainda não terminou. Qual mecanismo é adequado para evitar o encaminhamento de tráfego durante essa fase?",
+        "options": [
+          "Apenas aumentar replicas no Deployment.",
+          "Configurar um Secret com a senha do serviço.",
+          "Mover o Pod para outro Namespace.",
+          "Configurar uma readiness probe que só indique sucesso quando a instância puder atender.",
+          "Reduzir o período de retenção dos logs."
+        ],
+        "answer": 3,
+        "explanation": "A prontidão controla se a instância deve receber tráfego. O processo ativo por si só não significa que a aplicação está pronta."
+      },
+      {
+        "prompt": "Um integrante da equipe quer desfazer o efeito de um commit já compartilhado, preservando os demais commits e o histórico da branch. A operação Git adequada é",
+        "options": [
+          "git revert.",
+          "git reset --hard para o commit anterior e envio forçado.",
+          "git stash.",
+          "git fetch.",
+          "git branch -d."
+        ],
+        "answer": 0,
+        "explanation": "git revert cria um novo commit que aplica a alteração inversa. O histórico existente continua disponível."
+      },
+      {
+        "prompt": "Um plano de implantação diz: “Roll back the deployment if the error rate exceeds the agreed threshold.” A instrução determina que a equipe deve",
+        "options": [
+          "Expandir a publicação quando o tráfego aumentar.",
+          "Reiniciar toda a infraestrutura a cada erro.",
+          "Prosseguir com o deploy se o limite de erros for ultrapassado.",
+          "Ajustar o limite ao maior erro medido.",
+          "Reverter a implantação se a taxa de erros superar o limite acordado."
+        ],
+        "answer": 4,
+        "explanation": "Roll back significa reverter. Exceeds the agreed threshold indica superar o limite acordado."
       }
     ]
   }

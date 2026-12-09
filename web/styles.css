@@ -307,3 +307,5 @@ aside h2::before { content: "🎧 " }
 .option::before { content: counter(alt, upper-alpha); flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--soft); color: var(--accent); font-weight: 750; font-size: .9rem }
 .option.is-correct { border-color: #2f9e6a }
 .option.is-correct::before { background: #2f9e6a; color: #fff; content: "✓" }
+
+.study-question-prompt { white-space: pre-wrap; overflow-wrap: anywhere }

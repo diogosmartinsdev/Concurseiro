@@ -22,9 +22,11 @@ FAST_MODEL = "qwen2.5:1.5b"
 VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
-REVIEWED_LESSONS = {}
-for filename in ("banescor-aulas.json", "banestes-ti-aulas.json"):
-    REVIEWED_LESSONS.update(json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8")))
+BANESTES_TI_LESSONS = json.loads(Path(__file__).with_name("banestes-ti-aulas.json").read_text(encoding="utf-8"))
+REVIEWED_LESSONS = {
+    **json.loads(Path(__file__).with_name("banescor-aulas.json").read_text(encoding="utf-8")),
+    **BANESTES_TI_LESSONS,
+}
 ROLE_CODE = r"(?:\d{1,3}|[A-Z]\d{2}|[A-Z]{2,4}\d{0,3})"
 TABLE_CODE = re.compile(r"(?:\d{2}|[A-Z]\d{2})")
 OBJECTIVE_LABELS = {"objetiva", "prova objetiva"}
@@ -479,6 +481,22 @@ def generate_lesson(part):
     )
 
 
+def complete_with_reviewed_questions(part, existing):
+    reviewed = REVIEWED_LESSONS.get(part["id"])
+    if not reviewed:
+        return existing
+    questions = list(existing)
+    used = {simple(question["prompt"]) for question in questions}
+    for candidate in reviewed["questions"]:
+        if len(questions) >= part["count"]:
+            break
+        key = simple(candidate["prompt"])
+        if key not in used:
+            questions.append(Question.model_validate(candidate).model_dump())
+            used.add(key)
+    return questions
+
+
 def development(part, file, stop, report):
     if file.is_file():
         return
@@ -500,16 +518,11 @@ def development(part, file, stop, report):
 
     if not checkpoint.is_file():
         save_checkpoint()
-    used = {simple(question.prompt) for question in questions}
     if reviewed_lesson:
-        for item in reviewed_lesson["questions"]:
-            if len(questions) == part["count"]:
-                break
-            key = simple(item["prompt"])
-            if key not in used:
-                questions.append(Question.model_validate(item))
-                used.add(key)
+        reviewed_questions = complete_with_reviewed_questions(part, [item.model_dump() for item in questions])
+        questions = [Question.model_validate(item) for item in reviewed_questions]
         save_checkpoint()
+    used = {simple(question.prompt) for question in questions}
 
     topics = [topic.strip() for topic in re.split(r"(?<=[.;])\s+", part["text"]) if topic.strip()]
     topics = topics or [part["title"]]
@@ -533,14 +546,21 @@ def development(part, file, stop, report):
         reference = f"{part['title']}\nTópicos para este lote:\n{focus}"
         if not single_question:
             reference += f"\n\nPrograma da aula:\n{part['text']}"
+        style = ""
+        if part["id"] in BANESTES_TI_LESSONS:
+            style = (
+                "Use um formato de questão da FCC: caso curto de trabalho, afirmativas numeradas "
+                "ou interpretação de um trecho curto de código, SQL ou saída de ferramenta, conforme o tema. "
+                "Use distratores plausíveis baseados em confusões do assunto. "
+            )
         try:
             batch = ollama(QuestionBatch, (
                 f"Crie exatamente {count} questões inéditas sobre os tópicos destacados. "
                 "Use enunciado de até 45 palavras, cinco alternativas curtas e diferentes e uma única correta. "
                 "Em answer, use 0 para a primeira alternativa e 4 para a última. "
                 "Explique em uma ou duas frases por que a resposta é correta. "
-                "Varie a situação e a posição da correta. Evite reformular estas questões anteriores:\n"
-                + previous
+                "Varie a situação e a posição da correta. "
+                + style + "Evite reformular estas questões anteriores:\n" + previous
             ), reference, compact=single_question)
         except OllamaTimeout:
             timeouts += 1
@@ -745,7 +765,8 @@ class StudyQueue:
             except FileNotFoundError:
                 reviewed = REVIEWED_LESSONS.get(part["id"])
                 return {**reviewed, "partial": True} if reviewed else None
-        return {**checkpoint["draft"], "questions": checkpoint["questions"], "partial": True}
+        questions = complete_with_reviewed_questions(part, checkpoint["questions"])
+        return {**checkpoint["draft"], "questions": questions, "partial": True}
 
     def public_role(self, identifier, role_id):
         role = self.role(identifier, role_id)

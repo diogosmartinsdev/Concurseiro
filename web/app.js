@@ -986,7 +986,7 @@ function renderImportedQuiz() {
   const selected = studyAnswers[item.key]
   const isAnswered = Number.isInteger(selected)
   questions.innerHTML = '<article class="question"><p><strong>Questão ' + (studyIndex + 1) + ' de ' + studyItems.length +
-    ' disponíveis</strong></p><p>' + esc(question.prompt) + '</p><div class="options">' +
+    ' disponíveis</strong></p><p class="study-question-prompt">' + esc(question.prompt) + '</p><div class="options">' +
     question.options.map((option, index) => '<button type="button" class="option' +
       (isAnswered && index === question.answer ? ' is-correct' : '') +
       (isAnswered && index === selected && selected !== question.answer ? ' is-incorrect' : '') +
