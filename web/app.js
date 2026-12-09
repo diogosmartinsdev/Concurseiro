@@ -517,6 +517,56 @@ $('logout').addEventListener('click', async () => {
   }
 })
 
+
+function renderQuestionPreferences(prefs) {
+  $('question-use-gemini').checked = prefs.use_gemini
+  $('question-gemini-key').value = ''
+  $('question-remove-key').hidden = !prefs.has_gemini_key
+  $('question-key-state').textContent = prefs.has_gemini_key
+    ? 'Chave protegida no servidor. Preencha apenas para substituí-la.'
+    : 'Sem chave cadastrada. O treino usa o Ollama por padrão.'
+}
+
+$('question-preferences').addEventListener('toggle', async () => {
+  if (!$('question-preferences').open || !account) return
+  const form = $('question-preferences-form')
+  const submit = form.querySelector('button[type=submit]')
+  submit.disabled = true
+  try {
+    renderQuestionPreferences(await api('/auth/question-preferences'))
+    setStatus('question-preferences-status')
+  } catch (error) {
+    setStatus('question-preferences-status', error.message, true)
+  } finally { submit.disabled = false }
+})
+
+async function saveQuestionPreferences(remove = false) {
+  const form = $('question-preferences-form')
+  const submit = form.querySelector('button[type=submit]')
+  const removeButton = $('question-remove-key')
+  submit.disabled = removeButton.disabled = true
+  try {
+    const key = $('question-gemini-key').value.trim()
+    const payload = {
+      use_gemini: !remove && $('question-use-gemini').checked,
+      remove_gemini_key: remove,
+    }
+    if (!remove && key) payload.gemini_api_key = key
+    const prefs = await api('/auth/question-preferences', payload)
+    renderQuestionPreferences(prefs)
+    setStatus('question-preferences-status', prefs.use_gemini && prefs.has_gemini_key
+      ? 'Gemini ativado para o treino diário desta conta.'
+      : 'Preferência salva. A geração pessoal pelo Gemini está desativada.')
+  } catch (error) { setStatus('question-preferences-status', error.message, true) }
+  finally { submit.disabled = removeButton.disabled = false }
+}
+
+$('question-preferences-form').addEventListener('submit', event => {
+  event.preventDefault()
+  void saveQuestionPreferences()
+})
+$('question-remove-key').addEventListener('click', () => void saveQuestionPreferences(true))
+
 $('import-progress').addEventListener('click', () => {
   try {
     let moved = 0
@@ -838,8 +888,8 @@ function showImportedStudy(identifier) {
 }
 
 
-function dailyKey(day) {
-  return 'banestes-questoes-diarias:' + day
+function dailyKey(day, bank) {
+  return 'banestes-questoes-diarias:' + (bank === 'personal' ? 'personal:' : '') + day
 }
 
 function formatStudyDate(day) {
@@ -857,7 +907,8 @@ function renderDaily() {
     (message || (state === 'ready' ? 'Treino pronto.' : 'Preparando o treino automaticamente.')) +
       ' ' + questions.length + ' de ' + total + ' questões prontas · ' + answered + ' respondidas · ' + correct + ' acertos.'
   setStatus('daily-status', status)
-  $('daily-retry').hidden = !available || state === 'ready' || state === 'running' || account?.role !== 'admin'
+  $('daily-retry').hidden = !available || state === 'ready' || state === 'running' ||
+    (dailyData.bank !== 'personal' && account?.role !== 'admin')
   $('daily-controls').hidden = !item
   $('daily-previous').disabled = dailyIndex <= 0
   $('daily-next').disabled = dailyIndex >= questions.length - 1
@@ -893,16 +944,16 @@ async function loadDaily(day) {
     }
     select.disabled = false
     select.value = result.date
-    if (dailyData?.date !== result.date) {
+    if (dailyData?.date !== result.date || dailyData?.bank !== result.bank) {
       dailyIndex = 0
-      try { dailyAnswers = JSON.parse(storage.get(dailyKey(result.date)) || '{}') || {} }
+      try { dailyAnswers = JSON.parse(storage.get(dailyKey(result.date, result.bank)) || '{}') || {} }
       catch { dailyAnswers = {} }
       $('daily-topics').innerHTML = '<p><strong>Específicos</strong> ' + esc(result.specific) +
         '</p><p><strong>Gerais e prática</strong> ' + esc(result.general) + '</p>'
     }
     const previous = dailyData
     dailyData = result
-    if (!previous || previous.date !== result.date || previous.state !== result.state ||
+    if (!previous || previous.date !== result.date || previous.bank !== result.bank || previous.state !== result.state ||
         previous.message !== result.message || previous.questions.length !== result.questions.length) renderDaily()
     if (result.state !== 'ready' && result.date <= result.today) {
       dailyTimer = setTimeout(() => void loadDaily(result.date), 5000)
@@ -936,7 +987,7 @@ $('daily-retry').addEventListener('click', async () => {
   if (!day) return
   $('daily-retry').disabled = true
   try {
-    await api('/admin/questoes-diarias/' + encodeURIComponent(day), {})
+    await api('/questoes-diarias/' + encodeURIComponent(day) + '/priorizar', {})
     await loadDaily(day)
   } catch (error) { setStatus('daily-status', error.message, true) }
   finally { $('daily-retry').disabled = false }
@@ -945,7 +996,7 @@ $('daily-question').addEventListener('click', event => {
   const option = event.target.closest('[data-daily-option]')
   if (!option || !dailyData?.questions[dailyIndex] || Number.isInteger(dailyAnswers[dailyIndex])) return
   dailyAnswers[dailyIndex] = Number(option.dataset.dailyOption)
-  storage.set(dailyKey(dailyData.date), JSON.stringify(dailyAnswers))
+  storage.set(dailyKey(dailyData.date, dailyData.bank), JSON.stringify(dailyAnswers))
   renderDaily()
 })
 $('daily-previous').addEventListener('click', () => { dailyIndex--; renderDaily() })

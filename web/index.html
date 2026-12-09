@@ -6,7 +6,7 @@
   <title>Concurseiro · Estudo para concursos</title>
   <link rel="stylesheet" href="/styles.css?v=fcc-20261209">
   <script>try{if(localStorage.getItem("tema")==="escuro"||(!localStorage.getItem("tema")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="escuro"}catch(e){}</script>
-  <script defer src="/app.js?v=cronograma-20261209"></script>
+  <script defer src="/app.js?v=gemini-conta-20261209"></script>
   <script defer src="/layout.js?v=5011854"></script>
 </head>
 <body>
@@ -126,6 +126,20 @@
             <button id="import-progress" type="button" hidden>Importar progresso anterior deste navegador</button>
           </div>
           <p id="profile-status" role="status" hidden></p>
+          <details id="question-preferences" class="lesson-detail">
+            <summary>Geração das questões</summary>
+            <form id="question-preferences-form" class="account-form">
+              <label><input id="question-use-gemini" type="checkbox"> Usar Gemini no treino diário desta conta</label>
+              <label>Chave da API do Gemini <input id="question-gemini-key" type="password" autocomplete="off" maxlength="300"></label>
+              <p id="question-key-state" class="meta"></p>
+              <p class="meta">O Gemini recebe os tópicos do cronograma. A API do Google tem limites de uso e pode gerar cobrança conforme sua conta.</p>
+              <p id="question-preferences-status" role="status" hidden></p>
+              <div class="controls">
+                <button class="primary" type="submit">Salvar preferência</button>
+                <button id="question-remove-key" type="button" hidden>Remover chave</button>
+              </div>
+            </form>
+          </details>
           <details id="delete-account-panel" class="lesson-detail" hidden>
             <summary>Excluir minha conta</summary>
             <form id="delete-account-form" class="account-form">

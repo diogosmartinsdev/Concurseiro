@@ -14,7 +14,9 @@ from pathlib import Path
 from threading import BoundedSemaphore, Lock
 
 from fastapi import HTTPException, Request, Response
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, SecretStr
+
+from concurseiro import local_key
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "data" / "contas.sqlite3"
@@ -88,7 +90,65 @@ def initialize(path):
                 expires INTEGER NOT NULL
             );
             CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
+            CREATE TABLE IF NOT EXISTS question_preferences (
+                account_id TEXT PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+                use_gemini INTEGER NOT NULL CHECK(use_gemini IN (0, 1)),
+                gemini_api_key BLOB
+            );
         """)
+
+
+
+class QuestionPreferences(BaseModel):
+    use_gemini: bool
+    gemini_api_key: SecretStr | None = None
+    remove_gemini_key: bool = False
+
+
+def question_preferences(path, account_id):
+    with closing(connect(path)) as db:
+        return db.execute(
+            "SELECT use_gemini, gemini_api_key FROM question_preferences WHERE account_id=?",
+            (account_id,),
+        ).fetchone()
+
+
+def public_question_preferences(path, account_id):
+    row = question_preferences(path, account_id)
+    return {"use_gemini": bool(row and row["use_gemini"]),
+            "has_gemini_key": bool(row and row["gemini_api_key"])}
+
+
+def gemini_accounts(path):
+    with closing(connect(path)) as db:
+        return [row[0] for row in db.execute(
+            "SELECT account_id FROM question_preferences WHERE use_gemini=1 AND gemini_api_key IS NOT NULL ORDER BY account_id"
+        )]
+
+
+def active_question_key(path, account_id):
+    row = question_preferences(path, account_id)
+    if row and row["use_gemini"] and row["gemini_api_key"]:
+        return local_key.decrypt(row["gemini_api_key"])
+    return None
+
+
+def save_question_preferences(path, account_id, payload):
+    raw = payload.gemini_api_key.get_secret_value().strip() if payload.gemini_api_key else ""
+    if raw and (payload.remove_gemini_key or len(raw) > 300 or not raw.isascii() or not raw.isprintable() or " " in raw):
+        raise HTTPException(422, "Confira a chave informada.")
+    try:
+        replacement = local_key.encrypt(raw) if raw else None
+    except OSError:
+        raise HTTPException(503, "O Windows não conseguiu proteger a chave nesta instalação.") from None
+    with closing(connect(path)) as db, db:
+        db.execute(
+            """INSERT INTO question_preferences(account_id,use_gemini,gemini_api_key) VALUES(?,?,?)
+               ON CONFLICT(account_id) DO UPDATE SET use_gemini=excluded.use_gemini,
+               gemini_api_key=CASE WHEN ? THEN NULL ELSE COALESCE(excluded.gemini_api_key,question_preferences.gemini_api_key) END""",
+            (account_id, int(payload.use_gemini), replacement, payload.remove_gemini_key),
+        )
+    return public_question_preferences(path, account_id)
 
 
 def hash_password(password, salt):
@@ -152,7 +212,7 @@ def require_admin(req):
         raise HTTPException(403, "Área exclusiva do administrador.")
 
 
-def register_routes(app, path):
+def register_routes(app, path, remove_question_bank=None):
     attempts = defaultdict(deque)
     lock = Lock()
 
@@ -215,6 +275,18 @@ def register_routes(app, path):
         response.delete_cookie(COOKIE)
         return {"ok": True}
 
+    @app.get("/api/auth/question-preferences")
+    def get_question_preferences(req: Request):
+        return public_question_preferences(path, req.state.account["id"])
+
+    @app.post("/api/auth/question-preferences")
+    def update_question_preferences(payload: QuestionPreferences, req: Request):
+        limit(req, "question-preferences", 20)
+        origin_host = req.url.hostname
+        if payload.gemini_api_key and req.url.scheme != "https" and origin_host not in {"127.0.0.1", "localhost", "::1"}:
+            raise HTTPException(400, "Cadastre a chave no próprio computador do Concurseiro ou por HTTPS.")
+        return save_question_preferences(path, req.state.account["id"], payload)
+
     @app.get("/api/auth/export")
     def export(req: Request):
         with closing(connect(path)) as db:
@@ -236,6 +308,8 @@ def register_routes(app, path):
             raise HTTPException(401, "Senha incorreta.")
         with closing(connect(path)) as db, db:
             db.execute("DELETE FROM accounts WHERE id=?", (current["id"],))
+        if remove_question_bank:
+            remove_question_bank(current["id"])
         response.delete_cookie(COOKIE)
         return {"ok": True}
 

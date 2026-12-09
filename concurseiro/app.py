@@ -267,7 +267,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         app.state.audio = queue
         catalog = notices.Notices(data_root / "editais")
         studies = study.StudyQueue(data_root / "editais" / "estudos")
-        daily_questions = daily.DailyQuestions(data_root / "editais" / "questoes-diarias")
+        daily_questions = daily.DailyQuestions(data_root / "editais" / "questoes-diarias", accounts_path)
         poll = asyncio.create_task(refresh_notices())
         study_poll = asyncio.create_task(retry_waiting_studies())
         try:
@@ -328,7 +328,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
             return JSONResponse({"detail": "Escreva uma sugestão de 5 a 2.000 caracteres."}, status_code=422)
         return await request_validation_exception_handler(req, exc)
 
-    accounts.register_routes(app, accounts_path)
+    accounts.register_routes(app, accounts_path, lambda account_id: daily_questions.remove_account(account_id))
 
     @app.get("/api/admin/sugestoes")
     def list_suggestions(req: Request):
@@ -430,20 +430,24 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         return {"ok": True}
 
     @app.get("/api/questoes-diarias")
-    def daily_quiz(day: str | None = None):
+    def daily_quiz(req: Request, day: str | None = None):
         study_pdf(daily.DOCUMENT)
         selected = day or min(max(daily.today(), min(daily.CALENDAR)), max(daily.CALENDAR))
         if selected not in daily.CALENDAR:
             raise HTTPException(404, "Data fora do cronograma.")
-        return daily_questions.public(selected)
+        owner = daily_questions.personal_account(req.state.account["id"])
+        return daily_questions.public(selected, owner)
 
     @app.post("/api/admin/questoes-diarias/{day}", status_code=202)
+    @app.post("/api/questoes-diarias/{day}/priorizar", status_code=202)
     def start_daily_quiz(req: Request, day: str):
-        accounts.require_admin(req)
+        owner = daily_questions.personal_account(req.state.account["id"])
+        if not owner:
+            accounts.require_admin(req)
         study_pdf(daily.DOCUMENT)
         if day not in daily.CALENDAR or day > daily.today():
             raise HTTPException(400, "Selecione uma data disponível do cronograma.")
-        return {"queued": daily_questions.enqueue(day, manual=True)}
+        return {"queued": daily_questions.enqueue(day, manual=True, owner=owner)}
 
     @app.get("/api/estudos/{identifier}/cargos/{role_id}")
     def study_role(identifier: str, role_id: str):

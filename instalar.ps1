@@ -20,7 +20,7 @@ if (Test-Path -LiteralPath $target) {
 }
 $files = @(
     '.gitignore', 'README.md', 'ESCALA.md', 'start.ps1', 'ver-sugestoes.ps1', 'criar-admin.ps1', 'conteudo.json', 'materiais.json', 'simulado.json', 'certificacoes.json',
-    'concurseiro\app.py', 'concurseiro\documents.py', 'concurseiro\feedback.py', 'concurseiro\notices.py', 'concurseiro\study.py', 'concurseiro\banescor-aulas.json', 'concurseiro\banestes-ti-aulas.json', 'concurseiro\daily.py', 'concurseiro\banestes-cronograma.json', 'concurseiro\accounts.py', 'web\index.html',
+    'concurseiro\app.py', 'concurseiro\documents.py', 'concurseiro\feedback.py', 'concurseiro\notices.py', 'concurseiro\study.py', 'concurseiro\banescor-aulas.json', 'concurseiro\banestes-ti-aulas.json', 'concurseiro\daily.py', 'concurseiro\local_key.py', 'concurseiro\question_generator.py', 'concurseiro\banestes-cronograma.json', 'concurseiro\accounts.py', 'web\index.html',
     'web\styles.css', 'web\app.js', 'web\layout.js', 'web\termos.html', 'web\privacidade.html', 'web\legal.js'
 )
 foreach ($file in $files) {
