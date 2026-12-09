@@ -5,6 +5,7 @@ from urllib import request
 from urllib.error import HTTPError, URLError
 
 from concurseiro import study
+from concurseiro.notices import simple
 
 GEMINI_MODEL = "gemini-3.1-flash-lite"
 
@@ -57,16 +58,38 @@ def gemini_questions(secret, instructions, topic):
 
 
 
-def generate(instructions, topic, *, key=None, legacy=False, previous="", compact=False):
-    if key:
-        try:
-            return gemini_questions(key, instructions, topic)
-        except study.OllamaActionRequired:
-            raise
-        except study.OllamaUnavailable:
-            if legacy:
-                raise
-    return study.ollama(
-        study.QuestionBatch, instructions + "\nEvite repetir estas perguntas:\n" + previous,
-        topic, compact=compact,
-    )
+class QuestionGenerator:
+    """Começa no Ollama e mantém a contingência ativa até concluir o treino."""
+
+    def __init__(self):
+        self.using_gemini = False
+
+    @staticmethod
+    def new_questions(batch, used, count):
+        seen = set(used)
+        selected = []
+        for question in batch.questions:
+            identity = simple(question.prompt)
+            if identity not in seen:
+                seen.add(identity)
+                selected.append(question)
+            if len(selected) >= count:
+                break
+        return selected
+
+    def generate(self, instructions, topic, *, key, previous, used, count):
+        if not self.using_gemini or not key:
+            try:
+                batch = study.ollama(
+                    study.QuestionBatch, instructions + "\nEvite repetir estas perguntas:\n" + previous,
+                    topic, compact=count == 1,
+                )
+                questions = self.new_questions(batch, used, count)
+                if questions or not key:
+                    return questions
+            except (study.GenerationError, study.OllamaUnavailable):
+                if not key:
+                    raise
+            self.using_gemini = True
+        batch = gemini_questions(key, instructions, topic)
+        return self.new_questions(batch, used, count)

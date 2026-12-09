@@ -555,8 +555,8 @@ async function saveQuestionPreferences(remove = false) {
     const prefs = await api('/auth/question-preferences', payload)
     renderQuestionPreferences(prefs)
     setStatus('question-preferences-status', prefs.use_gemini && prefs.has_gemini_key
-      ? 'Gemini ativado para o treino diário desta conta.'
-      : 'Preferência salva. A geração pessoal pelo Gemini está desativada.')
+      ? 'Gemini configurado como alternativa ao Ollama.'
+      : 'Preferência salva. O Ollama segue como gerador padrão.')
   } catch (error) { setStatus('question-preferences-status', error.message, true) }
   finally { submit.disabled = removeButton.disabled = false }
 }
@@ -906,7 +906,8 @@ function renderDaily() {
     !available ? 'As questões serão preparadas na data do cronograma.' :
     (message || (state === 'ready' ? 'Treino pronto.' : 'Preparando o treino automaticamente.')) +
       ' ' + questions.length + ' de ' + total + ' questões prontas · ' + answered + ' respondidas · ' + correct + ' acertos.'
-  setStatus('daily-status', status)
+  const provider = dailyData.provider === 'gemini' ? ' O Gemini complementou a geração.' : ''
+  setStatus('daily-status', status + provider)
   $('daily-retry').hidden = !available || state === 'ready' || state === 'running' ||
     (dailyData.bank !== 'personal' && account?.role !== 'admin')
   $('daily-controls').hidden = !item
@@ -954,7 +955,7 @@ async function loadDaily(day) {
     const previous = dailyData
     dailyData = result
     if (!previous || previous.date !== result.date || previous.bank !== result.bank || previous.state !== result.state ||
-        previous.message !== result.message || previous.questions.length !== result.questions.length) renderDaily()
+        previous.message !== result.message || previous.provider !== result.provider || previous.questions.length !== result.questions.length) renderDaily()
     if (result.state !== 'ready' && result.date <= result.today) {
       dailyTimer = setTimeout(() => void loadDaily(result.date), 5000)
     }

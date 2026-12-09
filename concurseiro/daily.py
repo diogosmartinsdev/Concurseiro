@@ -121,6 +121,7 @@ class DailyQuestions:
             questions = self.state(day, owner)["questions"]
             used = {simple(item["prompt"]) for item in questions}
             count_so_far = 0
+            generator = question_generator.QuestionGenerator()
             self.save(day, owner, {"state": "running", "questions": questions})
             for group in CALENDAR[day]["groups"]:
                 count_so_far += group["count"]
@@ -133,14 +134,15 @@ class DailyQuestions:
                         try:
                             key = accounts.active_question_key(self.accounts_path, owner)
                         except OSError:
-                            raise study.OllamaActionRequired("O Windows não conseguiu abrir a chave. Atualize-a no perfil.") from None
-                        if not key:
-                            return
+                            LOG.warning("A chave do Gemini não pôde ser aberta; o treino seguirá com o Ollama.")
+                            if self.personal_account(owner) is None:
+                                return
+                        else:
+                            if not key:
+                                return
                     elif legacy:
                         key = os.getenv("GEMINI_API_KEY")
-                        if not key:
-                            raise study.OllamaActionRequired("Configure a chave do Gemini e reinicie o Concurseiro.")
-                    count = min(1 if attempts else (4 if key else 2), count_so_far - len(questions))
+                    count = min(1 if attempts else (4 if generator.using_gemini else 2), count_so_far - len(questions))
                     formats = ("use um caso profissional", "use afirmativas numeradas quando adequado",
                                "use interpretação ou aplicação prática compatível com o assunto")
                     style = formats[(len(questions) + attempts) % len(formats)]
@@ -153,29 +155,28 @@ class DailyQuestions:
                         "Se o tópico mencionar uma norma sem transcrever seu conteúdo, faça questões conceituais "
                         "e evite exigir prazos, artigos ou termos proprietários não demonstrados. "
                     )
-                    progressed = False
                     try:
-                        batch = question_generator.generate(
-                            instruction, group["topic"], key=key, legacy=legacy, previous=previous, compact=count == 1,
+                        next_questions = generator.generate(
+                            instruction, group["topic"], key=key, previous=previous, used=used, count=count,
                         )
-                        for question in batch.questions:
-                            key = simple(question.prompt)
-                            if key not in used:
-                                used.add(key)
-                                questions.append(question.model_dump())
-                                progressed = True
-                            if len(questions) >= count_so_far:
-                                break
                     except study.GenerationError:
-                        pass
-                    if progressed:
-                        self.save(day, owner, {"state": "running", "questions": questions})
+                        next_questions = []
+                    if next_questions:
+                        used.update(simple(question.prompt) for question in next_questions)
+                        questions.extend(question.model_dump() for question in next_questions)
+                        self.save(day, owner, {
+                            "state": "running", "questions": questions,
+                            "provider": "gemini" if generator.using_gemini else "ollama",
+                        })
                         attempts = 0
                     else:
                         attempts += 1
                         if attempts >= 3:
                             raise study.OllamaUnavailable("A geração devolveu respostas incompletas. A fila tentará retomá-las.")
-            self.save(day, owner, {"state": "ready", "questions": questions})
+            self.save(day, owner, {
+                "state": "ready", "questions": questions,
+                "provider": "gemini" if generator.using_gemini else "ollama",
+            })
         except study.OllamaActionRequired as exc:
             with self.lock:
                 self.retry_at[job] = monotonic() + 900
