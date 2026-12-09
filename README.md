@@ -76,3 +76,9 @@ A **OAB** tem duas trilhas. A 1ª fase reúne 11 capítulos, 24 questões objeti
 ### Banestes · questões de Desenvolvimento de Sistemas
 
 O cargo 04 tem questões inéditas em formatos observados nos [cadernos da FCC para TI do TRT-15](https://arquivos.qconcursos.com/prova/arquivo_prova/130403/fcc-2025-trt-15-regiao-sp-analista-judiciario-area-apoio-especializado-especialidade-tecnologia-da-informacao-prova.pdf) e do [TRT-6](https://arquivos.qconcursos.com/prova/arquivo_prova/128057/fcc-2025-trt-6-regiao-pe-analista-judiciario-area-apoio-especializado-especialidade-tecnologia-da-informacao-prova.pdf). Use os cadernos para calibrar tempo e estilo. Para escolher o conteúdo, consulte o Anexo IV do edital do cargo e confira as versões das normas e ferramentas. O [PCI Concursos](https://www.pciconcursos.com.br/provas/tecnologia-de-informacao/25) tem um índice de provas por área. Em bancos de questões, selecione FCC e filtre os tópicos do edital de Desenvolvimento de Sistemas.
+
+### Treino diário do Banestes · Desenvolvimento de Sistemas
+
+Abra **Estudar por cargo → Questões do dia · Cronograma Banestes TI** no edital do cargo 04. O cronograma vai de 09/12/2026 a 21/02/2027. A fila prepara as questões em blocos, grava o que já foi gerado e retoma dias pendentes quando o servidor volta a rodar. O dia da prova aparece apenas como lembrete. As respostas ficam separadas por conta e dia no navegador.
+
+O padrão é o Ollama. Para usar o Gemini apenas na geração do treino diário, inicie com `-GeminiQuestoes` e informe a chave do [Google AI Studio](https://aistudio.google.com/apikey) no campo oculto do PowerShell. O serviço recebe os temas e os enunciados recentes usados para evitar repetição. Consulte os [limites e valores do Gemini](https://ai.google.dev/gemini-api/docs/pricing). As aulas e os simulados existentes continuam seguindo suas configurações.

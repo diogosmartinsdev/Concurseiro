@@ -25,7 +25,7 @@ from pydantic import BaseModel, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from concurseiro import accounts, feedback, notices, study
+from concurseiro import accounts, daily, feedback, notices, study
 from concurseiro.documents import archive_documents, read_pilot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -223,9 +223,12 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
     extra_lock = Lock()
     catalog = None
     studies = None
+    daily_questions = None
     scan_task = None
 
     def sync_studies():
+        if catalog.pdf_path(daily.DOCUMENT):
+            daily_questions.tick()
         rows = sorted(catalog.imported(), key=lambda row: row["id"] != studies.priority_document)
         for row in rows:
             studies.enqueue(row["id"], catalog.pdf_path(row["id"]))
@@ -251,7 +254,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
 
     @asynccontextmanager
     async def lifespan(app):
-        nonlocal catalog, studies, scan_task
+        nonlocal catalog, studies, daily_questions, scan_task
         app.state.contest = read_pilot(edital, retificacao)
         app.state.materials = study_materials(app.state.contest["topics"])
         app.state.mock = study_mock(app.state.contest["weights"])
@@ -264,6 +267,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         app.state.audio = queue
         catalog = notices.Notices(data_root / "editais")
         studies = study.StudyQueue(data_root / "editais" / "estudos")
+        daily_questions = daily.DailyQuestions(data_root / "editais" / "questoes-diarias")
         poll = asyncio.create_task(refresh_notices())
         study_poll = asyncio.create_task(retry_waiting_studies())
         try:
@@ -274,6 +278,7 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
             with suppress(asyncio.CancelledError):
                 await study_poll
             studies.close()
+            daily_questions.close()
             if scan_task is not None:
                 scan_task.cancel()
             with suppress(asyncio.CancelledError):
@@ -423,6 +428,22 @@ def create_app(edital=None, retificacao=None, data_dir=None, voices=None):
         path = study_pdf(identifier)
         studies.enqueue(identifier, path, retry=True)
         return {"ok": True}
+
+    @app.get("/api/questoes-diarias")
+    def daily_quiz(day: str | None = None):
+        study_pdf(daily.DOCUMENT)
+        selected = day or min(max(daily.today(), min(daily.CALENDAR)), max(daily.CALENDAR))
+        if selected not in daily.CALENDAR:
+            raise HTTPException(404, "Data fora do cronograma.")
+        return daily_questions.public(selected)
+
+    @app.post("/api/admin/questoes-diarias/{day}", status_code=202)
+    def start_daily_quiz(req: Request, day: str):
+        accounts.require_admin(req)
+        study_pdf(daily.DOCUMENT)
+        if day not in daily.CALENDAR or day > daily.today():
+            raise HTTPException(400, "Selecione uma data disponível do cronograma.")
+        return {"queued": daily_questions.enqueue(day, manual=True)}
 
     @app.get("/api/estudos/{identifier}/cargos/{role_id}")
     def study_role(identifier: str, role_id: str):

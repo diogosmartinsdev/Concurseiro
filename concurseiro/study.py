@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import re
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -22,6 +23,7 @@ FAST_MODEL = "qwen2.5:1.5b"
 VERSION = 1
 LETTERS = "ABCDE"
 LOG = logging.getLogger(__name__)
+OLLAMA_REQUEST = Lock()
 BANESTES_TI_LESSONS = json.loads(Path(__file__).with_name("banestes-ti-aulas.json").read_text(encoding="utf-8"))
 REVIEWED_LESSONS = {
     **json.loads(Path(__file__).with_name("banescor-aulas.json").read_text(encoding="utf-8")),
@@ -276,7 +278,7 @@ class Question(BaseModel):
     def check_options(self):
         if any(not value.strip() or len(value) > 420 for value in self.options):
             raise ValueError("Alternativa incompleta")
-        if len({simple(value) for value in self.options}) != len(LETTERS):
+        if len({unicodedata.normalize("NFC", " ".join(value.split())) for value in self.options}) != len(LETTERS):
             raise ValueError("Alternativas repetidas")
         return self
 
@@ -382,7 +384,7 @@ def ollama(schema, instructions, data, *, compact=False):
     }).encode()
     req = request.Request("http://127.0.0.1:11434/api/chat", data=body, headers={"Content-Type": "application/json"})
     try:
-        with request.build_opener(request.ProxyHandler({})).open(req, timeout=180) as response:
+        with OLLAMA_REQUEST, request.build_opener(request.ProxyHandler({})).open(req, timeout=180) as response:
             reply = json.load(response)
     except HTTPError as exc:
         with exc:

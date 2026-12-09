@@ -4,6 +4,7 @@ param(
     [string]$Retificacao = 'C:\Concursos - Editais\concurso-inb-retificacao-do-edital.pdf',
     [ValidateRange(1024,65535)][int]$Port = 8090,
     [switch]$Rapido,
+    [switch]$GeminiQuestoes,
     [ValidatePattern('^[a-z0-9-]+:[A-Z0-9]+$')][string]$PrioridadeEstudo,
     [switch]$Lan,
     [string]$Ip
@@ -33,10 +34,18 @@ if ($Lan) {
     $bind = '0.0.0.0'
     Write-Host ('No celular, na mesma rede: http://{0}:{1} (usuario concurseiro)' -f $address,$Port)
 }
+$previousGeminiMode = $env:CONCURSEIRO_QUESTOES_GEMINI
+$previousGeminiKey = $env:GEMINI_API_KEY
+if ($GeminiQuestoes -and !$env:GEMINI_API_KEY) {
+    $geminiSecret = Read-Host 'Cole a chave da API do Google AI Studio' -AsSecureString
+    if (!$geminiSecret.Length) { throw 'A chave do Gemini nao pode ficar vazia.' }
+    $env:GEMINI_API_KEY = [System.Management.Automation.PSCredential]::new('gemini', $geminiSecret).GetNetworkCredential().Password
+}
 Push-Location $PSScriptRoot
 $previousFastMode = $env:CONCURSEIRO_ESTUDO_RAPIDO
 $previousPriority = $env:CONCURSEIRO_PRIORIDADE_ESTUDO
 try {
+    $env:CONCURSEIRO_QUESTOES_GEMINI = if ($GeminiQuestoes) { '1' } else { '0' }
     $env:CONCURSEIRO_PRIORIDADE_ESTUDO = $PrioridadeEstudo
     $env:CONCURSEIRO_ESTUDO_RAPIDO = if ($Rapido) { '1' } else { '0' }
     if ($Rapido) { Write-Host 'Modo rapido do Ollama para aulas e questoes: qwen2.5:1.5b' }
@@ -46,6 +55,8 @@ try {
 } finally {
     $env:CONCURSEIRO_ESTUDO_RAPIDO = $previousFastMode
     $env:CONCURSEIRO_PRIORIDADE_ESTUDO = $previousPriority
+    $env:CONCURSEIRO_QUESTOES_GEMINI = $previousGeminiMode
+    $env:GEMINI_API_KEY = $previousGeminiKey
     Pop-Location
     Remove-Item Env:CONCURSEIRO_AUTH -ErrorAction SilentlyContinue
 }

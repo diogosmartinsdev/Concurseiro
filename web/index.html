@@ -6,7 +6,7 @@
   <title>Concurseiro · Estudo para concursos</title>
   <link rel="stylesheet" href="/styles.css?v=fcc-20261209">
   <script>try{if(localStorage.getItem("tema")==="escuro"||(!localStorage.getItem("tema")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="escuro"}catch(e){}</script>
-  <script defer src="/app.js?v=fcc-20261209"></script>
+  <script defer src="/app.js?v=cronograma-20261209"></script>
   <script defer src="/layout.js?v=5011854"></script>
 </head>
 <body>
@@ -184,6 +184,21 @@
             <label>Cargo <select id="study-cargo"></select></label>
             <a id="study-source" target="_blank" rel="noopener">PDF do edital</a>
           </div>
+          <details id="daily-panel" class="source" hidden>
+            <summary>Questões do dia · Cronograma Banestes TI</summary>
+            <div class="controls">
+              <label for="daily-date">Dia de estudo</label>
+              <select id="daily-date" disabled></select>
+              <button id="daily-retry" type="button" hidden>Priorizar este dia</button>
+            </div>
+            <div id="daily-topics"></div>
+            <p id="daily-status" role="status"></p>
+            <div id="daily-question"></div>
+            <div id="daily-controls" class="controls" hidden>
+              <button id="daily-previous" type="button">Questão anterior</button>
+              <button id="daily-next" type="button">Próxima questão</button>
+            </div>
+          </details>
           <div id="study-content" hidden>
             <div id="study-player" class="player" hidden>
               <div class="controls"><label>Voz <select id="study-voice"></select></label></div>

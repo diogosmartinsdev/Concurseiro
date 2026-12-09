@@ -1,0 +1,1293 @@
+{
+  "2026-12-09": {
+    "date": "2026-12-09",
+    "specific": "CMMI-DEV v2.0 (níveis e áreas de prática) e MR-MPS-SW 2023 (níveis G a A).",
+    "general": "Português: ortografia e acentuação + questões FCC do tema e registro de erros.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "CMMI-DEV v2.0 (níveis e áreas de prática) e MR-MPS-SW 2023 (níveis G a A)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: ortografia e acentuação + questões FCC do tema e registro de erros."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Uma equipe planeja, acompanha e ajusta suas atividades por projeto. Em outra unidade, os projetos também adaptam um conjunto de processos padrão da organização. Considerando os níveis de maturidade 2 e 3 do CMMI, assinale a alternativa correta.",
+        "options": [
+          "As duas unidades descrevem apenas nível 1.",
+          "A primeira ilustra práticas gerenciadas e a segunda acrescenta padronização organizacional compatível com o nível definido.",
+          "A primeira descreve o nível 3 e a segunda o nível 2.",
+          "Os níveis 2 e 3 se distinguem somente pelo número de equipes.",
+          "O uso de processos padrão comprova por si só o nível 5."
+        ],
+        "answer": 1,
+        "explanation": "No nível 2, os projetos são gerenciados. No nível 3, os processos padrão da organização orientam a execução e podem ser adaptados. Um exemplo isolado não comprova uma avaliação formal."
+      },
+      {
+        "prompt": "Considere as afirmações a respeito do MR-MPS-SW.\nI. G é o primeiro dos níveis de maturidade do modelo.\nII. A ocupa o extremo de maior maturidade.\nIII. Os níveis intermediários seguem a ordem F, E, D, C e B.\nEstão corretas as afirmativas",
+        "options": [
+          "I e II, apenas.",
+          "I e III, apenas.",
+          "II e III, apenas.",
+          "III, apenas.",
+          "I, II e III."
+        ],
+        "answer": 4,
+        "explanation": "A escala crescente de maturidade é G, F, E, D, C, B e A."
+      },
+      {
+        "prompt": "Uma coordenação compara os níveis de maturidade do CMMI e do MR-MPS-SW. Ela pretende interpretar o rótulo de um nível como prova automática de equivalência entre os dois modelos. Essa conclusão é",
+        "options": [
+          "Inadequada, pois a comparação depende do escopo e dos resultados requeridos por cada modelo.",
+          "Adequada, porque ambos usam exatamente cinco níveis.",
+          "Adequada sempre que o processo pertence à área de desenvolvimento.",
+          "Inadequada, porque nenhum dos modelos considera maturidade.",
+          "Adequada se a primeira letra do nome do nível for a mesma."
+        ],
+        "answer": 0,
+        "explanation": "A posição ou o nome de um nível não determina equivalência. Compare escopo, práticas e evidências exigidas."
+      },
+      {
+        "prompt": "É inteiramente regular a grafia em:",
+        "options": [
+          "O vôo atrasou, mas a equipe preservou a idéia inicial.",
+          "O voo atrasou, mas a equipe preservou a idéia inicial.",
+          "O vôo atrasou, mas a equipe preservou a ideia inicial.",
+          "O voo atrasou, mas a equipe preservou a ideia inicial.",
+          "O voô atrasou, mas a equipe preservou a ideía inicial."
+        ],
+        "answer": 3,
+        "explanation": "Voo perdeu o circunflexo em oo. Ideia é paroxítona com ditongo aberto ei e escreve-se sem o acento."
+      },
+      {
+        "prompt": "Em “A equipe pode executar o teste hoje, mas ontem não ___ porque o ambiente estava indisponível”, a grafia adequada para a lacuna é",
+        "options": [
+          "pode.",
+          "póde.",
+          "pôde.",
+          "podê.",
+          "pódeu."
+        ],
+        "answer": 2,
+        "explanation": "Pôde, com circunflexo diferencial, indica o pretérito perfeito. Pode, sem acento, indica presente."
+      }
+    ]
+  },
+  "2026-12-10": {
+    "date": "2026-12-10",
+    "specific": "ABNT NBR ISO/IEC/IEEE 12207:2021 (processos de ciclo de vida, verificação vs. validação).",
+    "general": "Português: emprego do sinal indicativo de crase + questões FCC e registro de erros.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "ABNT NBR ISO/IEC/IEEE 12207:2021 (processos de ciclo de vida, verificação vs. validação)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: emprego do sinal indicativo de crase + questões FCC e registro de erros."
+      }
+    ]
+  },
+  "2026-12-11": {
+    "date": "2026-12-11",
+    "specific": "Engenharia de requisitos (funcionais, não funcionais, rastreabilidade, documentação técnica e dicionário de dados).",
+    "general": "Português: pontuação + questões FCC. Marco administrativo: concluir inscrição no site da FCC até 23h59.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Engenharia de requisitos (funcionais, não funcionais, rastreabilidade, documentação técnica e dicionário de dados)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: pontuação + questões FCC."
+      }
+    ]
+  },
+  "2026-12-12": {
+    "date": "2026-12-12",
+    "specific": "Desenvolvimento low-code e no-code; modelagem de dados estruturados, semiestruturados (XML, JSON) e não estruturados.",
+    "general": "Português: elementos estruturais e processos de formação de palavras + bateria de questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Desenvolvimento low-code e no-code; modelagem de dados estruturados, semiestruturados (XML, JSON) e não estruturados."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: elementos estruturais e processos de formação de palavras + bateria de questões FCC."
+      }
+    ]
+  },
+  "2026-12-13": {
+    "date": "2026-12-13",
+    "specific": "Revisão da semana (caderno de erros) + simuladinho misto de Engenharia de Software.",
+    "general": "Ética: leitura inicial do Guia de Conduta Ética do Banestes + revisão de Português.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão da semana (caderno de erros) + simuladinho misto de Engenharia de Software. Tópicos recentes: ABNT NBR ISO/IEC/IEEE 12207:2021 (processos de ciclo de vida, verificação vs. validação). Engenharia de requisitos (funcionais, não funcionais, rastreabilidade, documentação técnica e dicionário de dados). Desenvolvimento low-code e no-code; modelagem de dados estruturados, semiestruturados (XML, JSON) e não estruturados."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Ética: leitura inicial do Guia de Conduta Ética do Banestes + revisão de Português."
+      }
+    ]
+  },
+  "2026-12-14": {
+    "date": "2026-12-14",
+    "specific": "UML 2.5 (diagramas estruturais e comportamentais, <<include>> e <<extend>>).",
+    "general": "Raciocínio Lógico: relações arbitrárias e lógica proposicional/dedutiva + questões FCC. Marco: pagar boleto (R$ 87,00) no horário bancário.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "UML 2.5 (diagramas estruturais e comportamentais, <<include>> e <<extend>>)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Raciocínio Lógico: relações arbitrárias e lógica proposicional/dedutiva + questões FCC."
+      }
+    ]
+  },
+  "2026-12-15": {
+    "date": "2026-12-15",
+    "specific": "BPMN (eventos, atividades, gateways, pools e lanes).",
+    "general": "Raciocínio Lógico: raciocínio verbal, matemático, sequencial, espacial e temporal + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "BPMN (eventos, atividades, gateways, pools e lanes)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Raciocínio Lógico: raciocínio verbal, matemático, sequencial, espacial e temporal + questões FCC."
+      }
+    ]
+  },
+  "2026-12-16": {
+    "date": "2026-12-16",
+    "specific": "Métodos ágeis: Scrum (papéis, eventos, artefatos e compromissos) e Kanban (WIP, fluxo, lead time).",
+    "general": "Matemática Financeira: regimes de capitalização em juros simples e compostos (montante, juros e prazo) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Métodos ágeis: Scrum (papéis, eventos, artefatos e compromissos) e Kanban (WIP, fluxo, lead time)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: regimes de capitalização em juros simples e compostos (montante, juros e prazo) + questões FCC."
+      }
+    ]
+  },
+  "2026-12-17": {
+    "date": "2026-12-17",
+    "specific": "XP (Extreme Programming) e práticas ágeis correlatas; qualidade de software segundo a ABNT NBR ISO/IEC 25010:2024.",
+    "general": "Matemática Financeira: taxas nominal, efetiva e real (com inflação) e conversão de taxas + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "XP (Extreme Programming) e práticas ágeis correlatas; qualidade de software segundo a ABNT NBR ISO/IEC 25010:2024."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: taxas nominal, efetiva e real (com inflação) e conversão de taxas + questões FCC."
+      }
+    ]
+  },
+  "2026-12-18": {
+    "date": "2026-12-18",
+    "specific": "Tipos de testes de software (funcionais, não funcionais, unitários, integração, sistema, aceitação, desempenho, carga, estresse, segurança e usabilidade).",
+    "general": "Matemática Financeira: equivalência de taxas e de capitais (data focal) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Tipos de testes de software (funcionais, não funcionais, unitários, integração, sistema, aceitação, desempenho, carga, estresse, segurança e usabilidade)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: equivalência de taxas e de capitais (data focal) + questões FCC."
+      }
+    ]
+  },
+  "2026-12-19": {
+    "date": "2026-12-19",
+    "specific": "Gestão da configuração de software, versionamento semântico (SemVer) e revisão de código (code review).",
+    "general": "Matemática Financeira: capitalização contínua e séries de pagamentos uniformes e não uniformes + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Gestão da configuração de software, versionamento semântico (SemVer) e revisão de código (code review)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: capitalização contínua e séries de pagamentos uniformes e não uniformes + questões FCC."
+      }
+    ]
+  },
+  "2026-12-20": {
+    "date": "2026-12-20",
+    "specific": "Revisão da semana (caderno de erros) + questões FCC de UML/BPMN e ISO 25010:2024.",
+    "general": "Português: pronomes e conectivos + revisão de juros e taxas.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão da semana (caderno de erros) + questões FCC de UML/BPMN e ISO 25010:2024. Tópicos recentes: XP (Extreme Programming) e práticas ágeis correlatas; qualidade de software segundo a ABNT NBR ISO/IEC 25010:2024. Tipos de testes de software (funcionais, não funcionais, unitários, integração, sistema, aceitação, desempenho, carga, estresse, segurança e usabilidade). Gestão da configuração de software, versionamento semântico (SemVer) e revisão de código (code review)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: pronomes e conectivos + revisão de juros e taxas."
+      }
+    ]
+  },
+  "2026-12-21": {
+    "date": "2026-12-21",
+    "specific": "Fundamentos de programação (sintaxe, compilação/execução, tipos primitivos, variáveis, literais, strings, operadores/precedência, controle/repetição, exceções).",
+    "general": "Atualidades do Mercado Financeiro: estrutura do SFN (órgãos normativos, supervisores e operadores) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Fundamentos de programação (sintaxe, compilação/execução, tipos primitivos, variáveis, literais, strings, operadores/precedência, controle/repetição, exceções)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Atualidades do Mercado Financeiro: estrutura do SFN (órgãos normativos, supervisores e operadores) + questões FCC."
+      }
+    ]
+  },
+  "2026-12-22": {
+    "date": "2026-12-22",
+    "specific": "POO (classes, interfaces, métodos, atributos, encapsulamento, herança, polimorfismo, packages, sobrecarga e sobrescrita).",
+    "general": "Atualidades do Mercado Financeiro: política monetária, Copom, taxa Selic, inflação e juros + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "POO (classes, interfaces, métodos, atributos, encapsulamento, herança, polimorfismo, packages, sobrecarga e sobrescrita)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Atualidades do Mercado Financeiro: política monetária, Copom, taxa Selic, inflação e juros + questões FCC."
+      }
+    ]
+  },
+  "2026-12-23": {
+    "date": "2026-12-23",
+    "specific": "Linguagens PHP, Python, C, Java e C# + arcabouço .NET + acesso a banco de dados.",
+    "general": "Raciocínio Lógico: números inteiros/racionais, múltiplos/divisores, frações, razões, proporções e regra de três + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Linguagens PHP, Python, C, Java e C# + arcabouço .NET + acesso a banco de dados."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Raciocínio Lógico: números inteiros/racionais, múltiplos/divisores, frações, razões, proporções e regra de três + questões FCC."
+      }
+    ]
+  },
+  "2026-12-24": {
+    "date": "2026-12-24",
+    "specific": "Princípios SOLID (SRP, OCP, LSP, ISP, DIP) + testes automatizados unitários e de integração, TDD e BDD.",
+    "general": "Matemática Financeira: descontos simples e compostos (comercial e racional) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Princípios SOLID (SRP, OCP, LSP, ISP, DIP) + testes automatizados unitários e de integração, TDD e BDD."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: descontos simples e compostos (comercial e racional) + questões FCC."
+      }
+    ]
+  },
+  "2026-12-25": {
+    "date": "2026-12-25",
+    "specific": "Controle de versão com Git, fluxos colaborativos (GitFlow, pull requests e code review) + uso responsável de assistentes de código com IA.",
+    "general": "Matemática Financeira: sistemas de amortização (Price, SAC e Misto) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Controle de versão com Git, fluxos colaborativos (GitFlow, pull requests e code review) + uso responsável de assistentes de código com IA."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: sistemas de amortização (Price, SAC e Misto) + questões FCC."
+      }
+    ]
+  },
+  "2026-12-26": {
+    "date": "2026-12-26",
+    "specific": "Bateria de questões FCC de POO, SOLID, TDD/BDD e Git.",
+    "general": "Português: concordância nominal e verbal, flexão nominal e verbal, vozes e correlação verbal.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Bateria de questões FCC de POO, SOLID, TDD/BDD e Git."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: concordância nominal e verbal, flexão nominal e verbal, vozes e correlação verbal."
+      }
+    ]
+  },
+  "2026-12-27": {
+    "date": "2026-12-27",
+    "specific": "Revisão da semana (caderno de erros) + consolidação de Programação.",
+    "general": "Matemática Financeira: fluxo de caixa, valor presente, valor futuro, VPL e TIR + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão da semana (caderno de erros) + consolidação de Programação. Tópicos recentes: Princípios SOLID (SRP, OCP, LSP, ISP, DIP) + testes automatizados unitários e de integração, TDD e BDD. Controle de versão com Git, fluxos colaborativos (GitFlow, pull requests e code review) + uso responsável de assistentes de código com IA. Bateria de questões FCC de POO, SOLID, TDD/BDD e Git."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: fluxo de caixa, valor presente, valor futuro, VPL e TIR + questões FCC."
+      }
+    ]
+  },
+  "2026-12-28": {
+    "date": "2026-12-28",
+    "specific": "Modelo entidade-relacionamento (MER) e normalização + comandos SQL (DDL, DML, DCL) e controle de transações.",
+    "general": "Ética, Compliance e ESG: ética e moral, ética no serviço público/instituições financeiras, integridade e conflitos de interesse.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Modelo entidade-relacionamento (MER) e normalização + comandos SQL (DDL, DML, DCL) e controle de transações."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Ética, Compliance e ESG: ética e moral, ética no serviço público/instituições financeiras, integridade e conflitos de interesse."
+      }
+    ]
+  },
+  "2026-12-29": {
+    "date": "2026-12-29",
+    "specific": "SQL, PL/SQL e PL/pgSQL + PostgreSQL 14 e 15, Oracle 19c e H2 Database + subconsultas, CTEs e window functions.",
+    "general": "Ética, Compliance e ESG: governança corporativa, compliance, controles internos, gestão de riscos e canais de denúncia.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "SQL, PL/SQL e PL/pgSQL + PostgreSQL 14 e 15, Oracle 19c e H2 Database + subconsultas, CTEs e window functions."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Ética, Compliance e ESG: governança corporativa, compliance, controles internos, gestão de riscos e canais de denúncia."
+      }
+    ]
+  },
+  "2026-12-30": {
+    "date": "2026-12-30",
+    "specific": "Modelagem dimensional (fatos, dimensões, métricas, estrela e floco de neve) + DW, data mart, OLAP e data lake + bancos NoSQL.",
+    "general": "Ética, Compliance e ESG: prevenção e combate à corrupção, fraudes e lavagem de dinheiro + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Modelagem dimensional (fatos, dimensões, métricas, estrela e floco de neve) + DW, data mart, OLAP e data lake + bancos NoSQL."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Ética, Compliance e ESG: prevenção e combate à corrupção, fraudes e lavagem de dinheiro + questões FCC."
+      }
+    ]
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "specific": "Governança e qualidade de dados (integridade, consistência e rastreabilidade) + questões FCC de SQL.",
+    "general": "Ética: estudo dirigido completo do Guia de Conduta Ética do Banestes + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Governança e qualidade de dados (integridade, consistência e rastreabilidade) + questões FCC de SQL."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Ética: estudo dirigido completo do Guia de Conduta Ética do Banestes + questões FCC."
+      }
+    ]
+  },
+  "2027-01-01": {
+    "date": "2027-01-01",
+    "specific": "Revisão prática de consultas SQL, CTEs, window functions e normalização.",
+    "general": "Estatística: medidas de tendência central (moda, mediana, médias) e dispersão (desvio médio, amplitude, variância, desvio padrão) + gráficos/tabelas.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão prática de consultas SQL, CTEs, window functions e normalização."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Estatística: medidas de tendência central (moda, mediana, médias) e dispersão (desvio médio, amplitude, variância, desvio padrão) + gráficos/tabelas."
+      }
+    ]
+  },
+  "2027-01-02": {
+    "date": "2027-01-02",
+    "specific": "Bateria de questões FCC sobre Modelagem Dimensional, DW/OLAP/Data Lake e NoSQL.",
+    "general": "Contagem (princípio multiplicativo/aditivo, permutações e combinações simples) + Português: regência nominal e verbal.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Bateria de questões FCC sobre Modelagem Dimensional, DW/OLAP/Data Lake e NoSQL."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Contagem (princípio multiplicativo/aditivo, permutações e combinações simples) + Português: regência nominal e verbal."
+      }
+    ]
+  },
+  "2027-01-03": {
+    "date": "2027-01-03",
+    "specific": "Revisão da semana (caderno de erros) + simuladinho de Banco de Dados.",
+    "general": "Revisão de Estatística, Combinatória e Ética/Compliance/Guia Banestes.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão da semana (caderno de erros) + simuladinho de Banco de Dados. Tópicos recentes: Governança e qualidade de dados (integridade, consistência e rastreabilidade) + questões FCC de SQL. Revisão prática de consultas SQL, CTEs, window functions e normalização. Bateria de questões FCC sobre Modelagem Dimensional, DW/OLAP/Data Lake e NoSQL."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Revisão de Estatística, Combinatória e Ética/Compliance/Guia Banestes."
+      }
+    ]
+  },
+  "2027-01-04": {
+    "date": "2027-01-04",
+    "specific": "HTML5, CSS3, Bootstrap 5, JavaScript, TypeScript, Python e .NET + desenvolvimento responsivo (mobile-first) e UX.",
+    "general": "Atualidades do Mercado Financeiro: mercado financeiro e de capitais (conceitos, produtos, serviços e indicadores) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "HTML5, CSS3, Bootstrap 5, JavaScript, TypeScript, Python e .NET + desenvolvimento responsivo (mobile-first) e UX."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Atualidades do Mercado Financeiro: mercado financeiro e de capitais (conceitos, produtos, serviços e indicadores) + questões FCC."
+      }
+    ]
+  },
+  "2027-01-05": {
+    "date": "2027-01-05",
+    "specific": "Frameworks JS (React, React Native, Angular, Vue.js) + Node.js + servidores web e de aplicação + internet, extranet, intranet e portais.",
+    "general": "Atualidades do Mercado Financeiro: Open Finance, Pix, moedas digitais e transformação digital + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Frameworks JS (React, React Native, Angular, Vue.js) + Node.js + servidores web e de aplicação + internet, extranet, intranet e portais."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Atualidades do Mercado Financeiro: Open Finance, Pix, moedas digitais e transformação digital + questões FCC."
+      }
+    ]
+  },
+  "2027-01-06": {
+    "date": "2027-01-06",
+    "specific": "Web Services REST, APIs RESTful, versionamento, OpenAPI/Swagger, idempotência, paginação, autenticação/autorização, JSON e governança de APIs.",
+    "general": "Atualidades do Mercado Financeiro: fintechs, bancos digitais, instituições de pagamento e tendências + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Web Services REST, APIs RESTful, versionamento, OpenAPI/Swagger, idempotência, paginação, autenticação/autorização, JSON e governança de APIs."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Atualidades do Mercado Financeiro: fintechs, bancos digitais, instituições de pagamento e tendências + questões FCC."
+      }
+    ]
+  },
+  "2027-01-07": {
+    "date": "2027-01-07",
+    "specific": "XML (criação, declaração, elementos, atributos, XML Schema) + integração com serviços externos + acessibilidade (WCAG 2.1/2.2 e ABNT NBR 17225:2025).",
+    "general": "Português: coordenação e subordinação + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "XML (criação, declaração, elementos, atributos, XML Schema) + integração com serviços externos + acessibilidade (WCAG 2.1/2.2 e ABNT NBR 17225:2025)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: coordenação e subordinação + questões FCC."
+      }
+    ]
+  },
+  "2027-01-08": {
+    "date": "2027-01-08",
+    "specific": "Bateria de questões FCC de APIs RESTful, OpenAPI, XML e Acessibilidade.",
+    "general": "Português: interpretação de textos, contexto histórico, denotação/conotação, discursos e intertextualidade + Atualidades (consumidor/geopolítica).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Bateria de questões FCC de APIs RESTful, OpenAPI, XML e Acessibilidade."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: interpretação de textos, contexto histórico, denotação/conotação, discursos e intertextualidade + Atualidades (consumidor/geopolítica)."
+      }
+    ]
+  },
+  "2027-01-09": {
+    "date": "2027-01-09",
+    "specific": "Revisão de Web/Mobile e padrões REST.",
+    "general": "Português: figuras de linguagem, sinonímia/antonímia e redação (reescrita, organização de períodos e equivalência de estruturas).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão de Web/Mobile e padrões REST."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: figuras de linguagem, sinonímia/antonímia e redação (reescrita, organização de períodos e equivalência de estruturas)."
+      }
+    ]
+  },
+  "2027-01-10": {
+    "date": "2027-01-10",
+    "specific": "Revisão da semana (caderno de erros) + simuladinho de Web/APIs.",
+    "general": "Revisão de Português e Atualidades do Mercado Financeiro.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Revisão da semana (caderno de erros) + simuladinho de Web/APIs. Tópicos recentes: XML (criação, declaração, elementos, atributos, XML Schema) + integração com serviços externos + acessibilidade (WCAG 2.1/2.2 e ABNT NBR 17225:2025). Bateria de questões FCC de APIs RESTful, OpenAPI, XML e Acessibilidade. Revisão de Web/Mobile e padrões REST."
+      }
+    ]
+  },
+  "2027-01-11": {
+    "date": "2027-01-11",
+    "specific": "Arquiteturas multicamadas, cliente-servidor, objetos distribuídos e SOA + arquiteturas orientadas a eventos, filas e mensageria.",
+    "general": "Matemática Financeira: revisão e bateria FCC de juros, taxas e descontos.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Arquiteturas multicamadas, cliente-servidor, objetos distribuídos e SOA + arquiteturas orientadas a eventos, filas e mensageria."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: revisão e bateria FCC de juros, taxas e descontos."
+      }
+    ]
+  },
+  "2027-01-12": {
+    "date": "2027-01-12",
+    "specific": "Padrões arquiteturais: MVC, DDD (Domain-Driven Design), arquitetura hexagonal e cloud-native.",
+    "general": "Matemática Financeira: revisão e bateria FCC de séries de pagamentos e amortizações (Price, SAC e Misto).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Padrões arquiteturais: MVC, DDD (Domain-Driven Design), arquitetura hexagonal e cloud-native."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: revisão e bateria FCC de séries de pagamentos e amortizações (Price, SAC e Misto)."
+      }
+    ]
+  },
+  "2027-01-13": {
+    "date": "2027-01-13",
+    "specific": "Padrões de resiliência: API Gateway, service discovery, circuit breaker, retries e timeouts.",
+    "general": "Matemática Financeira: revisão e bateria FCC de fluxo de caixa, VPL e TIR.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Padrões de resiliência: API Gateway, service discovery, circuit breaker, retries e timeouts."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: revisão e bateria FCC de fluxo de caixa, VPL e TIR."
+      }
+    ]
+  },
+  "2027-01-14": {
+    "date": "2027-01-14",
+    "specific": "Integração entre sistemas legados e modernos + arquiteturas orientadas a serviços e microsserviços em ambientes institucionais.",
+    "general": "Estatística e Combinatória: bateria de revisão FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Integração entre sistemas legados e modernos + arquiteturas orientadas a serviços e microsserviços em ambientes institucionais."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Estatística e Combinatória: bateria de revisão FCC."
+      }
+    ]
+  },
+  "2027-01-15": {
+    "date": "2027-01-15",
+    "specific": "Bateria de questões FCC sobre Arquitetura de Sistemas + conferir publicação das vagas reservadas/condições especiais no site da FCC.",
+    "general": "Português: revisão de crase, pontuação, concordância e regência.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Bateria de questões FCC sobre Arquitetura de Sistemas"
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: revisão de crase, pontuação, concordância e regência."
+      }
+    ]
+  },
+  "2027-01-16": {
+    "date": "2027-01-16",
+    "specific": "Simulado cronometrado de Conhecimentos Específicos (50 questões — Engenharia, Programação, BD, Web/APIs e Arquitetura).",
+    "general": "Correção detalhada do simulado e atualização do caderno de erros.",
+    "groups": [
+      {
+        "title": "Engenharia de Software",
+        "count": 10,
+        "topic": "maturidade, requisitos, UML, BPMN, ágil, qualidade e testes"
+      },
+      {
+        "title": "Programação",
+        "count": 10,
+        "topic": "orientação a objetos, SOLID, controle de fluxo, Git, TDD e BDD"
+      },
+      {
+        "title": "Banco de dados",
+        "count": 10,
+        "topic": "modelo relacional, transações, SQL, funções de janela e modelagem dimensional"
+      },
+      {
+        "title": "Web e APIs",
+        "count": 10,
+        "topic": "REST, OpenAPI, idempotência, acessibilidade e integração"
+      },
+      {
+        "title": "Arquitetura de Sistemas",
+        "count": 10,
+        "topic": "eventos, mensageria, portas e adaptadores, DDD, timeout e resiliência"
+      }
+    ]
+  },
+  "2027-01-17": {
+    "date": "2027-01-17",
+    "specific": "Revisão da semana (caderno de erros) e mapas mentais de Arquitetura.",
+    "general": "Descanso ativo e leitura leve de resumos.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Revisão da semana (caderno de erros) e mapas mentais de Arquitetura. Tópicos recentes: Integração entre sistemas legados e modernos + arquiteturas orientadas a serviços e microsserviços em ambientes institucionais. Bateria de questões FCC sobre Arquitetura de Sistemas Simulado cronometrado de Conhecimentos Específicos (50 questões — Engenharia, Programação, BD, Web/APIs e Arquitetura)."
+      }
+    ]
+  },
+  "2027-01-18": {
+    "date": "2027-01-18",
+    "specific": "Integração contínua (CI), entrega contínua (CD), pipelines de build, teste e deploy, infraestrutura como código (IaC) e testes de regressão.",
+    "general": "Português: reescrita e equivalência de estruturas + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Integração contínua (CI), entrega contínua (CD), pipelines de build, teste e deploy, infraestrutura como código (IaC) e testes de regressão."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Português: reescrita e equivalência de estruturas + questões FCC."
+      }
+    ]
+  },
+  "2027-01-19": {
+    "date": "2027-01-19",
+    "specific": "Segurança em pipelines (DevSecOps), observabilidade (logs, métricas e traces) e monitoramento contínuo de aplicações.",
+    "general": "Atualidades do Mercado Financeiro: revisão geral (SFN, Copom, Selic, Pix, Open Finance) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Segurança em pipelines (DevSecOps), observabilidade (logs, métricas e traces) e monitoramento contínuo de aplicações."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Atualidades do Mercado Financeiro: revisão geral (SFN, Copom, Selic, Pix, Open Finance) + questões FCC."
+      }
+    ]
+  },
+  "2027-01-20": {
+    "date": "2027-01-20",
+    "specific": "Contêineres e imagens, Docker, ambientes em cluster, Kubernetes e orquestração de contêineres (gerenciamento com Rancher).",
+    "general": "Questões FCC sobre Docker, Kubernetes e orquestração.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Contêineres e imagens, Docker, ambientes em cluster, Kubernetes e orquestração de contêineres (gerenciamento com Rancher)."
+      }
+    ]
+  },
+  "2027-01-21": {
+    "date": "2027-01-21",
+    "specific": "Estratégias de blue/green deployment e canary releases + versionamento com Git e deploy de aplicações.",
+    "general": "Matemática Financeira: exercícios mistos de fixação FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Estratégias de blue/green deployment e canary releases + versionamento com Git e deploy de aplicações."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira: exercícios mistos de fixação FCC."
+      }
+    ]
+  },
+  "2027-01-22": {
+    "date": "2027-01-22",
+    "specific": "Computação em nuvem: pública, privada, híbrida e multicloud; modelos IaaS, PaaS e SaaS; estratégias de migração.",
+    "general": "Ética, Compliance e ESG: revisão de governança, riscos e Guia de Conduta Ética do Banestes + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Computação em nuvem: pública, privada, híbrida e multicloud; modelos IaaS, PaaS e SaaS; estratégias de migração."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Ética, Compliance e ESG: revisão de governança, riscos e Guia de Conduta Ética do Banestes + questões FCC."
+      }
+    ]
+  },
+  "2027-01-23": {
+    "date": "2027-01-23",
+    "specific": "Governança de nuvem, controle de custos, escalabilidade, alta disponibilidade e resiliência + serviços gerenciados (BD, mensageria, storage).",
+    "general": "Questões FCC de Computação em Nuvem e DevOps.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Governança de nuvem, controle de custos, escalabilidade, alta disponibilidade e resiliência + serviços gerenciados (BD, mensageria, storage)."
+      }
+    ]
+  },
+  "2027-01-24": {
+    "date": "2027-01-24",
+    "specific": "Revisão da semana (caderno de erros) de DevOps e Nuvem.",
+    "general": "Simuladinho misto de Conhecimentos Gerais (30 questões).",
+    "groups": [
+      {
+        "title": "Língua Portuguesa",
+        "count": 10,
+        "topic": "interpretação e reescrita, crase, pontuação, concordância e regência"
+      },
+      {
+        "title": "Raciocínio Lógico e Estatística",
+        "count": 10,
+        "topic": "proposições, contagem, média, dispersão e interpretação de tabelas"
+      },
+      {
+        "title": "Atualidades do Mercado Financeiro e Digital",
+        "count": 5,
+        "topic": "SFN, Copom, Pix, Open Finance e finanças digitais; use fatos estáveis"
+      },
+      {
+        "title": "Ética, Compliance e ESG",
+        "count": 5,
+        "topic": "integridade, conflitos de interesse, controles internos, governança e ESG"
+      }
+    ]
+  },
+  "2027-01-25": {
+    "date": "2027-01-25",
+    "specific": "ABNT NBR ISO/IEC 27001:2024 e ISO/IEC 27002:2022 + sistemas de proteção (firewall, WAF, UTM, DMZ, proxy, NAC, antivírus/antispam, IDS/IPS).",
+    "general": "LGPD (Lei nº 13.709/2018): fundamentos, princípios, bases legais e tratamento pelo Poder Público + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "ABNT NBR ISO/IEC 27001:2024 e ISO/IEC 27002:2022 + sistemas de proteção (firewall, WAF, UTM, DMZ, proxy, NAC, antivírus/antispam, IDS/IPS)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "LGPD (Lei nº 13.709/2018): fundamentos, princípios, bases legais e tratamento pelo Poder Público + questões FCC."
+      }
+    ]
+  },
+  "2027-01-26": {
+    "date": "2027-01-26",
+    "specific": "Segurança em redes sem fio (EAP, WPA, WPA2, WPA3), VPN, VPN-SSL, ZTNA e ataques/ameaças (malware, DoS e DDoS).",
+    "general": "LGPD: direitos dos titulares, agentes de tratamento, papel da ANPD, anonimização e pseudonimização + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Segurança em redes sem fio (EAP, WPA, WPA2, WPA3), VPN, VPN-SSL, ZTNA e ataques/ameaças (malware, DoS e DDoS)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "LGPD: direitos dos titulares, agentes de tratamento, papel da ANPD, anonimização e pseudonimização + questões FCC."
+      }
+    ]
+  },
+  "2027-01-27": {
+    "date": "2027-01-27",
+    "specific": "Criptografia simétrica e assimétrica, certificados/assinaturas digitais, hashes, controle de acesso (AAA, RBAC, MFA) e SSL/TLS.",
+    "general": "ESG: conceitos, fundamentos, responsabilidade socioambiental e ESG aplicado ao setor financeiro + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Criptografia simétrica e assimétrica, certificados/assinaturas digitais, hashes, controle de acesso (AAA, RBAC, MFA) e SSL/TLS."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "ESG: conceitos, fundamentos, responsabilidade socioambiental e ESG aplicado ao setor financeiro + questões FCC."
+      }
+    ]
+  },
+  "2027-01-28": {
+    "date": "2027-01-28",
+    "specific": "Gestão de riscos (ABNT NBR ISO/IEC 27005:2023), gestão de incidentes (ABNT NBR ISO/IEC 27035-1:2023 e NIST SP 800-61 Rev. 3) e nuvem (ISO/IEC 27017:2016).",
+    "general": "Questões FCC de normas ISO de Segurança e Resposta a Incidentes.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Gestão de riscos (ABNT NBR ISO/IEC 27005:2023), gestão de incidentes (ABNT NBR ISO/IEC 27035-1:2023 e NIST SP 800-61 Rev. 3) e nuvem (ISO/IEC 27017:2016)."
+      }
+    ]
+  },
+  "2027-01-29": {
+    "date": "2027-01-29",
+    "specific": "Defesa em profundidade, Zero Trust, SOC, SIEM, EDR e segurança de endpoints + gestão e correlação de logs.",
+    "general": "ESG: desenvolvimento sustentável, Agenda 2030 e Objetivos de Desenvolvimento Sustentável (ODS) + questões FCC.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Defesa em profundidade, Zero Trust, SOC, SIEM, EDR e segurança de endpoints + gestão e correlação de logs."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "ESG: desenvolvimento sustentável, Agenda 2030 e Objetivos de Desenvolvimento Sustentável (ODS) + questões FCC."
+      }
+    ]
+  },
+  "2027-01-30": {
+    "date": "2027-01-30",
+    "specific": "Segurança de APIs e aplicações web conforme OWASP Top 10:2021 + IAM, SSO, OAuth 2.0 e OpenID Connect (OIDC).",
+    "general": "Bateria de questões FCC sobre OWASP Top 10, OAuth 2.0/OIDC e LGPD.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Segurança de APIs e aplicações web conforme OWASP Top 10:2021 + IAM, SSO, OAuth 2.0 e OpenID Connect (OIDC)."
+      }
+    ]
+  },
+  "2027-01-31": {
+    "date": "2027-01-31",
+    "specific": "Revisão da semana (caderno de erros) de Segurança da Informação.",
+    "general": "Simuladinho de LGPD, Compliance e ESG.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão da semana (caderno de erros) de Segurança da Informação. Tópicos recentes: Gestão de riscos (ABNT NBR ISO/IEC 27005:2023), gestão de incidentes (ABNT NBR ISO/IEC 27035-1:2023 e NIST SP 800-61 Rev. 3) e nuvem (ISO/IEC 27017:2016). Defesa em profundidade, Zero Trust, SOC, SIEM, EDR e segurança de endpoints + gestão e correlação de logs. Segurança de APIs e aplicações web conforme OWASP Top 10:2021 + IAM, SSO, OAuth 2.0 e OpenID Connect (OIDC)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Simuladinho de LGPD, Compliance e ESG."
+      }
+    ]
+  },
+  "2027-02-01": {
+    "date": "2027-02-01",
+    "specific": "PMBOK – 8ª edição + gestão de portfólio de projetos e produtos digitais + gestão de stakeholders e comunicação.",
+    "general": "Conferir publicação do Edital de Convocação para Provas + questões FCC de Gestão de Projetos.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "PMBOK – 8ª edição + gestão de portfólio de projetos e produtos digitais + gestão de stakeholders e comunicação."
+      }
+    ]
+  },
+  "2027-02-02": {
+    "date": "2027-02-02",
+    "specific": "ITIL (Version 5) e COBIT 2019 + gestão de níveis de serviço (SLAs e OLAs) e melhoria contínua.",
+    "general": "Questões FCC sobre ITIL, COBIT 2019 e SLAs/OLAs.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "ITIL (Version 5) e COBIT 2019 + gestão de níveis de serviço (SLAs e OLAs) e melhoria contínua."
+      }
+    ]
+  },
+  "2027-02-03": {
+    "date": "2027-02-03",
+    "specific": "Planejamento estratégico de TIC (PETIC, PDTIC) + gestão financeira de TI (TCO, ROI, CAPEX, OPEX e FinOps) + gestão de riscos (ISO 31000:2018).",
+    "general": "Questões FCC de FinOps, TCO/ROI/CAPEX/OPEX e ISO 31000.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Planejamento estratégico de TIC (PETIC, PDTIC) + gestão financeira de TI (TCO, ROI, CAPEX, OPEX e FinOps) + gestão de riscos (ISO 31000:2018)."
+      }
+    ]
+  },
+  "2027-02-04": {
+    "date": "2027-02-04",
+    "specific": "Gestão de contratos e fornecedores de TIC com foco na Lei nº 14.133/2021 + critérios de desempenho/conformidade + redação técnica e normativa.",
+    "general": "Questões FCC sobre contratações de TIC na Lei nº 14.133/2021.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Gestão de contratos e fornecedores de TIC com foco na Lei nº 14.133/2021 + critérios de desempenho/conformidade + redação técnica e normativa."
+      }
+    ]
+  },
+  "2027-02-05": {
+    "date": "2027-02-05",
+    "specific": "Arquitetura corporativa, alinhamento estratégico TIC-negócio, interoperabilidade e padronização no setor público + fundamentos do TOGAF.",
+    "general": "Questões FCC de TOGAF e Arquitetura Corporativa.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Arquitetura corporativa, alinhamento estratégico TIC-negócio, interoperabilidade e padronização no setor público + fundamentos do TOGAF."
+      }
+    ]
+  },
+  "2027-02-06": {
+    "date": "2027-02-06",
+    "specific": "Revisão geral de Gestão e Governança de TI (bateria FCC).",
+    "general": "Matemática Financeira e Estatística: simulado de revisão final.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Revisão geral de Gestão e Governança de TI (bateria FCC)."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Matemática Financeira e Estatística: simulado de revisão final."
+      }
+    ]
+  },
+  "2027-02-07": {
+    "date": "2027-02-07",
+    "specific": "Revisão da semana (caderno de erros).",
+    "general": "Português: simulado de 20 questões FCC.",
+    "groups": [
+      {
+        "title": "Língua Portuguesa",
+        "count": 20,
+        "topic": "interpretação e reescrita, crase, pontuação, concordância e regência"
+      }
+    ]
+  },
+  "2027-02-08": {
+    "date": "2027-02-08",
+    "specific": "SO: processos/threads, CPU, sincronização, deadlocks/starvation, memória (segmentação, virtual, paginação), E/S e armazenamento.",
+    "general": "Questões FCC de Sistemas Operacionais (processos, memória e deadlocks).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "SO: processos/threads, CPU, sincronização, deadlocks/starvation, memória (segmentação, virtual, paginação), E/S e armazenamento."
+      }
+    ]
+  },
+  "2027-02-09": {
+    "date": "2027-02-09",
+    "specific": "Linux (Red Hat e Oracle Linux) + Windows 11 e Windows Server 2019/2022, Active Directory, PowerShell, virtualização, automação e hardening.",
+    "general": "Questões FCC de Linux, Windows Server, AD e Hardening.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Linux (Red Hat e Oracle Linux) + Windows 11 e Windows Server 2019/2022, Active Directory, PowerShell, virtualização, automação e hardening."
+      }
+    ]
+  },
+  "2027-02-10": {
+    "date": "2027-02-10",
+    "specific": "Redes: meios de transmissão, comutação, PAN/LAN/MAN/WAN/sem fio, TCP/IP, IPv4/IPv6, TCP/UDP/IPsec/ARP/SSH/SMTP/HTTP/FTP/LDAP/DNS/DHCP/POP/IMAP, MPLS, OSPF, BGP.",
+    "general": "Questões FCC de Arquitetura TCP/IP, IPv4/IPv6 e Protocolos.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Redes: meios de transmissão, comutação, PAN/LAN/MAN/WAN/sem fio, TCP/IP, IPv4/IPv6, TCP/UDP/IPsec/ARP/SSH/SMTP/HTTP/FTP/LDAP/DNS/DHCP/POP/IMAP, MPLS, OSPF, BGP."
+      }
+    ]
+  },
+  "2027-02-11": {
+    "date": "2027-02-11",
+    "specific": "Redes: cabeamento estruturado (ABNT NBR 14565:2019), fibra óptica monomodo/multimodo, padrões IEEE (802.1D/Q/X, 802.3, 802.11n/ac/ax), SDN, NFV, VLAN, VXLAN.",
+    "general": "Questões FCC de Cabeamento, IEEE e Redes Modernas de Data Center.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Redes: cabeamento estruturado (ABNT NBR 14565:2019), fibra óptica monomodo/multimodo, padrões IEEE (802.1D/Q/X, 802.3, 802.11n/ac/ax), SDN, NFV, VLAN, VXLAN."
+      }
+    ]
+  },
+  "2027-02-12": {
+    "date": "2027-02-12",
+    "specific": "Serviços de rede: e-mail, DHCP, proxy, WildFly, JBoss EAP, Apache, IIS, VPNs, QoS, SNMP/MIBs, RFC 2544/2889, VoIP/SIP/H.323/Multicast/IGMP, Zabbix, ELK, Grafana, Prometheus, Fluentd.",
+    "general": "Questões FCC de Gerenciamento de Redes, SNMP e Observabilidade.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Serviços de rede: e-mail, DHCP, proxy, WildFly, JBoss EAP, Apache, IIS, VPNs, QoS, SNMP/MIBs, RFC 2544/2889, VoIP/SIP/H.323/Multicast/IGMP, Zabbix, ELK, Grafana, Prometheus, Fluentd."
+      }
+    ]
+  },
+  "2027-02-13": {
+    "date": "2027-02-13",
+    "specific": "Inglês Técnico: leitura e interpretação de documentação técnica, APIs e normas em inglês.",
+    "general": "Revisão do Guia de Conduta Ética do Banestes e LGPD.",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 3,
+        "topic": "Inglês Técnico: leitura e interpretação de documentação técnica, APIs e normas em inglês."
+      },
+      {
+        "title": "Conhecimentos Gerais e prática",
+        "count": 2,
+        "topic": "Revisão do Guia de Conduta Ética do Banestes e LGPD."
+      }
+    ]
+  },
+  "2027-02-14": {
+    "date": "2027-02-14",
+    "specific": "SIMULADO GERAL COMPLETO (80 questões: 30 Gerais + 50 Específicos) cronometrado em 4 horas.",
+    "general": "Correção completa do simulado e atualização final do caderno de erros.",
+    "groups": [
+      {
+        "title": "Língua Portuguesa",
+        "count": 10,
+        "topic": "interpretação e reescrita, crase, pontuação, concordância e regência"
+      },
+      {
+        "title": "Raciocínio Lógico e Estatística",
+        "count": 10,
+        "topic": "proposições, contagem, média, dispersão e interpretação de tabelas"
+      },
+      {
+        "title": "Atualidades do Mercado Financeiro e Digital",
+        "count": 5,
+        "topic": "SFN, Copom, Pix, Open Finance e finanças digitais; use fatos estáveis"
+      },
+      {
+        "title": "Ética, Compliance e ESG",
+        "count": 5,
+        "topic": "integridade, conflitos de interesse, controles internos, governança e ESG"
+      },
+      {
+        "title": "Engenharia de Software",
+        "count": 7,
+        "topic": "maturidade, requisitos, UML, BPMN, ágil, qualidade e testes"
+      },
+      {
+        "title": "Programação",
+        "count": 7,
+        "topic": "orientação a objetos, SOLID, controle de fluxo, Git, TDD e BDD"
+      },
+      {
+        "title": "Banco de dados",
+        "count": 7,
+        "topic": "modelo relacional, transações, SQL, funções de janela e modelagem dimensional"
+      },
+      {
+        "title": "Web e APIs",
+        "count": 7,
+        "topic": "REST, OpenAPI, idempotência, acessibilidade e integração"
+      },
+      {
+        "title": "Arquitetura, DevOps e nuvem",
+        "count": 8,
+        "topic": "arquitetura, CI/CD, observabilidade, Kubernetes e nuvem"
+      },
+      {
+        "title": "Segurança defensiva e LGPD",
+        "count": 7,
+        "topic": "identidade, controles, resposta a incidentes, proteção de dados e segurança defensiva de APIs"
+      },
+      {
+        "title": "Governança, redes e sistemas operacionais",
+        "count": 7,
+        "topic": "governança de TI, processos, concorrência, TCP/IP e serviços"
+      }
+    ]
+  },
+  "2027-02-15": {
+    "date": "2027-02-15",
+    "specific": "Revisão direcionada de Engenharia de Software (ISO 25010:2024, CMMI v2.0, MR-MPS-SW 2023, UML/BPMN, testes e SemVer).",
+    "general": "Revisão do caderno de erros (bloco Engenharia de Software).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Revisão direcionada de Engenharia de Software (ISO 25010:2024, CMMI v2.0, MR-MPS-SW 2023, UML/BPMN, testes e SemVer)."
+      }
+    ]
+  },
+  "2027-02-16": {
+    "date": "2027-02-16",
+    "specific": "Revisão direcionada de Programação, SOLID, Banco de Dados, APIs REST, Arquitetura, DevOps/Kubernetes/Rancher e Nuvem.",
+    "general": "Revisão do caderno de erros (bloco Desenvolvimento/Arquitetura).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Revisão direcionada de Programação, SOLID, Banco de Dados, APIs REST, Arquitetura, DevOps/Kubernetes/Rancher e Nuvem."
+      }
+    ]
+  },
+  "2027-02-17": {
+    "date": "2027-02-17",
+    "specific": "Revisão direcionada de Segurança (ISO 27001:2024, ISO 27002/27005/27035, NIST 800-61 Rev. 3, OWASP Top 10:2021, OAuth/OIDC, LGPD), Governança e Redes/SO.",
+    "general": "Revisão do caderno de erros (bloco Segurança/Governança/Infra).",
+    "groups": [
+      {
+        "title": "Conhecimentos Específicos",
+        "count": 5,
+        "topic": "Revisão direcionada de Segurança (ISO 27001:2024, ISO 27002/27005/27035, NIST 800-61 Rev. 3, OWASP Top 10:2021, OAuth/OIDC, LGPD), Governança e Redes/SO."
+      }
+    ]
+  },
+  "2027-02-18": {
+    "date": "2027-02-18",
+    "specific": "Revisão de Conhecimentos Gerais: Português (reescrita, crase, pontuação, conectivos, regência/concordância).",
+    "general": "Revisão de Matemática Financeira (fórmulas, Price/SAC, VPL/TIR) e Estatística.",
+    "groups": [
+      {
+        "title": "Língua Portuguesa",
+        "count": 3,
+        "topic": "interpretação e reescrita, crase, pontuação, concordância e regência"
+      },
+      {
+        "title": "Matemática Financeira e Estatística",
+        "count": 2,
+        "topic": "taxas, amortização, VPL e estatística descritiva"
+      }
+    ]
+  },
+  "2027-02-19": {
+    "date": "2027-02-19",
+    "specific": "Revisão de Atualidades do Mercado Financeiro + Ética, Compliance, ESG e Guia de Conduta Ética do Banestes.",
+    "general": "Conferir cartão informativo/local de prova e separar documento físico com foto + caneta preta/azul transparente.",
+    "groups": [
+      {
+        "title": "Mercado Financeiro",
+        "count": 3,
+        "topic": "SFN, Copom, Pix, Open Finance e finanças digitais; use fatos estáveis"
+      },
+      {
+        "title": "Ética e ESG",
+        "count": 2,
+        "topic": "integridade, conflitos de interesse, controles internos, governança e ESG"
+      }
+    ]
+  },
+  "2027-02-20": {
+    "date": "2027-02-20",
+    "specific": "Revisão leve de pontos-chave do caderno de erros (sem sobrecarga).",
+    "general": "Descanso e organização logística para a manhã seguinte.",
+    "groups": [
+      {
+        "title": "Revisão leve",
+        "count": 3,
+        "topic": "requisitos, SQL, APIs REST, concordância e interpretação de texto"
+      }
+    ]
+  },
+  "2027-02-21": {
+    "date": "2027-02-21",
+    "specific": "DIA DA PROVA OBJETIVA — Período da Manhã (4 horas de duração).",
+    "general": "Executar estratégia de prova: começar pelos temas de maior domínio e reservar tempo para revisão do cartão-resposta.",
+    "groups": []
+  }
+}

@@ -807,6 +807,8 @@ noticeForm.addEventListener('submit', async event => {
 let currentStudy, studyState, studyRole, studyTimer, studyAudioJob
 let studyAnswers = {}, studyItems = [], studyIndex = 0
 const studyLetters = 'ABCDE'
+const dailyDocument = 'banco-do-estado-do-espirito-santo-banestes-banescor-6dd9fa95c9ebcd2d'
+let dailyData, dailyTimer, dailyAnswers = {}, dailyIndex = 0, dailyLoad = 0
 
 function showImportedStudy(identifier) {
   $('notices-layout').hidden = Boolean(identifier)
@@ -818,6 +820,12 @@ function showImportedStudy(identifier) {
   $('study-audio').pause()
   $('study-audio').hidden = true
   currentStudy = identifier
+  clearTimeout(dailyTimer)
+  dailyLoad++
+  dailyData = undefined
+  $('daily-panel').open = false
+  $('daily-panel').hidden = identifier !== dailyDocument
+  $('daily-date').value = ''
   studyState = studyRole = undefined
   $('study-content').hidden = $('study-role-controls').hidden = $('study-retry').hidden = true
   $('study-lessons').innerHTML = ''
@@ -828,6 +836,120 @@ function showImportedStudy(identifier) {
   renderStudyProgress({ state: 'loading' })
   void loadStudyState(identifier)
 }
+
+
+function dailyKey(day) {
+  return 'banestes-questoes-diarias:' + day
+}
+
+function formatStudyDate(day) {
+  return day.split('-').reverse().join('/')
+}
+
+function renderDaily() {
+  const { questions, total, state, groups, date, today, message } = dailyData
+  const item = questions[dailyIndex]
+  const answered = questions.filter((_, index) => Number.isInteger(dailyAnswers[index])).length
+  const correct = questions.filter((item, index) => dailyAnswers[index] === item.answer).length
+  const available = date <= today && Boolean(total)
+  const status = !total ? 'Dia de prova · consulte as orientações do cronograma.' :
+    !available ? 'As questões serão preparadas na data do cronograma.' :
+    (message || (state === 'ready' ? 'Treino pronto.' : 'Preparando o treino automaticamente.')) +
+      ' ' + questions.length + ' de ' + total + ' questões prontas · ' + answered + ' respondidas · ' + correct + ' acertos.'
+  setStatus('daily-status', status)
+  $('daily-retry').hidden = !available || state === 'ready' || state === 'running' || account?.role !== 'admin'
+  $('daily-controls').hidden = !item
+  $('daily-previous').disabled = dailyIndex <= 0
+  $('daily-next').disabled = dailyIndex >= questions.length - 1
+  if (!item) {
+    $('daily-question').innerHTML = ''
+    return
+  }
+  let offset = 0
+  const group = groups.find(group => dailyIndex < (offset += group.count))
+  const chosen = dailyAnswers[dailyIndex]
+  const done = Number.isInteger(chosen)
+  $('daily-question').innerHTML = '<article class="question"><p class="meta">Questão ' + (dailyIndex + 1) +
+    ' de ' + total + ' · ' + esc(group.title) + '</p><p class="study-question-prompt">' + esc(item.prompt) +
+    '</p><div class="options">' + item.options.map((choice, index) => {
+      const style = !done ? '' : index === item.answer ? ' is-correct' : index === chosen ? ' is-incorrect' : ''
+      return '<button type="button" class="option' + style + '" data-daily-option="' + index + '"' +
+        (done ? ' disabled' : '') + '>' + studyLetters[index] + '. ' + esc(choice) + '</button>'
+    }).join('') + '</div>' + (done ? '<p class="feedback">' +
+      (chosen === item.answer ? 'Correto. ' : 'Resposta certa: ' + studyLetters[item.answer] + '. ') +
+      esc(item.explanation) + '</p>' : '') + '</article>'
+}
+
+async function loadDaily(day) {
+  clearTimeout(dailyTimer)
+  const request = ++dailyLoad
+  try {
+    const result = await api('/questoes-diarias' + (day ? '?day=' + encodeURIComponent(day) : ''))
+    if (request !== dailyLoad || currentStudy !== dailyDocument || !$('daily-panel').open) return
+    const select = $('daily-date')
+    if (!select.options.length) {
+      select.innerHTML = result.dates.map(date =>
+        '<option value="' + esc(date) + '">' + esc(formatStudyDate(date)) + '</option>').join('')
+    }
+    select.disabled = false
+    select.value = result.date
+    if (dailyData?.date !== result.date) {
+      dailyIndex = 0
+      try { dailyAnswers = JSON.parse(storage.get(dailyKey(result.date)) || '{}') || {} }
+      catch { dailyAnswers = {} }
+      $('daily-topics').innerHTML = '<p><strong>Específicos</strong> ' + esc(result.specific) +
+        '</p><p><strong>Gerais e prática</strong> ' + esc(result.general) + '</p>'
+    }
+    const previous = dailyData
+    dailyData = result
+    if (!previous || previous.date !== result.date || previous.state !== result.state ||
+        previous.message !== result.message || previous.questions.length !== result.questions.length) renderDaily()
+    if (result.state !== 'ready' && result.date <= result.today) {
+      dailyTimer = setTimeout(() => void loadDaily(result.date), 5000)
+    }
+  } catch (error) {
+    if (request !== dailyLoad) return
+    setStatus('daily-status', error.message, true)
+    if (isConnectionError(error)) dailyTimer = setTimeout(() => void loadDaily(day), 5000)
+  }
+}
+
+$('daily-panel').addEventListener('toggle', () => {
+  if ($('daily-panel').open && currentStudy === dailyDocument) {
+    if (!dailyData) setStatus('daily-status', 'Carregando o cronograma…')
+    void loadDaily($('daily-date').value)
+  } else {
+    dailyLoad++
+    clearTimeout(dailyTimer)
+  }
+})
+$('daily-date').addEventListener('change', () => {
+  $('daily-question').innerHTML = ''
+  $('daily-controls').hidden = true
+  $('daily-retry').hidden = true
+  dailyData = undefined
+  setStatus('daily-status', 'Carregando o dia selecionado…')
+  void loadDaily($('daily-date').value)
+})
+$('daily-retry').addEventListener('click', async () => {
+  const day = dailyData?.date
+  if (!day) return
+  $('daily-retry').disabled = true
+  try {
+    await api('/admin/questoes-diarias/' + encodeURIComponent(day), {})
+    await loadDaily(day)
+  } catch (error) { setStatus('daily-status', error.message, true) }
+  finally { $('daily-retry').disabled = false }
+})
+$('daily-question').addEventListener('click', event => {
+  const option = event.target.closest('[data-daily-option]')
+  if (!option || !dailyData?.questions[dailyIndex] || Number.isInteger(dailyAnswers[dailyIndex])) return
+  dailyAnswers[dailyIndex] = Number(option.dataset.dailyOption)
+  storage.set(dailyKey(dailyData.date), JSON.stringify(dailyAnswers))
+  renderDaily()
+})
+$('daily-previous').addEventListener('click', () => { dailyIndex--; renderDaily() })
+$('daily-next').addEventListener('click', () => { dailyIndex++; renderDaily() })
 
 function renderStudyProgress(data) {
   const working = data.state === 'running'
