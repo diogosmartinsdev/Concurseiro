@@ -14,7 +14,7 @@ from pathlib import Path
 from threading import BoundedSemaphore, Lock
 
 from fastapi import HTTPException, Request, Response
-from pydantic import BaseModel, Field, field_validator, SecretStr
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from concurseiro import local_key
 
@@ -100,9 +100,8 @@ def initialize(path):
 
 
 class QuestionPreferences(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     use_gemini: bool
-    gemini_api_key: SecretStr | None = None
-    remove_gemini_key: bool = False
 
 
 def question_preferences(path, account_id):
@@ -134,21 +133,37 @@ def active_question_key(path, account_id):
 
 
 def save_question_preferences(path, account_id, payload):
-    raw = payload.gemini_api_key.get_secret_value().strip() if payload.gemini_api_key else ""
-    if raw and (payload.remove_gemini_key or len(raw) > 300 or not raw.isascii() or not raw.isprintable() or " " in raw):
-        raise HTTPException(422, "Confira a chave informada.")
-    try:
-        replacement = local_key.encrypt(raw) if raw else None
-    except OSError:
-        raise HTTPException(503, "O Windows não conseguiu proteger a chave nesta instalação.") from None
     with closing(connect(path)) as db, db:
         db.execute(
-            """INSERT INTO question_preferences(account_id,use_gemini,gemini_api_key) VALUES(?,?,?)
-               ON CONFLICT(account_id) DO UPDATE SET use_gemini=excluded.use_gemini,
-               gemini_api_key=CASE WHEN ? THEN NULL ELSE COALESCE(excluded.gemini_api_key,question_preferences.gemini_api_key) END""",
-            (account_id, int(payload.use_gemini), replacement, payload.remove_gemini_key),
+            """INSERT INTO question_preferences(account_id,use_gemini) VALUES(?,?)
+               ON CONFLICT(account_id) DO UPDATE SET use_gemini=excluded.use_gemini""",
+            (account_id, int(payload.use_gemini)),
         )
     return public_question_preferences(path, account_id)
+
+
+def set_question_key(path, email, key):
+    normalized = email_address(email)
+    if key is not None:
+        key = key.strip()
+        if not key or len(key) > 300 or not key.isascii() or not key.isprintable() or " " in key:
+            raise ValueError("Confira a chave da API do Gemini.")
+        key = local_key.encrypt(key)
+    with closing(connect(path)) as db, db:
+        row = db.execute("SELECT id FROM accounts WHERE email=?", (normalized,)).fetchone()
+        if not row:
+            raise ValueError("Conta não encontrada. Confira o e-mail cadastrado no Concurseiro.")
+        if key is None:
+            db.execute(
+                "UPDATE question_preferences SET gemini_api_key=NULL, use_gemini=0 WHERE account_id=?",
+                (row["id"],),
+            )
+        else:
+            db.execute(
+                """INSERT INTO question_preferences(account_id,use_gemini,gemini_api_key) VALUES(?,1,?)
+                   ON CONFLICT(account_id) DO UPDATE SET gemini_api_key=excluded.gemini_api_key""",
+                (row["id"], key),
+            )
 
 
 def hash_password(password, salt):
@@ -282,9 +297,6 @@ def register_routes(app, path, remove_question_bank=None):
     @app.post("/api/auth/question-preferences")
     def update_question_preferences(payload: QuestionPreferences, req: Request):
         limit(req, "question-preferences", 20)
-        origin_host = req.url.hostname
-        if payload.gemini_api_key and req.url.scheme != "https" and origin_host not in {"127.0.0.1", "localhost", "::1"}:
-            raise HTTPException(400, "Cadastre a chave no próprio computador do Concurseiro ou por HTTPS.")
         return save_question_preferences(path, req.state.account["id"], payload)
 
     @app.get("/api/auth/export")
@@ -316,9 +328,24 @@ def register_routes(app, path, remove_question_bank=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Criar administrador na instalação local.")
-    parser.add_argument("--name", required=True)
+    parser.add_argument("--name")
     parser.add_argument("--email", required=True)
+    gemini = parser.add_mutually_exclusive_group()
+    gemini.add_argument("--configurar-gemini", action="store_true")
+    gemini.add_argument("--remover-gemini", action="store_true")
     args = parser.parse_args()
+    if args.configurar_gemini or args.remover_gemini:
+        try:
+            initialize(DEFAULT_DB)
+            set_question_key(DEFAULT_DB, args.email, sys.stdin.read() if args.configurar_gemini else None)
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from None
+        except OSError:
+            raise SystemExit("O Windows não conseguiu proteger a chave neste perfil.") from None
+        print("Chave do Gemini removida." if args.remover_gemini else "Chave do Gemini guardada no servidor.")
+        return
+    if not args.name:
+        parser.error("--name é obrigatório ao criar um administrador.")
     try:
         payload = Registration(name=args.name, email=args.email,
                                password=sys.stdin.read().rstrip("\r\n"), accepted_version=LEGAL_VERSION)

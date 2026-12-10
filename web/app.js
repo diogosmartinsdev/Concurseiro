@@ -520,11 +520,9 @@ $('logout').addEventListener('click', async () => {
 
 function renderQuestionPreferences(prefs) {
   $('question-use-gemini').checked = prefs.use_gemini
-  $('question-gemini-key').value = ''
-  $('question-remove-key').hidden = !prefs.has_gemini_key
   $('question-key-state').textContent = prefs.has_gemini_key
-    ? 'Chave protegida no servidor. Preencha apenas para substituí-la.'
-    : 'Sem chave cadastrada. O treino usa o Ollama por padrão.'
+    ? 'Gemini configurado no servidor.'
+    : 'Gemini ainda não configurado no servidor. O treino usa o Ollama.'
 }
 
 $('question-preferences').addEventListener('toggle', async () => {
@@ -540,32 +538,19 @@ $('question-preferences').addEventListener('toggle', async () => {
   } finally { submit.disabled = false }
 })
 
-async function saveQuestionPreferences(remove = false) {
-  const form = $('question-preferences-form')
-  const submit = form.querySelector('button[type=submit]')
-  const removeButton = $('question-remove-key')
-  submit.disabled = removeButton.disabled = true
+$('question-preferences-form').addEventListener('submit', async event => {
+  event.preventDefault()
+  const submit = event.currentTarget.querySelector('button[type=submit]')
+  submit.disabled = true
   try {
-    const key = $('question-gemini-key').value.trim()
-    const payload = {
-      use_gemini: !remove && $('question-use-gemini').checked,
-      remove_gemini_key: remove,
-    }
-    if (!remove && key) payload.gemini_api_key = key
-    const prefs = await api('/auth/question-preferences', payload)
+    const prefs = await api('/auth/question-preferences', { use_gemini: $('question-use-gemini').checked })
     renderQuestionPreferences(prefs)
     setStatus('question-preferences-status', prefs.use_gemini && prefs.has_gemini_key
       ? 'Gemini configurado como alternativa ao Ollama.'
       : 'Preferência salva. O Ollama segue como gerador padrão.')
   } catch (error) { setStatus('question-preferences-status', error.message, true) }
-  finally { submit.disabled = removeButton.disabled = false }
-}
-
-$('question-preferences-form').addEventListener('submit', event => {
-  event.preventDefault()
-  void saveQuestionPreferences()
+  finally { submit.disabled = false }
 })
-$('question-remove-key').addEventListener('click', () => void saveQuestionPreferences(true))
 
 $('import-progress').addEventListener('click', () => {
   try {
